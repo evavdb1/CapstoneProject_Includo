@@ -12,8 +12,8 @@
         <relativePath/>
     </parent>
 
-    <groupId>be.iactracker</groupId>
-    <artifactId>iac-tracker</artifactId>
+    <groupId>org.evavdb1</groupId>
+    <artifactId>includo</artifactId>
     <version>1.0.0-SNAPSHOT</version>
     <name>Includo</name>
     <description>Individueel Aangepast Curriculum tracking application voor Lagere School</description>

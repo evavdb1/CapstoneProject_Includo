@@ -1,0 +1,125 @@
+package org.evavdb1.includo.entities;
+import jakarta.persistence.*;
+import java.time.LocalDateTime;
+
+@Entity
+@Table(name = "goals")
+public class Goal {
+
+    @Id
+    @Column(name = "doel_id", nullable = false, unique = true)
+    private String doelId;  // e.g. "T2_CT_001" or "GC4_4.1.1"
+
+    @Column(name = "titel", length = 500)
+    private String titel;
+
+    @Column(name = "doel", length = 5000, nullable = false)
+    private String doel;
+
+    @Column(name = "domein", nullable = false)
+    private String domein;
+
+    @Column(name = "subdomein")
+    private String subdomein;
+
+    @Column(name = "type_doel")
+    private String typeDoel;
+
+    @Column(name = "onderwijsniveau")
+    private String onderwijsniveau;
+
+    @Column(name = "type")
+    private String type;  // "Type 1", "Type 2", "Type 7", "Type 8", "GC_BuO"
+
+    @Column(name = "bron")
+    private String bron;
+
+    @Column(name = "actief", nullable = false)
+    private Boolean actief;
+
+    @Column(name = "created_at")
+    private LocalDateTime createdAt;
+
+    @Column(name = "updated_at")
+    private LocalDateTime updatedAt;
+
+    public Goal() {
+    }
+
+    public Goal(String doelId, String doel, String domein, String subdomein,
+                String typeDoel, String onderwijsniveau, String type, String bron, Boolean actief) {
+        this.doelId = doelId;
+        this.doel = doel;
+        this.domein = domein;
+        this.subdomein = subdomein;
+        this.typeDoel = typeDoel;
+        this.onderwijsniveau = onderwijsniveau;
+        this.type = type;
+        this.bron = bron;
+        this.actief = actief;
+    }
+
+    // JPA Lifecycle callbacks
+    @PrePersist
+    protected void onCreate() {
+        createdAt = LocalDateTime.now();
+        updatedAt = LocalDateTime.now();
+        if (actief == null) {
+            actief = true;
+        }
+    }
+
+    @PreUpdate
+    protected void onUpdate() {
+        updatedAt = LocalDateTime.now();
+    }
+
+    public String getDoelId() {        return doelId;    }
+    public void setDoelId(String doelId) {        this.doelId = doelId;    }
+    public String getTitel() {        return titel;    }
+    public void setTitel(String titel) {        this.titel = titel;    }
+    public String getDoel() {        return doel;    }
+    public void setDoel(String doel) {        this.doel = doel;    }
+    public String getDomein() {        return domein;    }
+    public void setDomein(String domein) {        this.domein = domein;    }
+    public String getSubdomein() {        return subdomein;    }
+    public void setSubdomein(String subdomein) {        this.subdomein = subdomein;    }
+    public String getTypeDoel() {        return typeDoel;    }
+    public void setTypeDoel(String typeDoel) {        this.typeDoel = typeDoel;    }
+    public String getOnderwijsniveau() {        return onderwijsniveau;    }
+    public void setOnderwijsniveau(String onderwijsniveau) {        this.onderwijsniveau = onderwijsniveau;    }
+    public String getType() {        return type;    }
+    public void setType(String type) {        this.type = type;    }
+    public String getBron() {        return bron;    }
+    public void setBron(String bron) {        this.bron = bron;    }
+    public Boolean getActief() {        return actief;    }
+    public void setActief(Boolean actief) {        this.actief = actief;    }
+    public LocalDateTime getCreatedAt() {        return createdAt;    }
+    public void setCreatedAt(LocalDateTime createdAt) {        this.createdAt = createdAt;    }
+    public LocalDateTime getUpdatedAt() {        return updatedAt;    }
+    public void setUpdatedAt(LocalDateTime updatedAt) {        this.updatedAt = updatedAt;    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        Goal goal = (Goal) o;
+        return doelId != null && doelId.equals(goal.doelId);
+    }
+
+    @Override
+    public int hashCode() {
+        return getClass().hashCode();
+    }
+
+    @Override
+    public String toString() {
+        return "Goal{" +
+                "doelId='" + doelId + '\'' +
+                ", domein='" + domein + '\'' +
+                ", subdomein='" + subdomein + '\'' +
+                ", typeDoel='" + typeDoel + '\'' +
+                ", actief=" + actief +
+                '}';
+    }
+}
