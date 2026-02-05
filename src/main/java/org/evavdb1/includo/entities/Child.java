@@ -27,7 +27,7 @@ public class Child {
     private LocalDate dateOfBirth;
 
     @Column(name = "enrollment_date", nullable = false)
-    private LocalDate enrollmentDate;
+    private LocalDate enrollmentDate;  // date added in Includo app
 
     @Column(name = "current_grade")
     private String currentGrade;
@@ -39,13 +39,13 @@ public class Child {
     private String notes;
 
     @Column(name = "active", nullable = false)
-    private Boolean active;  // Is the child still enrolled?
+    private Boolean active;  // is the child still enrolled?
 
     @Column(name = "iac_received_date")
-    private LocalDate iacReceivedDate;  // Date when IAC was officially received from CLB
+    private LocalDate iacReceivedDate;  // date when IAC was officially received from CLB
 
     @Column(name = "iac_document_path")
-    private String iacDocumentPath;  // Path to uploaded IAC PDF/document
+    private String iacDocumentPath;  // path to uploaded IAC PDF/document
 
     @Column(name = "created_at")
     private LocalDateTime createdAt;
@@ -53,10 +53,11 @@ public class Child {
     @Column(name = "updated_at")
     private LocalDateTime updatedAt;
 
+
     @OneToMany(mappedBy = "child", cascade = CascadeType.ALL, orphanRemoval = true)
     private Set<ChildGoal> childGoals = new HashSet<>();
 
-    // Constructors
+
     public Child() {
     }
 
@@ -67,6 +68,7 @@ public class Child {
         this.enrollmentDate = enrollmentDate;
         this.active = true;
     }
+
 
     // JPA Lifecycle callbacks
     @PrePersist
@@ -85,6 +87,11 @@ public class Child {
     protected void onUpdate() {
         updatedAt = LocalDateTime.now();
     }
+
+    public String getFullName() {
+        return firstName + " " + lastName;
+    }
+
 
     public Long getId() {        return id;    }
     public void setId(Long id) {        this.id = id;    }
@@ -115,12 +122,8 @@ public class Child {
     public Set<ChildGoal> getChildGoals() {        return childGoals;    }
     public void setChildGoals(Set<ChildGoal> childGoals) {        this.childGoals = childGoals;    }
 
-    // helper method to get full name
-    public String getFullName() {
-        return firstName + " " + lastName;
-    }
 
-    // Utility methods for managing child goals
+    // helper methods for managing child goals
     public void addChildGoal(ChildGoal childGoal) {
         childGoals.add(childGoal);
         childGoal.setChild(this);
@@ -131,7 +134,7 @@ public class Child {
         childGoal.setChild(null);
     }
 
-    // equals and hashCode based on id
+
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;

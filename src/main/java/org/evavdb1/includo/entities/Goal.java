@@ -1,14 +1,20 @@
 package org.evavdb1.includo.entities;
+
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "goals")
+@Table(name = "goals", indexes = {
+        @Index(name = "idx_domein", columnList = "domein"),
+        @Index(name = "idx_subdomein", columnList = "subdomein"),
+        @Index(name = "idx_actief", columnList = "actief"),
+        @Index(name = "idx_is_custom", columnList = "is_custom")
+})
 public class Goal {
 
     @Id
     @Column(name = "doel_id", nullable = false, unique = true)
-    private String doelId;  // e.g. "T2_CT_001" or "GC4_4.1.1"
+    private String doelId;  // e.g. "T2_CT_001" or "GC4_4.1.1" or "CUSTOM_001"
 
     @Column(name = "titel", length = 500)
     private String titel;
@@ -37,14 +43,22 @@ public class Goal {
     @Column(name = "actief", nullable = false)
     private Boolean actief;
 
+    @Column(name = "is_custom", nullable = false)
+    private Boolean isCustom;  // true = teacher-created, false = from government database
+
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "created_by_user_id")
+    private User createdBy;
+
     @Column(name = "created_at")
     private LocalDateTime createdAt;
 
     @Column(name = "updated_at")
     private LocalDateTime updatedAt;
 
-    public Goal() {
-    }
+
+    public Goal() {    }
 
     public Goal(String doelId, String doel, String domein, String subdomein,
                 String typeDoel, String onderwijsniveau, String type, String bron, Boolean actief) {
@@ -57,7 +71,22 @@ public class Goal {
         this.type = type;
         this.bron = bron;
         this.actief = actief;
+        this.isCustom = false;
     }
+
+    public Goal(String doelId, String doel, String domein, String subdomein, User createdBy) {
+        this.doelId = doelId;
+        this.doel = doel;
+        this.domein = domein;
+        this.subdomein = subdomein;
+        this.typeDoel = "Ontwikkelingsdoel";
+        this.type = "Custom";
+        this.bron = "School";
+        this.actief = true;
+        this.isCustom = true;
+        this.createdBy = createdBy;
+    }
+
 
     // JPA Lifecycle callbacks
     @PrePersist
@@ -67,12 +96,16 @@ public class Goal {
         if (actief == null) {
             actief = true;
         }
+        if (isCustom == null) {
+            isCustom = false;
+        }
     }
 
     @PreUpdate
     protected void onUpdate() {
         updatedAt = LocalDateTime.now();
     }
+
 
     public String getDoelId() {        return doelId;    }
     public void setDoelId(String doelId) {        this.doelId = doelId;    }
@@ -98,6 +131,11 @@ public class Goal {
     public void setCreatedAt(LocalDateTime createdAt) {        this.createdAt = createdAt;    }
     public LocalDateTime getUpdatedAt() {        return updatedAt;    }
     public void setUpdatedAt(LocalDateTime updatedAt) {        this.updatedAt = updatedAt;    }
+    public Boolean getIsCustom() {        return isCustom;    }
+    public void setIsCustom(Boolean isCustom) {        this.isCustom = isCustom;    }
+    public User getCreatedBy() {        return createdBy;    }
+    public void setCreatedBy(User createdBy) {        this.createdBy = createdBy;    }
+
 
     @Override
     public boolean equals(Object o) {
@@ -120,6 +158,7 @@ public class Goal {
                 ", subdomein='" + subdomein + '\'' +
                 ", typeDoel='" + typeDoel + '\'' +
                 ", actief=" + actief +
+                ", isCustom=" + isCustom +
                 '}';
     }
 }
