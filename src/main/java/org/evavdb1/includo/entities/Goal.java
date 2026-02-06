@@ -1,6 +1,7 @@
 package org.evavdb1.includo.entities;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
 import java.time.LocalDateTime;
 
 @Entity
@@ -14,7 +15,7 @@ public class Goal {
 
     @Id
     @Column(name = "doel_id", nullable = false, unique = true)
-    private String doelId;  // e.g. "T2_CT_001" or "GC4_4.1.1" or "CUSTOM_001"
+    private String doelId;  // format: "T2_CT_001" or "GC4_4.1.1" or "BD_XX_001"
 
     @Column(name = "titel", length = 500)
     private String titel;
@@ -35,7 +36,7 @@ public class Goal {
     private String onderwijsniveau;
 
     @Column(name = "type")
-    private String type;  // "Type 1", "Type 2", "Type 7", "Type 8", "GC_BuO"
+    private String type;
 
     @Column(name = "bron")
     private String bron;
@@ -44,8 +45,7 @@ public class Goal {
     private Boolean actief;
 
     @Column(name = "is_custom", nullable = false)
-    private Boolean isCustom;  // true = teacher-created, false = from government database
-
+    private Boolean isCustom;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "created_by_user_id")
@@ -71,7 +71,7 @@ public class Goal {
         this.type = type;
         this.bron = bron;
         this.actief = actief;
-        this.isCustom = false;
+        this.isCustom = false;  // Default for government goals
     }
 
     public Goal(String doelId, String doel, String domein, String subdomein, User createdBy) {
@@ -86,7 +86,6 @@ public class Goal {
         this.isCustom = true;
         this.createdBy = createdBy;
     }
-
 
     // JPA Lifecycle callbacks
     @PrePersist
@@ -105,7 +104,6 @@ public class Goal {
     protected void onUpdate() {
         updatedAt = LocalDateTime.now();
     }
-
 
     public String getDoelId() {        return doelId;    }
     public void setDoelId(String doelId) {        this.doelId = doelId;    }

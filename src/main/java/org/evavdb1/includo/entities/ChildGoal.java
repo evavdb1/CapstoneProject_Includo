@@ -6,7 +6,6 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
-/* This is the junction table between Child and Goal with additional tracking information */
 @Entity
 @Table(name = "child_goals")
 public class ChildGoal {
@@ -15,16 +14,13 @@ public class ChildGoal {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    // Many child-goals belong to one child
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "child_id", nullable = false)
     private Child child;
 
-    // Many child-goals reference one goal
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "goal_id", nullable = false)
     private Goal goal;
-
 
     @Enumerated(EnumType.STRING)
     @Column(name = "status", nullable = false)
@@ -43,7 +39,7 @@ public class ChildGoal {
     private String notes;
 
     @Column(name = "priority")
-    private Integer priority;  // Optional: priority level (1=high, 2=medium, 3=low)
+    private Integer priority;
 
     @Column(name = "created_at")
     private LocalDateTime createdAt;
@@ -55,7 +51,6 @@ public class ChildGoal {
     @JoinColumn(name = "assigned_by_user_id")
     private User assignedBy;
 
-    // One child-goal has many evaluations
     @OneToMany(mappedBy = "childGoal", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Evaluation> evaluations = new ArrayList<>();
 
@@ -91,7 +86,6 @@ public class ChildGoal {
         }
     }
 
-    // helper methods for managing evaluations
     public void addEvaluation(Evaluation evaluation) {
         evaluations.add(evaluation);
         evaluation.setChildGoal(this);
@@ -102,11 +96,10 @@ public class ChildGoal {
         evaluation.setChildGoal(null);
     }
 
-
     public Long getId() {        return id;    }
     public void setId(Long id) {        this.id = id;    }
     public Child getChild() {        return child;    }
-    public void setChild(Child child) {        this.child = child;    }
+    public void setChild(Child child) {        this.child = child;   }
     public Goal getGoal() {        return goal;    }
     public void setGoal(Goal goal) {        this.goal = goal;    }
     public GoalStatus getStatus() {        return status;    }

@@ -1,0 +1,72 @@
+# INCLUDO - USER PERMISSIONS
+
+## Role-Based Access Control (RBAC)
+
+### ADMIN
+- **Can do EVERYTHING**
+- Import government goals from Excel
+- Manage users
+- All functions below
+
+---
+
+### FULL ACCESS USERS (Can use app fully)
+These 3 roles have identical permissions:
+
+#### LEERONDERSTEUNER (Externe begeleider)
+#### ZORGLEERKRACHT (Zorgcoördinator op school)
+#### LEERKRACHT (Klasleerkracht)
+
+**Permissions:**
+- Enroll/register children
+- Search and view children
+- Assign goals to children
+- Create custom goals (BD_XX_001)
+- Add evaluations
+- Update goal status
+- Add comments/notes
+- Generate reports
+- Upload IAC documents
+- Update child information
+
+---
+
+### VIEW-ONLY USERS (Search and read only)
+These 3 roles have identical permissions:
+
+#### DIRECTEUR (School directeur)
+#### CLB (CLB medewerker)
+#### SCHOOL (School medewerker)
+
+**Permissions:**
+- Search children by name
+- View child information
+- View assigned goals
+- View evaluations
+- View reports
+- Cannot modify anything
+- Cannot enroll children
+- Cannot assign goals
+- Cannot create custom goals
+- Cannot add evaluations
+
+---
+
+## Permission Matrix
+
+ Action                    ADMIN | LEERKRACHT | ZORGLEERKRACHT | LEERONDERSTEUNER | DIRECTEUR | CLB | SCHOOL |
+
+- Import government goals   v
+- Manage users              v
+- Enroll children           v       v               v                   v
+- Search children           v       v               v                   v               v         v     v
+- View child data           v       v               v                   v               v         v     v
+- Update child data         v       v               v                   v
+- Assign goals              v       v               v                   v
+- Create custom goals       v       v               v                   v
+- Add evaluations           v       v               v                   v
+- Update goal status        v       v               v                   v
+- Generate reports          v       v               v                   v               v         v     v
+- View audit logs           v
+
+---

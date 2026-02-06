@@ -24,7 +24,7 @@ public class User {
 
     @NotBlank
     @Column(name = "password", nullable = false)
-    private String password;  // Hashed password
+    private String password;
 
     @NotBlank
     @Column(name = "first_name", nullable = false)
@@ -39,10 +39,10 @@ public class User {
     private UserRole role;
 
     @Column(name = "school_name")
-    private String schoolName;  // Which school/organization this user belongs to
+    private String schoolName;
 
     @Column(name = "active", nullable = false)
-    private Boolean active;  // Is this user account active?
+    private Boolean active;
 
     @Column(name = "last_login")
     private LocalDateTime lastLogin;
@@ -53,7 +53,7 @@ public class User {
     @Column(name = "updated_at")
     private LocalDateTime updatedAt;
 
-    // Constructors
+
     public User() {    }
 
     public User(String username, String email, String password, String firstName,
@@ -66,6 +66,7 @@ public class User {
         this.role = role;
         this.active = true;
     }
+
 
     // JPA Lifecycle callbacks
     @PrePersist
@@ -86,20 +87,33 @@ public class User {
         return firstName + " " + lastName;
     }
 
-    // Check if user has permission to modify data
     public boolean canModifyData() {
         return role == UserRole.ADMIN ||
+                role == UserRole.LEERONDERSTEUNER ||
                 role == UserRole.ZORGLEERKRACHT ||
-                role == UserRole.LEERKRACHT ||
-                role == UserRole.ZORGONDERSTEUNER;
+                role == UserRole.LEERKRACHT;
     }
 
-    // Check if user can only view data
     public boolean isViewOnly() {
         return role == UserRole.DIRECTEUR ||
                 role == UserRole.CLB ||
                 role == UserRole.SCHOOL;
     }
+
+    public boolean canCreateCustomGoals() {
+        return role == UserRole.ADMIN ||
+                role == UserRole.LEERONDERSTEUNER ||
+                role == UserRole.ZORGLEERKRACHT ||
+                role == UserRole.LEERKRACHT;
+    }
+
+    public boolean canEnrollChildren() {
+        return role == UserRole.ADMIN ||
+                role == UserRole.LEERONDERSTEUNER ||
+                role == UserRole.ZORGLEERKRACHT ||
+                role == UserRole.LEERKRACHT;
+    }
+
 
     public Long getId() {        return id;    }
     public void setId(Long id) {        this.id = id;    }
@@ -121,7 +135,7 @@ public class User {
     public void setActive(Boolean active) {        this.active = active;    }
     public LocalDateTime getLastLogin() {        return lastLogin;    }
     public void setLastLogin(LocalDateTime lastLogin) {        this.lastLogin = lastLogin;    }
-    public LocalDateTime getCreatedAt() {        return createdAt;     }
+    public LocalDateTime getCreatedAt() {        return createdAt;    }
     public void setCreatedAt(LocalDateTime createdAt) {        this.createdAt = createdAt;    }
     public LocalDateTime getUpdatedAt() {        return updatedAt;    }
     public void setUpdatedAt(LocalDateTime updatedAt) {        this.updatedAt = updatedAt;    }

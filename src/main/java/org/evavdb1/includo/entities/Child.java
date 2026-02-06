@@ -15,6 +15,9 @@ public class Child {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Column(name = "child_id", unique = true, nullable = false)
+    private String childId;  // format: C-YYYY-NNNN
+
     @NotBlank
     @Column(name = "first_name", nullable = false)
     private String firstName;
@@ -23,29 +26,38 @@ public class Child {
     @Column(name = "last_name", nullable = false)
     private String lastName;
 
+    @Column(name = "school")
+    private String school;
+
     @Column(name = "date_of_birth")
     private LocalDate dateOfBirth;
 
     @Column(name = "enrollment_date", nullable = false)
-    private LocalDate enrollmentDate;  // date added in Includo app
+    private LocalDate enrollmentDate;  // registratie in Includo
 
     @Column(name = "current_grade")
-    private String currentGrade;
+    private String currentGrade;  // vb. "1ste leerjaar", "2de leerjaar"
 
     @Column(name = "school_year")
-    private String schoolYear;  // e.g. "2024-2025"
+    private String schoolYear;  // vb. "2024-2025"
 
     @Column(name = "notes", length = 2000)
     private String notes;
 
     @Column(name = "active", nullable = false)
-    private Boolean active;  // is the child still enrolled?
+    private Boolean active;
 
     @Column(name = "iac_received_date")
-    private LocalDate iacReceivedDate;  // date when IAC was officially received from CLB
+    private LocalDate iacReceivedDate;
 
     @Column(name = "iac_document_path")
-    private String iacDocumentPath;  // path to uploaded IAC PDF/document
+    private String iacDocumentPath;
+
+    @Column(name = "parent_guardian_name")
+    private String parentGuardianName;
+
+    @Column(name = "parent_guardian_email")
+    private String parentGuardianEmail;
 
     @Column(name = "created_at")
     private LocalDateTime createdAt;
@@ -53,22 +65,22 @@ public class Child {
     @Column(name = "updated_at")
     private LocalDateTime updatedAt;
 
-
     @OneToMany(mappedBy = "child", cascade = CascadeType.ALL, orphanRemoval = true)
     private Set<ChildGoal> childGoals = new HashSet<>();
 
 
-    public Child() {
-    }
+    public Child() {    }
 
-    public Child(String firstName, String lastName, LocalDate dateOfBirth, LocalDate enrollmentDate) {
+    public Child(String childId, String firstName, String lastName, LocalDate dateOfBirth,
+                 String school, LocalDate enrollmentDate) {
+        this.childId = childId;
         this.firstName = firstName;
         this.lastName = lastName;
         this.dateOfBirth = dateOfBirth;
+        this.school = school;
         this.enrollmentDate = enrollmentDate;
         this.active = true;
     }
-
 
     // JPA Lifecycle callbacks
     @PrePersist
@@ -88,6 +100,7 @@ public class Child {
         updatedAt = LocalDateTime.now();
     }
 
+
     public String getFullName() {
         return firstName + " " + lastName;
     }
@@ -95,10 +108,14 @@ public class Child {
 
     public Long getId() {        return id;    }
     public void setId(Long id) {        this.id = id;    }
+    public String getChildId() {        return childId;    }
+    public void setChildId(String childId) {        this.childId = childId;    }
     public String getFirstName() {        return firstName;    }
     public void setFirstName(String firstName) {        this.firstName = firstName;    }
     public String getLastName() {        return lastName;    }
     public void setLastName(String lastName) {        this.lastName = lastName;    }
+    public String getSchool() {        return school;    }
+    public void setSchool(String school) {        this.school = school;    }
     public LocalDate getDateOfBirth() {        return dateOfBirth;    }
     public void setDateOfBirth(LocalDate dateOfBirth) {        this.dateOfBirth = dateOfBirth;    }
     public LocalDate getEnrollmentDate() {        return enrollmentDate;    }
@@ -115,6 +132,10 @@ public class Child {
     public void setIacReceivedDate(LocalDate iacReceivedDate) {        this.iacReceivedDate = iacReceivedDate;    }
     public String getIacDocumentPath() {        return iacDocumentPath;    }
     public void setIacDocumentPath(String iacDocumentPath) {        this.iacDocumentPath = iacDocumentPath;    }
+    public String getParentGuardianName() {        return parentGuardianName;    }
+    public void setParentGuardianName(String parentGuardianName) {        this.parentGuardianName = parentGuardianName;    }
+    public String getParentGuardianEmail() {        return parentGuardianEmail;    }
+    public void setParentGuardianEmail(String parentGuardianEmail) {        this.parentGuardianEmail = parentGuardianEmail;    }
     public LocalDateTime getCreatedAt() {        return createdAt;    }
     public void setCreatedAt(LocalDateTime createdAt) {        this.createdAt = createdAt;    }
     public LocalDateTime getUpdatedAt() {        return updatedAt;    }
@@ -123,7 +144,6 @@ public class Child {
     public void setChildGoals(Set<ChildGoal> childGoals) {        this.childGoals = childGoals;    }
 
 
-    // helper methods for managing child goals
     public void addChildGoal(ChildGoal childGoal) {
         childGoals.add(childGoal);
         childGoal.setChild(this);
@@ -152,8 +172,10 @@ public class Child {
     public String toString() {
         return "Child{" +
                 "id=" + id +
+                ", childId='" + childId + '\'' +
                 ", firstName='" + firstName + '\'' +
                 ", lastName='" + lastName + '\'' +
+                ", school='" + school + '\'' +
                 ", dateOfBirth=" + dateOfBirth +
                 ", active=" + active +
                 '}';

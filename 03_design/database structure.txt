@@ -1,0 +1,21 @@
+Database Structure
+
+goals - All leerdoelen and ontwikkelingsdoelen
+children - Students with IAC
+child_goals - Junction table (child ↔ goal assignment)
+evaluations - Progress assessments
+users - System users
+audit_logs - Action tracking (GDPR)
+
+Relationships:
+User (1) → (M) ChildGoal (assignedBy)
+User (1) → (M) Evaluation (evaluatedBy)
+User (1) → (M) Goal (createdBy - for custom goals)
+User (1) → (M) AuditLog (who performed action)
+
+Child (1) → (M) ChildGoal
+Child (1) → (M) AuditLog
+
+Goal (1) → (M) ChildGoal
+
+ChildGoal (1) → (M) Evaluation

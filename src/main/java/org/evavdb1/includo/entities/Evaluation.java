@@ -13,7 +13,6 @@ public class Evaluation {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    // Many evaluations belong to one child-goal
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "child_goal_id", nullable = false)
     private ChildGoal childGoal;
@@ -26,10 +25,10 @@ public class Evaluation {
     private LocalDate evaluationDate;
 
     @Column(name = "progress_level")
-    private Integer progressLevel;  // Optional: 1-5 scale for progress
+    private Integer progressLevel;
 
     @Column(name = "evaluation_type")
-    private String evaluationType;  // vb "Formele evaluatie", "Informele observatie", "Oudercontact"
+    private String evaluationType;  // vb. "Formele evaluatie", "Informele observatie", "Oudercontact"
 
     @Column(name = "created_at")
     private LocalDateTime createdAt;
@@ -50,7 +49,6 @@ public class Evaluation {
         this.evaluationDate = evaluationDate;
     }
 
-
     // JPA Lifecycle callbacks
     @PrePersist
     protected void onCreate() {
@@ -66,7 +64,6 @@ public class Evaluation {
         updatedAt = LocalDateTime.now();
     }
 
-
     public Long getId() {        return id;    }
     public void setId(Long id) {        this.id = id;    }
     public ChildGoal getChildGoal() {        return childGoal;    }
@@ -74,7 +71,7 @@ public class Evaluation {
     public String getComment() {        return comment;    }
     public void setComment(String comment) {        this.comment = comment;    }
     public LocalDate getEvaluationDate() {        return evaluationDate;    }
-    public void setEvaluationDate(LocalDate evaluationDate) {        this.evaluationDate = evaluationDate;    }
+    public void setEvaluationDate(LocalDate evaluationDate) {        this.evaluationDate = evaluationDate;  }
     public Integer getProgressLevel() {        return progressLevel;    }
     public void setProgressLevel(Integer progressLevel) {        this.progressLevel = progressLevel;    }
     public String getEvaluationType() {        return evaluationType;    }
