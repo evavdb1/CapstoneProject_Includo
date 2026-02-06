@@ -1,4 +1,4 @@
-**Dec 2025/ Jan 2026**    
+**Dec 2025 / Jan 2026** 
 Verzamelen informatie over onderwerp,
 Bestuderen behoeftes en functionaliteiten,
 Leerondersteuner bevraagd (zus),
@@ -6,14 +6,14 @@ Indienen voorstel,
 Creatie database
 
 ---
-**Feb 2026 W1**
+**Feb 2026 W1** 
 Functionaliteiten bepalen,
 User stories en structuur,
 Analyse / documentatie,
 Backend opstarten
 
 ---
-**Feb 2026 W2** 
+**Feb 2026 W2**         
 Logica / services uitwerken
 
 ---
@@ -22,11 +22,11 @@ Endpoints klaar,
 JUnit toevoegen
 
 ---
-**Feb 2026 W4**
+**Feb 2026 W4**         
 Frontend opstarten
 
 ---
-**MAA 2026 W1**
+**MAA 2026 W1**         
 
 ---
 **MAA 2026 W2**           

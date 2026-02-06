@@ -27,7 +27,7 @@ functionele vaardigheden gericht op participatie en dagelijks functioneren.
 Vertrekpunt: het gemeenschappelijk curriculum (GC)
 
 Het IAC gaat uit van het GC, maar past dat aan aan wat realistisch is voor de leerling.
-* Cyclisch proces *
+*Cyclisch proces*
 Het IAC-traject wordt vormgegeven via een handeling-planmatig, cyclisch proces met stappen zoals:
 beginsituatiebepaling
 selectie van doelen
@@ -35,7 +35,7 @@ planning van instructies en aanpassingen
 evaluatie en bijsturing
 feedback en volgende doelen formuleren
 
-* Samenwerking *
+*Samenwerking*
 Doelen worden opgesteld in overleg tussen:
 ondersteuners/leerondersteuners,
 de school/klassenraad,
@@ -47,18 +47,18 @@ de ouders.
 ## Voorbeeldcategorieën van onderwijsdoelen in een IAC
 Deze zijn niet wettelijk voorgeschreven als vaste lijst, maar worden vaak gebruikt als kader bij IAC-werking:
 
-** Cognitieve en academische doelen **
+**Cognitieve en academische doelen**
 Begrijpend taalgebruik op aangepast niveau
 Functioneel rekenen en probleemoplossend denken
 Werken met instructies en taken plannen
 
 
-** Sociaal-emotionele en executieve doelen **
+**Sociaal-emotionele en executieve doelen**
 Samenwerken in groep
 Opbouwen van zelfvertrouwen en zelfsturing
 Opvolgen van routines en instructies
 
-** Levensvaardigheden / praktische doelen **
+**Levensvaardigheden / praktische doelen**
 Zelfstandig materiaal gebruiken
 Organisatie van schooltaken
 Communicatieve vaardigheden in sociale context
@@ -75,31 +75,28 @@ Er is een sterk accent op participatie, welzijn en zelfredzaamheid van de leerli
 ---
 ## TERMINOLOGIE
 
-* IAC-verslag *
+*IAC-verslag*
 Het verslag dat toegang geeft tot een individueel aangepast curriculum (IAC).
 Wordt opgesteld door het Centrum voor Leerlingenbegeleiding (CLB).
 Geeft aan dat het gemeenschappelijk curriculum niet haalbaar is en bepaalt de gerichtheid van het IAC. 
 
 
-* Gemeenschappelijk Curriculum (GC) *
+*Gemeenschappelijk Curriculum (GC)*
 Het standaard curriculum dat alle leerlingen in het gewoon onderwijs volgen.
 Voor leerlingen met specifieke behoeften die dat curriculum wel kunnen volgen, eventueel met extra ondersteuning. 
 
 
-* Zorg- en Leerondersteuning *
+*Zorg- en Leerondersteuning*
 Zorg op maat en leersteun zijn pedagogisch-didactische ondersteuningsmaatregelen binnen het gewoon onderwijs om leerlingen met specifieke onderwijsbehoeften te helpen.
 Wordt gefaciliteerd door het decreet leersteun (vervanging van het vroegere M-decreet).
 
 
-* Ontwikkelingsdoelen / Onderwijsdoelen *
+*Ontwikkelingsdoelen / Onderwijsdoelen*
 Onderwijsdoelen: de door de Vlaamse overheid vastgelegde minimumdoelen voor wat een leerling moet kennen en kunnen. 
 Vlaanderen.be
 Ontwikkelingsdoelen (BuO): voor het buitengewoon onderwijs en soms ook gebruikt bij IAC; aangepast aan individuele noden. 
 
 
-* Handeling-planmatig werken *
+*Handeling-planmatig werken*
 Een cyclisch proces waarin doelen worden geselecteerd, uitgevoerd en geëvalueerd voor leerlingen met een IAC.
 Typisch bestaan er vijf fasen: beginsituatie, doelenselectie, voorbereiding, uitvoering en evaluatie.
-
-
-

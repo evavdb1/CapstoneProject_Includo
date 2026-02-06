@@ -118,12 +118,5 @@ Leerkrachten kunnen:
 Gebruiksvriendelijke interface (gericht op onderwijscontext)
 Gegevensbescherming (GDPR-bewust: minimale persoonsgegevens)
 Uitbreidbaar datamodel (nieuwe doelen, nieuwe schooljaren)
-
-
-### Afbakening (bewust beperkt voor eindwerk)
-Niet inbegrepen:
-Integratie met bestaande platforms (bv. Smartschool, Integrado)
-Automatische rapportgeneratie
-Ouders
 ---
 
