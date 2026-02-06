@@ -1,0 +1,85 @@
+@startuml
+package "includo" {
+
+  class User {
+
+  }
+
+  enum UserRole {
+    ADMIN
+    ZORGLEERKRACHT
+    LEERKRACHT
+    LEERONDERSTEUNER
+    DIRECTEUR
+    CLB
+    SCHOOL
+  }
+
+  class Child {
+    String id
+    String firstName
+    String lastName
+    LocalDate dateOfBirth
+    String school
+    LocalDate enrollmentDate
+    String currentGrade
+    String schoolYear
+    LocalDate iacReceivedDate
+    String iacDocumentPath
+    String guardianName
+    String guardianEmail
+    String notes
+    boolean active
+  }
+
+  class Goal {
+    String id
+    String description
+    GoalDomain domain
+    String subdomain
+    GoalType type
+    GoalSource source
+    boolean active
+    Long createdByUserId
+  }
+
+  class ChildGoal {
+    Long id
+    String childId
+    String goalId
+    Long assignedByUserId
+    int priority
+    LocalDate targetDate
+    String notes
+    GoalStatus status
+    LocalDate assignmentDate
+    LocalDate achievedDate
+  }
+
+  enum GoalStatus {
+    NOT_STARTED, IN_PROGRESS, ACHIEVED, ADJUSTED, DISCONTINUED
+  }
+
+  class Evaluation {
+    Long id
+    Long assignmentId
+    Long evaluatorUserId
+    String comment
+    LocalDate date
+    int progressLevel
+    EvaluationType type
+  }
+
+  class AuditLog {
+    Long id
+    Long userId
+    String action
+    String childId
+    LocalDateTime timestamp
+  }
+
+
+  Child "1  " --> "*" ChildGoal
+  ChildGoalAssignment "1 " --> "* " Evaluation
+}
+@enduml

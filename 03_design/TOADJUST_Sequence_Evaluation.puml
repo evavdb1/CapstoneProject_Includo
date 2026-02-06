@@ -1,0 +1,12 @@
+@startuml
+
+actor User
+
+User -> EvaluationController: POST /assignments/{id}/evaluation
+EvaluationController -> EvaluationService: addEvaluation()
+EvaluationService -> AssignmentRepository: findById()
+EvaluationService -> EvaluationRepository: save()
+EvaluationService -> AuditService: log("evaluation added")
+EvaluationController --> User: evaluated
+
+@enduml

@@ -1,0 +1,98 @@
+@startuml
+!theme plain
+
+entity "User" as user {
+  * id : Long
+  --
+  username : String
+  passwordHash : String
+  role : UserRole
+  lastLogin : LocalDateTime
+  active : boolean
+}
+
+entity "AuditLog" as audit {
+  * id : Long
+  --
+  userId : Long
+  action : String
+  childId : String
+  timestamp : LocalDateTime
+}
+
+entity "Child" as child {
+  * id : String <<PK>>
+  --
+  firstName : String
+  lastName : String
+  dateOfBirth : LocalDate
+  school : String
+  enrollmentDate : LocalDate
+  currentGrade : String
+  schoolYear : String
+  iacReceivedDate : LocalDate
+  iacDocumentPath : String
+  guardianName : String
+  guardianEmail : String
+  notes : String
+  active : boolean
+}
+
+entity "Goal" as goal {
+  * id : String <<PK>>
+  --
+  description : String
+  domain : GoalDomain
+  subdomain : String
+  type : GoalType
+  source : GoalSource
+  active : boolean
+  createdByUserId : Long
+}
+
+entity "ChildGoalAssignment" as assign {
+  * id : Long
+  --
+  childId : String
+  goalId : String
+  assignedByUserId : Long
+  priority : int
+  targetDate : LocalDate
+  notes : String
+  status : GoalStatus
+  assignmentDate : LocalDate
+  achievedDate : LocalDate
+}
+
+entity "Evaluation" as eval {
+  * id : Long
+  --
+  assignmentId : Long
+  evaluatorUserId : Long
+  comment : String
+  date : LocalDate
+  progressLevel : int
+  type : EvaluationType
+}
+
+entity "Report" as report {
+  * id : Long
+  --
+  childId : String
+  generatedByUserId : Long
+  date : LocalDate
+  includedSections : String
+  filePath : String
+}
+
+child ||--o{ assign : "heeft toewijzingen"
+goal ||--o{ assign : "kan toegewezen worden"
+assign ||--o{ eval : "heeft evaluaties"
+child ||--o{ report : "heeft rapporten"
+
+user ||--o{ audit : "maakt logs"
+user ||--o{ assign : "wijst doelen toe"
+user ||--o{ eval : "evalueert"
+user ||--o{ report : "genereert rapporten"
+
+@enduml

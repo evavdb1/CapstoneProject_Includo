@@ -1,0 +1,26 @@
+@startuml
+
+start
+:Gebruiker voert zoekcriteria in;
+
+if (Naam?) then (ja)
+  :Zoek op LIKE;
+else (nee)
+  if (ID?) then (ja)
+    :Zoek exact;
+  else (nee)
+    if (School?) then (ja)
+      :Lijst kinderen van school;
+    else (nee)
+      :Fout: geen criteria;
+      stop
+    endif
+  endif
+endif
+
+:Toon resultaten;
+:Gebruiker selecteert één kind;
+:Laad kindprofiel;
+stop
+
+@enduml

@@ -1,0 +1,19 @@
+@startuml
+
+actor User
+
+User -> ChildController: GET /children/{id}
+ChildController -> ChildService: getChild()
+
+User -> GoalController: GET /goals
+GoalController -> GoalService: searchGoals()
+
+User -> AssignmentController: POST /children/{id}/assign-goal
+AssignmentController -> AssignmentService: assignGoal()
+AssignmentService -> GoalRepository: find()
+AssignmentService -> ChildRepository: find()
+AssignmentService -> AssignmentRepository: save()
+AssignmentService -> AuditService: log("assigned goal")
+AssignmentController --> User: found
+
+@enduml
