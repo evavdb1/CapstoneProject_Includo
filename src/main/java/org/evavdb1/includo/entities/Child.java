@@ -26,14 +26,15 @@ public class Child {
     @Column(name = "last_name", nullable = false)
     private String lastName;
 
-    @Column(name = "school")
-    private String school;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "school_id", nullable = false)
+    private School school;
 
     @Column(name = "date_of_birth")
     private LocalDate dateOfBirth;
 
     @Column(name = "enrollment_date", nullable = false)
-    private LocalDate enrollmentDate;  // registratie in Includo
+    private LocalDate enrollmentDate;  // registered on includo
 
     @Column(name = "current_grade")
     private String currentGrade;  // vb. "1ste leerjaar", "2de leerjaar"
@@ -72,7 +73,7 @@ public class Child {
     public Child() {    }
 
     public Child(String childId, String firstName, String lastName, LocalDate dateOfBirth,
-                 String school, LocalDate enrollmentDate) {
+                 School school, LocalDate enrollmentDate) {
         this.childId = childId;
         this.firstName = firstName;
         this.lastName = lastName;
@@ -81,6 +82,7 @@ public class Child {
         this.enrollmentDate = enrollmentDate;
         this.active = true;
     }
+
 
     // JPA Lifecycle callbacks
     @PrePersist
@@ -100,11 +102,9 @@ public class Child {
         updatedAt = LocalDateTime.now();
     }
 
-
     public String getFullName() {
         return firstName + " " + lastName;
     }
-
 
     public Long getId() {        return id;    }
     public void setId(Long id) {        this.id = id;    }
@@ -114,8 +114,8 @@ public class Child {
     public void setFirstName(String firstName) {        this.firstName = firstName;    }
     public String getLastName() {        return lastName;    }
     public void setLastName(String lastName) {        this.lastName = lastName;    }
-    public String getSchool() {        return school;    }
-    public void setSchool(String school) {        this.school = school;    }
+    public School getSchool() {        return school;    }
+    public void setSchool(School school) {        this.school = school;    }
     public LocalDate getDateOfBirth() {        return dateOfBirth;    }
     public void setDateOfBirth(LocalDate dateOfBirth) {        this.dateOfBirth = dateOfBirth;    }
     public LocalDate getEnrollmentDate() {        return enrollmentDate;    }
@@ -132,8 +132,8 @@ public class Child {
     public void setIacReceivedDate(LocalDate iacReceivedDate) {        this.iacReceivedDate = iacReceivedDate;    }
     public String getIacDocumentPath() {        return iacDocumentPath;    }
     public void setIacDocumentPath(String iacDocumentPath) {        this.iacDocumentPath = iacDocumentPath;    }
-    public String getParentGuardianName() {        return parentGuardianName;    }
-    public void setParentGuardianName(String parentGuardianName) {        this.parentGuardianName = parentGuardianName;    }
+    public String getParentGuardianName() {        return parentGuardianName;   }
+    public void setParentGuardianName(String parentGuardianName) {        this.parentGuardianName = parentGuardianName;   }
     public String getParentGuardianEmail() {        return parentGuardianEmail;    }
     public void setParentGuardianEmail(String parentGuardianEmail) {        this.parentGuardianEmail = parentGuardianEmail;    }
     public LocalDateTime getCreatedAt() {        return createdAt;    }
@@ -175,7 +175,7 @@ public class Child {
                 ", childId='" + childId + '\'' +
                 ", firstName='" + firstName + '\'' +
                 ", lastName='" + lastName + '\'' +
-                ", school='" + school + '\'' +
+                ", school=" + (school != null ? school.getName() : "null") +
                 ", dateOfBirth=" + dateOfBirth +
                 ", active=" + active +
                 '}';

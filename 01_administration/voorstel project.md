@@ -1,6 +1,3 @@
-A full-stack web application developed as a capstone project following one year of professional training in Java programming. The application aims to facilitate teachers in designing and tracking individualized learning pathways for children with mental or physical disabilities, aligned with Flemish educational objectives.
-
-**********************
 Beste Hilal,
 
 Bij deze het voorstel voor mijn eindwerk:
@@ -21,7 +18,8 @@ ontwikkelingsdoelen) overzichtelijk worden weergegeven;
 leerkrachten per kind gepersonaliseerde IAC-doelen kunnen kiezen en opvolgen;
 rapportages en evaluaties per leerling mogelijk zijn.
 
-* Schets van de context:
+---
+## Schets van de context:
 "In Vlaanderen krijgen leerlingen met specifieke onderwijsbehoeften
 een Individueel Aangepast Curriculum (IAC) wanneer ze het
 gemeenschappelijk leerprogramma (GC) niet volledig kunnen volgen.
@@ -33,18 +31,17 @@ raadplegen, selecteren en koppelen aan individuele leerlingen.
 Dit maakt het proces moeilijker dan nodig en weegt op de workload van
 de leerkracht."
 
+---
+## TECHNISCH:
 
-
-TECHNISCH:
-
-1. Doel van de applicatie
+### Doel van de applicatie
 Een webgebaseerde applicatie waarmee leerkrachten en zorgleerkrachten:
 onderwijs- en ontwikkelingsdoelen kunnen raadplegen;
 per leerling met een Individueel Aangepast Curriculum (IAC) doelen kunnen selecteren;
 de voortgang en evaluatie van deze doelen kunnen opvolgen.
 
 
-2. Architectuur (globaal)
+### Architectuur (globaal)
 Frontend (presentatielaag)
 	Webinterface voor leerkrachten
 	Overzicht van leerlingen, doelen en evaluaties
@@ -57,7 +54,7 @@ Database (persistente laag)
 	Relationele database voor gebruikers, leerlingen en leerdoelen
 
 
-3. Technologiekeuze
+### Technologiekeuze
 Backend		Java
 		Spring Boot (REST API)
 		JPA / Hibernate (ORM)
@@ -70,36 +67,36 @@ Authenticatie	Rollen: Leerkracht – Zorgleerkracht – Admin
 		Login via Spring Security (basis)
 
 
-4. Datamodel (kernentiteiten)
+### Datamodel (kernentiteiten)
 
-USER
+**USER**
 id
 naam
 e-mail
 rol
 
-LEERLING
+**LEERLING**
 id
 naam
 geboortedatum
 type curriculum (GC / IAC)
 schooljaar
 
-LEERDOEL
+**LEERDOEL**
 id
 titel
 beschrijving
 domein (bv. taal, wiskunde, zelfredzaamheid)
 bron (eindterm / ontwikkelingsdoel / onderwijsdoel)
 
-IAC_DOEL (koppeltabel)
+**IAC_DOEL** (koppeltabel)
 id
 leerling_id
 leerdoel_id
 startdatum
 status (actief / behaald / stopgezet)
 
-EVALUATIE
+**EVALUATIE**
 id
 iac_doel_id
 datum
@@ -107,7 +104,7 @@ observatie
 score of voortgang
 
 
-5. Functionele vereisten (kernfunctionaliteiten)
+### Functionele vereisten (kernfunctionaliteiten)
 Gebruikers kunnen inloggen
 Leerkrachten kunnen:
 	leerlingen aanmaken en beheren	
@@ -117,21 +114,16 @@ Leerkrachten kunnen:
 	Overzicht per leerling van actieve en behaalde doelen
 
 
-6. Niet-functionele vereisten
+### Niet-functionele vereisten
 Gebruiksvriendelijke interface (gericht op onderwijscontext)
 Gegevensbescherming (GDPR-bewust: minimale persoonsgegevens)
 Uitbreidbaar datamodel (nieuwe doelen, nieuwe schooljaren)
 
 
-7. Afbakening (bewust beperkt voor eindwerk)
+### Afbakening (bewust beperkt voor eindwerk)
 Niet inbegrepen:
 Integratie met bestaande platforms (bv. Smartschool, Integrado)
-Oudertoegang
-Automatische rapportgeneratie (kan optioneel)
-
-
-8. Meerwaarde als eindwerk
-Realistische toepassing in onderwijscontext
-Duidelijke link tussen Java backend, databaseontwerp en webontwikkeling
-Inhoudelijk relevant en praktijkgestuurd (input van zorgleerkracht)
+Automatische rapportgeneratie
+Ouders
+---
 

@@ -11,6 +11,18 @@ hide methods
 hide stereotypes
 
 ' Tables
+table(schools) {
+  primary_key(id) : BIGINT
+  --
+  name : VARCHAR(200) UNIQUE
+  address : VARCHAR(500)
+  phone : VARCHAR(50)
+  email : VARCHAR(100)
+  active : BOOLEAN
+  created_at : DATETIME
+  updated_at : DATETIME
+}
+
 table(goals) {
   primary_key(doel_id) : VARCHAR(50)
   --
@@ -35,7 +47,7 @@ table(children) {
   child_id : VARCHAR(20) UNIQUE
   first_name : VARCHAR(100)
   last_name : VARCHAR(100)
-  school : VARCHAR(200)
+  foreign_key(school_id) : BIGINT
   date_of_birth : DATE
   enrollment_date : DATE
   current_grade : VARCHAR(50)
@@ -88,7 +100,7 @@ table(users) {
   first_name : VARCHAR(100)
   last_name : VARCHAR(100)
   role : ENUM
-  school_name : VARCHAR(200)
+  foreign_key(school_id) : BIGINT
   active : BOOLEAN
   last_login : DATETIME
   created_at : DATETIME
@@ -107,13 +119,13 @@ table(audit_logs) {
   entity_type : VARCHAR(50)
   entity_id : BIGINT
   description : VARCHAR(1000)
-  ip_address : VARCHAR(50)
   action_date : DATETIME
-  old_value : TEXT
-  new_value : TEXT
 }
 
 ' Relationships
+schools "1" -- "0..*" users : has >
+schools "1" -- "0..*" children : has >
+
 users "1" -- "0..*" goals : creates custom goals >
 users "1" -- "0..*" child_goals : assigns >
 users "1" -- "0..*" evaluations : evaluates >
@@ -125,6 +137,12 @@ children "1" -- "0..*" audit_logs : tracked in >
 goals "1" -- "0..*" child_goals : assigned to >
 
 child_goals "1" -- "0..*" evaluations : has >
+
+note right of schools
+  Default schools: School Zee,
+  School Stad, School Dorp
+  ADMIN manages schools
+end note
 
 note right of goals
   Government goals: GC4, GC6, Type 1/2/7/8
@@ -146,12 +164,17 @@ note right of users
   Roles: ADMIN, LEERONDERSTEUNER,
   ZORGLEERKRACHT, LEERKRACHT,
   DIRECTEUR, CLB, SCHOOL
+  
+  School assignment:
+  - ADMIN, LEERONDERSTEUNER, CLB: no school
+  - Others: must have school
 end note
 
 note right of audit_logs
   GDPR compliance
   Tracks all user actions
   Denormalized for reporting
+  No IP address tracking
 end note
 
 @enduml

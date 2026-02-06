@@ -251,7 +251,7 @@ FILE STORAGE:
 - Access only by authorized roles
 
 
-10. System adminstration
+10. System administration
 
 ADMIN FUNCTIONS:
 - Import government goals from Excel
@@ -280,10 +280,7 @@ KEY DESIGN PRINCIPLES
 
 
 TECHNICAL NOTES
-- Backend first, frontend later
-- No Lombok (manual getters/setters)
-- Package: org.evavdb1.includo
-- H2 for development, PostgreSQL for production
+- H2 for development, MySQL for production
 - Spring Boot 3.2.2, Java 17
 - JWT for authentication
 - Flyway for database migrations (production)

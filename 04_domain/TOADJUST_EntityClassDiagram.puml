@@ -1,8 +1,4 @@
 @startuml Includo_Entity_Class_Diagram
-
-' Entity Class Diagram for Includo
-' Shows relationships between domain entities
-
 skinparam classAttributeIconSize 0
 
 class Goal {
@@ -134,11 +130,12 @@ class AuditLog {
   - actionDate : LocalDateTime
 }
 
+
 ' Relationships
-User "1" -- "0..*" Goal : creates custom >
-User "1" -- "0..*" ChildGoal : assigns >
-User "1" -- "0..*" Evaluation : evaluates >
-User "1" -- "0..*" AuditLog : performs >
+UserRole "1" -- "0..*" Goal : creates custom >
+UserRole "1" -- "0..*" ChildGoal : assigns >
+UserRole "1" -- "0..*" Evaluation : evaluates >
+UserRole "1" -- "0..*" AuditLog : performs >
 User "1" -- "1" UserRole : has
 
 Child "1" -- "0..*" ChildGoal : has >

@@ -3,7 +3,6 @@ package org.evavdb1.includo.entities;
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
 
-// AuditLog entity - tracks all user actions and data access for GDPR compliance and security
 @Entity
 @Table(name = "audit_logs", indexes = {
         @Index(name = "idx_user_id", columnList = "user_id"),
@@ -35,10 +34,10 @@ public class AuditLog {
     private String childIdentifier;
 
     @Column(name = "action_type", nullable = false)
-    private String actionType;  // VIEW, CREATE, UPDATE, DELETE, ASSIGN_GOAL, EVALUATE, GENERATE_REPORT, etc.
+    private String actionType;
 
     @Column(name = "entity_type")
-    private String entityType;  // CHILD, GOAL, EVALUATION, CHILD_GOAL, etc.
+    private String entityType;
 
     @Column(name = "entity_id")
     private Long entityId;
@@ -96,7 +95,7 @@ public class AuditLog {
     public String getDescription() {        return description;    }
     public void setDescription(String description) {        this.description = description;    }
     public LocalDateTime getActionDate() {        return actionDate;    }
-    public void setActionDate(LocalDateTime actionDate) {        this.actionDate = actionDate;}
+    public void setActionDate(LocalDateTime actionDate) {        this.actionDate = actionDate;    }
 
 
     @Override

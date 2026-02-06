@@ -38,8 +38,9 @@ public class User {
     @Column(name = "role", nullable = false)
     private UserRole role;
 
-    @Column(name = "school_name")
-    private String schoolName;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "school_id")
+    private School school;  // school (null for ADMIN and LEERONDERSTEUNER)
 
     @Column(name = "active", nullable = false)
     private Boolean active;
@@ -65,6 +66,7 @@ public class User {
         this.lastName = lastName;
         this.role = role;
         this.active = true;
+        this.school = null;
     }
 
 
@@ -82,6 +84,7 @@ public class User {
     protected void onUpdate() {
         updatedAt = LocalDateTime.now();
     }
+
 
     public String getFullName() {
         return firstName + " " + lastName;
@@ -114,6 +117,18 @@ public class User {
                 role == UserRole.LEERKRACHT;
     }
 
+    public boolean isSchoolRestricted() {
+        return role == UserRole.LEERKRACHT ||
+                role == UserRole.ZORGLEERKRACHT ||
+                role == UserRole.DIRECTEUR ||
+                role == UserRole.SCHOOL;
+    }
+
+    public boolean canAccessAllSchools() {
+        return role == UserRole.ADMIN ||
+                role == UserRole.LEERONDERSTEUNER ||
+                role == UserRole.CLB;
+    }
 
     public Long getId() {        return id;    }
     public void setId(Long id) {        this.id = id;    }
@@ -129,8 +144,8 @@ public class User {
     public void setLastName(String lastName) {        this.lastName = lastName;    }
     public UserRole getRole() {        return role;    }
     public void setRole(UserRole role) {        this.role = role;    }
-    public String getSchoolName() {        return schoolName;    }
-    public void setSchoolName(String schoolName) {        this.schoolName = schoolName;    }
+    public School getSchool() {        return school;    }
+    public void setSchool(School school) {        this.school = school;    }
     public Boolean getActive() {        return active;    }
     public void setActive(Boolean active) {        this.active = active;    }
     public LocalDateTime getLastLogin() {        return lastLogin;    }
