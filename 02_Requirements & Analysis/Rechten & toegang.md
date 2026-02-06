@@ -4,8 +4,7 @@ Role-Based Access Control (RBAC) + School-gebaseerde toegang
 ## Rollen
 
 ---
-
-### ADMIN
+#### ADMIN
 - Kan alles uitvoeren
 - Toegang: alle scholen, alle kinderen
 - Importeren van overheidsdoelen via Excel
@@ -14,29 +13,27 @@ Role-Based Access Control (RBAC) + School-gebaseerde toegang
 - Alle functies hieronder
 
 ---
-
 #### ZORGLEERKRACHT
 #### LEERKRACHT
 Deze 2 rollen kunnen gegevens wijzigen, maar alleen binnen hun toegewezen school:
 
 **Rechten:**
-v Toegang: alleen kinderen van hun toegewezen school
-v Kinderen inschrijven/registreren (enkel in eigen school)
-v Kinderen zoeken en bekijken (eigen school)
-v Doelen toewijzen aan kinderen
-v Custom doelen aanmaken (BD_XX_001)
-v Evaluaties toevoegen
-v Doelstatus bijwerken
-v Opmerkingen/notities toevoegen
-v Rapporten genereren
-v IAC-documenten uploaden
-v Kindgegevens bijwerken
-x Geen toegang tot kinderen van andere scholen
-x Geen schoolbeheer
-x Geen gebruikersbeheer
+- Toegang: alleen kinderen van hun toegewezen school
+- Kinderen inschrijven/registreren (enkel in eigen school)
+- Kinderen zoeken en bekijken (eigen school)
+- Doelen toewijzen aan kinderen
+- Custom doelen aanmaken (BD_XX_001)
+- Evaluaties toevoegen
+- Doelstatus bijwerken
+- Opmerkingen/notities toevoegen
+- Rapporten genereren
+- IAC-documenten uploaden
+- Kindgegevens bijwerken
+- Geen toegang tot kinderen van andere scholen
+- Geen schoolbeheer
+- Geen gebruikersbeheer
 
 ---
-
 #### LEERONDERSTEUNER
 Deze rol kan gegevens wijzigen in alle scholen:
 
@@ -52,56 +49,53 @@ v Opmerkingen/notities toevoegen
 v Rapporten genereren
 
 ---
-
 #### DIRECTEUR (School directeur)
 #### SCHOOL (School medewerker)
 Deze 2 rollen zijn read‑only en zien enkel hun toegewezen school:
 
 **Rechten:**
-v Toegang: alleen kinderen van hun toegewezen school
-v Kinderen zoeken op naam (eigen school)
-v Kindgegevens bekijken
-v Toegewezen doelen bekijken
-v Evaluaties bekijken
-v Rapporten genereren/bekijken
-x Geen toegang tot andere scholen
-x Niets wijzigen
-x Geen kinderen inschrijven
-x Geen doelen toewijzen
-x Geen custom doelen aanmaken
-x Geen evaluaties toevoegen
+- Toegang: alleen kinderen van hun toegewezen school
+- Kinderen zoeken op naam (eigen school)
+- Kindgegevens bekijken
+- Toegewezen doelen bekijken
+- Evaluaties bekijken
+- Rapporten genereren/bekijken
+- Geen toegang tot andere scholen
+- Niets wijzigen
+- Geen kinderen inschrijven
+- Geen doelen toewijzen
+- Geen custom doelen aanmaken
+- Geen evaluaties toevoegen
 
 ---
-
 #### CLB (CLB medewerker)
 Deze rol is read‑only maar heeft toegang tot alle scholen:
 
 **Rechten:**
-v Toegang: alle scholen, alle kinderen
-v Kinderen zoeken op naam (alle scholen)
-v Kindgegevens bekijken
-v Toegewezen doelen bekijken
-v Evaluaties bekijken
-v Rapporten genereren/bekijken
-x Niets wijzigen
-x Geen kinderen inschrijven
-x Geen doelen toewijzen
-x Geen custom doelen aanmaken
-x Geen evaluaties toevoegen
+- Toegang: alle scholen, alle kinderen
+- Kinderen zoeken op naam (alle scholen)
+- Kindgegevens bekijken
+- Toegewezen doelen bekijken
+- Evaluaties bekijken
+- Rapporten genereren/bekijken
+- Niets wijzigen
+- Geen kinderen inschrijven
+- Geen doelen toewijzen
+- Geen custom doelen aanmaken
+- Geen evaluaties toevoegen
 
 ---
 
 ## School toewijzing
 
-ADMIN	            Geen school, alle kinderen
-LEERONDERSTEUNER	Geen school, alle kinderen
-CLB	                Geen school, alle kinderen
-ZORGLEERKRACHT	    Moet school hebben,	Enkel eigen
-LEERKRACHT	        Moet school hebben,	Enkel eigen
-DIRECTEUR	        Moet school hebben,	Enkel eigen
-SCHOOL	            Moet school hebben,	Enkel eigen
+* ADMIN geen school, alle kinderen
+* LEERONDERSTEUNER geen school, alle kinderen
+* CLB geen school, alle kinderen
+* ZORGLEERKRACHT moet school hebben,	enkel eigen lln
+* LEERKRACHT moet school hebben, enkel eigen lln
+* DIRECTEUR moet school hebben,	enkel eigen lln
+* SCHOOL moet school hebben, enkel eigen lln
 
----
 ---
 
 ## Rechtenmatrix
@@ -126,4 +120,4 @@ SCHOOL	            Moet school hebben,	Enkel eigen
 
 ---
 
-**Total: 7 roles, 2 access scopes, 2 permission levels (modify vs view-only)**
+**Totaal: 7 rollen, 2 toegangsniveaus, 2 machtigingsniveaus (modify vs view-only)**

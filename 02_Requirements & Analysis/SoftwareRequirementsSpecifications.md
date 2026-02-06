@@ -1,11 +1,14 @@
-1. SRS – Includo 
-1. Inleiding
-1.1 Doel van dit document
+#SRS – Includo 
+
+##Inleiding
+
+### Doel van dit document
 Dit Software Requirements Specification (SRS) document beschrijft alle functionele en niet‑functionele vereisten van Includo, een GDPR‑conforme applicatie voor het beheren van kinderen, doelen, evaluaties en rapporten binnen het lager onderwijs.
 
-1.2 Scope
+### Scope
 Includo ondersteunt:
 - Gebruikersbeheer en rollen
+- School toewijzing
 - Doelenbeheer (overheid + custom)
 - Kindbeheer
 - Doeltoewijzing
@@ -18,104 +21,103 @@ Includo ondersteunt:
 Technische context:
 - Java 17, Spring Boot 3.2.2
 - Package: org.evavdb1.includo
-- H2 (development), MySQL/PostgreSQL (productie)
+- H2 (development), MySQL (productie)
 - JWT authenticatie
 - Flyway migraties
 - MapStruct voor DTO‑mapping
 
-1.3 Definities
+### Definities
 IAC – Individueel Aangepast Curriculum
-GC – Overheidsleerdoelen
+GC – Leerdoelen
+Tx – Ontwikkelingsdoelen
 BD – Bijkomend Doel (custom)
 RBAC – Role‑Based Access Control
+---
 
+## Overzicht van het systeem
+Includo is een backend‑first systeem dat gebruikers toelaat om per kind doelen toe te wijzen, evaluaties toe te voegen, rapporten te genereren en alle acties te auditen. 
+De applicatie werkt volgens het principe één kind tegelijk, zo blijft de focus op het kind behouden.
+---
 
-2. Overzicht van het systeem
-Includo is een backend‑first systeem dat gebruikers toelaat om per kind doelen toe te wijzen, evaluaties toe te voegen, rapporten te genereren en alle acties te auditen. De applicatie werkt volgens het principe één kind tegelijk.
+## Gebruikersrollen & Rechten
 
-
-3. Gebruikersrollen & Rechten
-ADMIN	Volledige toegang, gebruikersbeheer, import leerdoelen, batch 	updates
-ZORGLEERKRACHT	Kindbeheer, doelen toewijzen, evalueren, custom doelen 	maken
-LEERKRACHT	Idem als zorgleerkracht
-LEERONDERSTEUNER	idem als zorgleerkracht
-DIRECTEUR	Alleen lezen 
+ADMIN	Volledige toegang, gebruikersbeheer, import leerdoelen, batch updates
+ZORGLEERKRACHT	Kindbeheer, doelen toewijzen, evalueren, custom doelen maken
+LEERKRACHT	Idem als zorgleerkracht, enkel eigen school
+LEERONDERSTEUNER	Idem als zorgleerkracht, enkel eigen school
+DIRECTEUR	Alleen lezen, enkel eigen school
 CLB	Alleen lezen
-SCHOOL	Alleen lezen
+SCHOOL	Alleen lezen, enkel eigen
+---
 
+## Functionele vereisten
 
-4. Functionele vereisten
-4.1 Authenticatie & Gebruikersbeheer
+### Authenticatie & Gebruikersbeheer
 - Inloggen via JWT
 - Wachtwoord hashing (BCrypt)
 - Laatste login bijhouden
 - Audit trail voor elke toegang tot een kinddossier
 - RBAC op alle endpoints
 
-4.2 Doelenbeheer
+### Doelenbeheer
 - Opslag van overheidsgroepen (GC4, GC6, later GC2, GCK)
-- Opslag van ontwikkelingsdoelen (Type 1,2,7,8)
+- Opslag van ontwikkelingsdoelen 
 - Aanmaken van custom doelen (BD_XX_001)
 - Zoeken/filteren op domein, subdomein, type, bron, tekst
 - Import via Excel (ADMIN)
 - Activeren/deactiveren van doelen
 
-4.3 Kindbeheer
+### Kindbeheer
 - Kind-ID: C-YYYY-NNNN
 - Opslag van persoonsgegevens, schoolinfo, IAC-document
 - Zoeken op naam, ID, school
 - Kindprofiel met doelen, evaluaties, opmerkingen, events
 - Rapportgeneratie
 
-4.4 Doeltoewijzing
+### Doeltoewijzing
 - Doelen toewijzen aan één kind tegelijk
 - Prioriteit, streefdatum, notities
 - Statusbeheer (NOT_STARTED → ACHIEVED, …)
 - Automatisch achieved‑datum
 - Audit logging
 
-4.5 Evaluaties
+### Evaluaties
 - Evaluatie koppelen aan child‑goal
 - Commentaar, datum, type, progressieniveau
 - Evaluatiegeschiedenis met filters
 - Audit logging
 
-4.6 Rapporten
+### Rapporten
 - PDF‑generatie
 - Selecteerbare onderdelen
 - Eindrapport bevat alles
 - Download + e‑mail naar ouder
 - Logging wie rapport genereerde
 
-4.7 Batch‑operaties
+### Batch‑operaties
 - Schooljaar update
 - Groepsupdate van leerjaar
+---
 
-
-5. Niet‑functionele vereisten
-5.1 Veiligheid
+## niet‑functionele vereisten
+ 
+### Veiligheid
 - GDPR‑conform
 - JWT
 - BCrypt
 - Toegangslogs
 - Veilige opslag van IAC‑documenten
 
-5.2 Performantie
+### Performantie
 - Geïndexeerde zoekopdrachten
 - Snelle PDF‑generatie
 
-5.3 Onderhoudbaarheid
+### Onderhoudbaarheid
 - Geen Lombok
 - MapStruct
 - Duidelijke lagenstructuur
+---
 
+## Toekomstige uitbreidingen 
 
-6. Beperkingen
-- Enkel platte tekst voor notities
-- Eén kind tegelijk
-- Geen batch‑doeltoewijzing
-
-
-7. Toekomstige uitbreidingen 
-- GC2 en GCK
-- Extra domeinen
+- GC2 en GCK (2de leerjaar en kleuters)

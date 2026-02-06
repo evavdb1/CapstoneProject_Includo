@@ -19,7 +19,8 @@ leerkrachten per kind gepersonaliseerde IAC-doelen kunnen kiezen en opvolgen;
 rapportages en evaluaties per leerling mogelijk zijn.
 
 ---
-## Schets van de context:
+
+### Schets van de context:
 "In Vlaanderen krijgen leerlingen met specifieke onderwijsbehoeften
 een Individueel Aangepast Curriculum (IAC) wanneer ze het
 gemeenschappelijk leerprogramma (GC) niet volledig kunnen volgen.
@@ -32,7 +33,6 @@ Dit maakt het proces moeilijker dan nodig en weegt op de workload van
 de leerkracht."
 
 ---
-## TECHNISCH:
 
 ### Doel van de applicatie
 Een webgebaseerde applicatie waarmee leerkrachten en zorgleerkrachten:
@@ -40,6 +40,7 @@ onderwijs- en ontwikkelingsdoelen kunnen raadplegen;
 per leerling met een Individueel Aangepast Curriculum (IAC) doelen kunnen selecteren;
 de voortgang en evaluatie van deze doelen kunnen opvolgen.
 
+---
 
 ### Architectuur (globaal)
 Frontend (presentatielaag)
@@ -53,19 +54,23 @@ Backend (logica & API)
 Database (persistente laag)
 	Relationele database voor gebruikers, leerlingen en leerdoelen
 
+---
 
 ### Technologiekeuze
-Backend		Java
-		Spring Boot (REST API)
-		JPA / Hibernate (ORM)
+Backend	
+Java, Spring Boot (REST API), JPA / Hibernate (ORM)
 
-Frontend	HTML, CSS, JavaScript
+Frontend	
+HTML, CSS, JavaScript
 
-Database	MySQL 
+Database	
+MySQL 
 
-Authenticatie	Rollen: Leerkracht – Zorgleerkracht – Admin
+Authenticatie	
+Rollen: Leerkracht – Zorgleerkracht – Admin
 		Login via Spring Security (basis)
 
+---
 
 ### Datamodel (kernentiteiten)
 
@@ -103,6 +108,7 @@ datum
 observatie
 score of voortgang
 
+---
 
 ### Functionele vereisten (kernfunctionaliteiten)
 Gebruikers kunnen inloggen
@@ -113,10 +119,12 @@ Leerkrachten kunnen:
 	voortgang en evaluaties registreren
 	Overzicht per leerling van actieve en behaalde doelen
 
+---
 
 ### Niet-functionele vereisten
 Gebruiksvriendelijke interface (gericht op onderwijscontext)
 Gegevensbescherming (GDPR-bewust: minimale persoonsgegevens)
 Uitbreidbaar datamodel (nieuwe doelen, nieuwe schooljaren)
+
 ---
 
