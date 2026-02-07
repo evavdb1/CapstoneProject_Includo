@@ -31,10 +31,10 @@ JUnit toevoegen
 Frontend opstarten
 
 ---
-**MAA 2026 W1**         
+**Maa 2026 W1**         
 
 ---
-**MAA 2026 W2**           
+**Maa 2026 W2**           
 
 Aanpassingen
 

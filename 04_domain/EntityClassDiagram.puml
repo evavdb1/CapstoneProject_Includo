@@ -1,87 +1,6 @@
 @startuml Includo_Entity_Class_Diagram
 skinparam classAttributeIconSize 0
 
-class Goal {
-  - doelId : String
-  - titel : String
-  - doel : String
-  - domein : String
-  - subdomein : String
-  - typeDoel : String
-  - onderwijsniveau : String
-  - type : String
-  - bron : String
-  - actief : Boolean
-  - isCustom : Boolean
-  - createdBy : User
-  - createdAt : LocalDateTime
-  - updatedAt : LocalDateTime
-}
-
-class Child {
-  - id : Long
-  - childId : String
-  - firstName : String
-  - lastName : String
-  - school : String
-  - dateOfBirth : LocalDate
-  - enrollmentDate : LocalDate
-  - currentGrade : String
-  - schoolYear : String
-  - notes : String
-  - active : Boolean
-  - iacReceivedDate : LocalDate
-  - iacDocumentPath : String
-  - parentGuardianName : String
-  - parentGuardianEmail : String
-  - createdAt : LocalDateTime
-  - updatedAt : LocalDateTime
-  --
-  + getFullName() : String
-  + addChildGoal(ChildGoal)
-  + removeChildGoal(ChildGoal)
-}
-
-class ChildGoal {
-  - id : Long
-  - child : Child
-  - goal : Goal
-  - status : GoalStatus
-  - assignedDate : LocalDate
-  - targetDate : LocalDate
-  - achievedDate : LocalDate
-  - notes : String
-  - priority : Integer
-  - assignedBy : User
-  - createdAt : LocalDateTime
-  - updatedAt : LocalDateTime
-  --
-  + addEvaluation(Evaluation)
-  + removeEvaluation(Evaluation)
-}
-
-enum GoalStatus {
-  NOT_STARTED
-  IN_PROGRESS
-  ACHIEVED
-  ADJUSTED
-  DISCONTINUED
-  --
-  + getDutchName() : String
-}
-
-class Evaluation {
-  - id : Long
-  - childGoal : ChildGoal
-  - comment : String
-  - evaluationDate : LocalDate
-  - progressLevel : Integer
-  - evaluationType : String
-  - evaluatedBy : User
-  - createdAt : LocalDateTime
-  - updatedAt : LocalDateTime
-}
-
 class User {
   - id : Long
   - username : String
@@ -116,6 +35,101 @@ enum UserRole {
   + getDescription() : String
 }
 
+class Child {
+  - id : Long
+  - childId : String
+  - firstName : String
+  - lastName : String
+  - school : String
+  - dateOfBirth : LocalDate
+  - enrollmentDate : LocalDate
+  - currentGrade : String
+  - schoolYear : String
+  - notes : String
+  - active : Boolean
+  - iacReceivedDate : LocalDate
+  - iacDocumentPath : String
+  - parentGuardianName : String
+  - parentGuardianEmail : String
+  - createdAt : LocalDateTime
+  - updatedAt : LocalDateTime
+  --
+  + getFullName() : String
+  + addChildGoal(ChildGoal)
+  + removeChildGoal(ChildGoal)
+}
+
+class School {
+  - id : Long
+  - name : String
+  - address : String
+  - phone : String
+  - email : String
+  - active : Boolean
+  - createdAt : LocalDateTime
+  - updatedAt : LocalDateTime
+  - users : HashSet<User>
+  - children : HashSet<Child>
+}
+
+class Goal {
+  - doelId : String
+  - titel : String
+  - doel : String
+  - domein : String
+  - subdomein : String
+  - typeDoel : String
+  - onderwijsniveau : String
+  - type : String
+  - bron : String
+  - actief : Boolean
+  - isCustom : Boolean
+  - createdBy : User
+  - createdAt : LocalDateTime
+  - updatedAt : LocalDateTime
+}
+
+class ChildGoal {
+  - id : Long
+  - child : Child
+  - goal : Goal
+  - status : GoalStatus
+  - assignedDate : LocalDate
+  - targetDate : LocalDate
+  - achievedDate : LocalDate
+  - notes : String
+  - priority : Integer
+  - assignedBy : User
+  - createdAt : LocalDateTime
+  - updatedAt : LocalDateTime
+  - evaluations : List<Evaluation>
+  --
+  + addEvaluation(Evaluation)
+  + removeEvaluation(Evaluation)
+}
+
+enum GoalStatus {
+  NOT_STARTED
+  IN_PROGRESS
+  ACHIEVED
+  ADJUSTED
+  DISCONTINUED
+  --
+  + getDutchName() : String
+}
+
+class Evaluation {
+  - id : Long
+  - childGoal : ChildGoal
+  - comment : String
+  - evaluationDate : LocalDate
+  - progressLevel : Integer
+  - evaluationType : String
+  - evaluatedBy : User
+  - createdAt : LocalDateTime
+  - updatedAt : LocalDateTime
+}
+
 class AuditLog {
   - id : Long
   - user : User
@@ -132,14 +146,13 @@ class AuditLog {
 
 
 ' Relationships
-UserRole "1" -- "0..*" Goal : creates custom >
-UserRole "1" -- "0..*" ChildGoal : assigns >
-UserRole "1" -- "0..*" Evaluation : evaluates >
-UserRole "1" -- "0..*" AuditLog : performs >
 User "1" -- "1" UserRole : has
 
+UserRole "1" -- "0..*" Child : cares for >
+UserRole "1" -- "1" School : has >
+
 Child "1" -- "0..*" ChildGoal : has >
-Child "1" -- "0..*" AuditLog : tracked in >
+Child "1" -- "1" School : has >
 
 Goal "1" -- "0..*" ChildGoal : assigned via >
 

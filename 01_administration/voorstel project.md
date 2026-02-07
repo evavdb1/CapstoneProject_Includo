@@ -20,7 +20,7 @@ rapportages en evaluaties per leerling mogelijk zijn.
 
 ---
 
-### Schets van de context:
+### Schets van de context
 "In Vlaanderen krijgen leerlingen met specifieke onderwijsbehoeften
 een Individueel Aangepast Curriculum (IAC) wanneer ze het
 gemeenschappelijk leerprogramma (GC) niet volledig kunnen volgen.

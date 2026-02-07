@@ -288,12 +288,9 @@ GDPR compliance - tracks all user actions and data access.
 
 **Pattern:**
 ```java
-// Service layer checks user's school
 if (user.isSchoolRestricted()) {
-    // Use school-specific query
     children = childRepository.findBySchoolAndActiveTrue(user.getSchool());
 } else {
-    // User can access all schools
     children = childRepository.findByActiveTrue();
 }
 ```
@@ -319,7 +316,6 @@ if (user.isSchoolRestricted()) {
 
 **Pattern:**
 ```java
-// After any data modification
 auditLogRepository.save(new AuditLog(
     currentUser,
     child,
@@ -336,7 +332,6 @@ auditLogRepository.save(new AuditLog(
 
 **Pattern:**
 ```java
-// Optional parameters in @Query
 @Query("WHERE (:param IS NULL OR field = :param)")
 ```
 
@@ -419,13 +414,3 @@ auditLogRepository.save(new AuditLog(
 
 ---
 
-## Next Steps
-
-After repositories, we build:
-
-1. **Service Layer** - Business logic
-2. **DTO Layer** - Data transfer objects
-3. **Controller Layer** - REST endpoints
-4. **Security Layer** - JWT, role-based access
-
-Repositories are complete and ready for service layer! ✅

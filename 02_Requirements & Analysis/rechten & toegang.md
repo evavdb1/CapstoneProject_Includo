@@ -38,15 +38,15 @@ Deze 2 rollen kunnen gegevens wijzigen, maar alleen binnen hun toegewezen school
 Deze rol kan gegevens wijzigen in alle scholen:
 
 **Rechten:**
-v Toegang: alle scholen, alle kinderen
-v Kinderen inschrijven (in elke school)
-v Kinderen zoeken en bekijken (alle scholen)
-v Doelen toewijzen
-v Custom doelen aanmaken (BD_XX_001)
-v Evaluaties toevoegen
-v Doelstatus bijwerken
-v Opmerkingen/notities toevoegen
-v Rapporten genereren
+- Toegang: alle scholen, alle kinderen
+- Kinderen inschrijven (in elke school)
+- Kinderen zoeken en bekijken (alle scholen)
+- Doelen toewijzen
+- Custom doelen aanmaken (BD_XX_001)
+- Evaluaties toevoegen
+- Doelstatus bijwerken
+- Opmerkingen/notities toevoegen
+- Rapporten genereren
 
 ---
 #### DIRECTEUR (School directeur)

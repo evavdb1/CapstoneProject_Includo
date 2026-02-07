@@ -1,11 +1,12 @@
-#SRS – Includo 
+# SRS – Includo 
 
-##Inleiding
+## Inleiding
 
 ### Doel van dit document
 Dit Software Requirements Specification (SRS) document beschrijft alle functionele en niet‑functionele vereisten van Includo, een GDPR‑conforme applicatie voor het beheren van kinderen, doelen, evaluaties en rapporten binnen het lager onderwijs.
 
 ### Scope
+
 Includo ondersteunt:
 - Gebruikersbeheer en rollen
 - School toewijzing
@@ -27,27 +28,31 @@ Technische context:
 - MapStruct voor DTO‑mapping
 
 ### Definities
-IAC – Individueel Aangepast Curriculum
-GC – Leerdoelen
-Tx – Ontwikkelingsdoelen
-BD – Bijkomend Doel (custom)
-RBAC – Role‑Based Access Control
+
+* GC – Leerdoelen
+* Tx – Ontwikkelingsdoelen
+* BD – Bijkomend Doel (custom)
+* RBAC – Role‑Based Access Control
+
 ---
 
 ## Overzicht van het systeem
+
 Includo is een backend‑first systeem dat gebruikers toelaat om per kind doelen toe te wijzen, evaluaties toe te voegen, rapporten te genereren en alle acties te auditen. 
 De applicatie werkt volgens het principe één kind tegelijk, zo blijft de focus op het kind behouden.
+
 ---
 
 ## Gebruikersrollen & Rechten
 
-ADMIN	Volledige toegang, gebruikersbeheer, import leerdoelen, batch updates
-ZORGLEERKRACHT	Kindbeheer, doelen toewijzen, evalueren, custom doelen maken
-LEERKRACHT	Idem als zorgleerkracht, enkel eigen school
-LEERONDERSTEUNER	Idem als zorgleerkracht, enkel eigen school
-DIRECTEUR	Alleen lezen, enkel eigen school
-CLB	Alleen lezen
-SCHOOL	Alleen lezen, enkel eigen
+- ADMIN	Volledige toegang, gebruikersbeheer, import leerdoelen, batch updates
+- ZORGLEERKRACHT Kindbeheer, doelen toewijzen, evalueren, custom doelen maken
+- LEERKRACHT Idem als zorgleerkracht, enkel eigen school
+- LEERONDERSTEUNER Idem als zorgleerkracht, enkel eigen school
+- DIRECTEUR	Alleen lezen, enkel eigen school
+- CLB Alleen lezen
+- SCHOOL Alleen lezen, enkel eigen
+
 ---
 
 ## Functionele vereisten
@@ -97,6 +102,7 @@ SCHOOL	Alleen lezen, enkel eigen
 ### Batch‑operaties
 - Schooljaar update
 - Groepsupdate van leerjaar
+
 ---
 
 ## niet‑functionele vereisten
@@ -116,8 +122,9 @@ SCHOOL	Alleen lezen, enkel eigen
 - Geen Lombok
 - MapStruct
 - Duidelijke lagenstructuur
+
 ---
 
-## Toekomstige uitbreidingen 
+## Toekomstige uitbreidingen
 
 - GC2 en GCK (2de leerjaar en kleuters)

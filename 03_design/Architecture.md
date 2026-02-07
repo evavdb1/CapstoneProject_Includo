@@ -97,25 +97,29 @@ Includo/
 │   │               ├── V1__create_tables.sql
 │   │               └── V2__insert_goals.sql
 │   │
-│   └── test/java/
-│           └── org/evavdb1/includo/
-│                   ├── IncludoApplicationtest 
-│                   │
-│                   ├── repository/ 
-│                   │   ├── GoalRepositoryTest.java
-│                   │   ├── ChildRepositoryTest.java
-│                   │   └── ChildGoalRepositoryTest.java
-│                   │
-│                   ├── service/    
-│                   │   ├── GoalServiceTest.java
-│                   │   ├── ChildServiceTest.java
-│                   │   └── ChildGoalServiceTest.java
-│                   │
-│                   └── controller/ 
-│                       ├── GoalControllerTest.java
-│                       ├── ChildControllerTest.java
-│                       └── ChildGoalControllerTest.java
-│
+│   ├── test/java/
+│   │       └── org/evavdb1/includo/
+│   │               │
+│   │               ├── IncludoApplicationtest 
+│   │               │
+│   │               ├── repository/ 
+│   │               │   ├── GoalRepositoryTest.java
+│   │               │   ├── ChildRepositoryTest.java
+│   │               │   └── ChildGoalRepositoryTest.java
+│   │               │
+│   │               ├── service/    
+│   │               │   ├── GoalServiceTest.java
+│   │               │   ├── ChildServiceTest.java
+│   │               │   └── ChildGoalServiceTest.java
+│   │               │
+│   │               └── controller/ 
+│   │                   ├── GoalControllerTest.java
+│   │                   ├── ChildControllerTest.java
+│   │                    └── ChildGoalControllerTest.java
+│   │
+│   └── uploaded_iac_documents/
+│            
+│                  
 ├── pom.xml         
 ├── .gitignore      
 ├── CONFIG_README.md
@@ -175,6 +179,7 @@ User (1) ←→ (M) Comment (who commented)
 User (1) ←→ (M) AuditLog (who accessed what child)
 
 Child (1) ←→ (1) IacDocument
+
 ---
 
 ## MAVEN DEPENDENCIES (pom.xml)
@@ -187,6 +192,7 @@ Child (1) ←→ (1) IacDocument
 - springdoc-openapi-ui (Swagger/OpenAPI documentation)
 - poi / poi-ooxml (for Excel import)
 - flyway (database migrations)
+
 ---
 
 ## NOTES
@@ -198,4 +204,5 @@ Child (1) ←→ (1) IacDocument
 6. Audit logging tracks who accessed/modified data
 7. File storage for IAC documents separate from database
 8. Test structure mirrors main structure
+
 ---
