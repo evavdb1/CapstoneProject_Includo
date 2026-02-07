@@ -1,5 +1,8 @@
 - adjust all documentation
 - adjust tree
 - db schema
-- new functionalities
+
+
+- figure out input excel
+             input dummies (json, all kinds users - children - schools )
 
