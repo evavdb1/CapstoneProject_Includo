@@ -13,3 +13,12 @@
 - school aanmaken
 - user aanmaken
 
+## FLOW niet-schoolgebonden / alle kinderen
+- toevoegen doelen
+- evalueren
+
+## FLOW schoolgebonden / enkel kinderen school
+- aanmaken kind en dossier
+- toeveogen doelen
+- evalueren
+
