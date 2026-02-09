@@ -25,23 +25,23 @@ Includo/
 │   │   │           │   ├── User.java           
 │   │   │           │   └── UserRole.java
 │   │   │           │
-│   │   │           ├── repository/             
+│   │   │           ├── repositories/             
 │   │   │           │   ├── GoalRepository.java 
 │   │   │           │   ├── ChildRepository.java     
 │   │   │           │   ├── ChildGoalRepository.java 
 │   │   │           │   ├── EvaluationRepository.java
-│   │   │           │   ├── CommentRepository.java   
+│   │   │           │   ├── SchoolRepository.java   
 │   │   │           │   ├── UserRepository.java      
-│   │   │           │   └── IacDocumentRepository.java
+│   │   │           │   └── AuditLogRepository.java
 │   │   │           │
-│   │   │           ├── service/                      
-│   │   │           │   ├── .java          
-│   │   │           │   ├── .java         
-│   │   │           │   ├── .java     
-│   │   │           │   ├── .java    
-│   │   │           │   ├── .java        
-│   │   │           │   ├── .java          
-│   │   │           │   └── .java   
+│   │   │           ├── services/                      
+│   │   │           │   ├── GoalService.java          
+│   │   │           │   ├── ChildService.java         
+│   │   │           │   ├── ChildGoalService.java     
+│   │   │           │   ├── EvaluationService.java    
+│   │   │           │   ├── SchoolService.java        
+│   │   │           │   ├── UserService.java          
+│   │   │           │   └── AuditService.java   
 │   │   │           │
 │   │   │           ├── dto/                          
 │   │   │           │   ├── GoalDTO.java              
