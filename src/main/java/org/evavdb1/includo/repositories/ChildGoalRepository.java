@@ -13,6 +13,11 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 
+/**
+ * Repository for ChildGoal entity
+ * Manages the assignment and tracking of goals for children
+ */
+
 @Repository
 public interface ChildGoalRepository extends JpaRepository<ChildGoal, Long> {
 

@@ -6,6 +6,11 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * ChildGoal entity - represents the assignment of a goal to a child
+ * This is the junction table between Child and Goal with additional tracking information
+ */
+
 @Entity
 @Table(name = "child_goals")
 public class ChildGoal {

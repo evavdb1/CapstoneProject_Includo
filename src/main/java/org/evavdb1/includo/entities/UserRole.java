@@ -1,5 +1,9 @@
 package org.evavdb1.includo.entities;
 
+/**
+ * Status of a goal assigned to a child
+ */
+
 public enum UserRole {
     ADMIN("Admin", "Volledige toegang - alles"),
     LEERONDERSTEUNER("Leerondersteuner", "Kan kinderen inschrijven, doelen toewijzen, evalueren, custom doelen maken"),

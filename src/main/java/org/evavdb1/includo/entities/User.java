@@ -5,6 +5,11 @@ import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import java.time.LocalDateTime;
 
+/**
+ * User entity - represents users of the Includo system
+ * (Zorgleerkracht, Leerkracht, Zorgondersteuner, Directeur, CLB, Admin)
+ */
+
 @Entity
 @Table(name = "users")
 public class User {

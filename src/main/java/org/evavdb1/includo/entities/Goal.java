@@ -4,6 +4,11 @@ import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import java.time.LocalDateTime;
 
+/**
+ * Goal entity - represents both Leerdoelen (GC) and Ontwikkelingsdoelen (Type 1,2,7,8)
+ * Can be imported from government database OR created by teachers (custom ontwikkelingsdoelen)
+ */
+
 @Entity
 @Table(name = "goals", indexes = {
         @Index(name = "idx_domein", columnList = "domein"),

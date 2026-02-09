@@ -5,6 +5,10 @@ import jakarta.validation.constraints.NotBlank;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 
+/**
+ * Evaluation entity - represents an evaluation/assessment of a child's progress on a goal
+ */
+
 @Entity
 @Table(name = "evaluations")
 public class Evaluation {

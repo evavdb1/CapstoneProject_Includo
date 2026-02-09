@@ -10,6 +10,11 @@ import org.springframework.stereotype.Repository;
 import java.time.LocalDateTime;
 import java.util.List;
 
+/**
+ * Repository for AuditLog entity
+ * GDPR compliance - tracks all user actions and data access
+ */
+
 @Repository
 public interface AuditLogRepository extends JpaRepository<AuditLog, Long> {
 

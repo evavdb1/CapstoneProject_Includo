@@ -1,5 +1,9 @@
 package org.evavdb1.includo.entities;
 
+/**
+ * User roles in the Includo system
+ */
+
 public enum GoalStatus {
     NOT_STARTED("Niet begonnen"),
     IN_PROGRESS("Bezig"),

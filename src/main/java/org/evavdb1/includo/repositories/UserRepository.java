@@ -8,6 +8,11 @@ import org.springframework.stereotype.Repository;
 import java.util.List;
 import java.util.Optional;
 
+/**
+ * Repository for User entity
+ * Handles authentication and user management
+ */
+
 @Repository
 public interface UserRepository extends JpaRepository<User, Long> {
 

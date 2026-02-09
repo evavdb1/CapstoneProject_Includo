@@ -6,6 +6,11 @@ import org.springframework.stereotype.Repository;
 import java.util.List;
 import java.util.Optional;
 
+/**
+ * Repository for School entity
+ * Manages schools in the system
+ */
+
 @Repository
 public interface SchoolRepository extends JpaRepository<School, Long> {
 

@@ -10,6 +10,11 @@ import org.springframework.stereotype.Repository;
 import java.time.LocalDate;
 import java.util.List;
 
+/**
+ * Repository for Evaluation entity
+ * Handles progress assessments and evaluations
+ */
+
 @Repository
 public interface EvaluationRepository extends JpaRepository<Evaluation, Long> {
 
@@ -17,7 +22,7 @@ public interface EvaluationRepository extends JpaRepository<Evaluation, Long> {
     List<Evaluation> findByEvaluatedBy(User evaluatedBy);
     List<Evaluation> findByEvaluationType(String evaluationType);
 
-    // Find evaluations in a date range for a child-goal
+    // find evaluations in a date range for a child-goal
     @Query("SELECT e FROM Evaluation e WHERE e.childGoal = :childGoal AND " +
             "e.evaluationDate >= :fromDate AND e.evaluationDate <= :toDate " +
             "ORDER BY e.evaluationDate DESC")
@@ -30,7 +35,7 @@ public interface EvaluationRepository extends JpaRepository<Evaluation, Long> {
     List<Evaluation> findTop5ByChildGoalOrderByEvaluationDateDesc(ChildGoal childGoal);
     List<Evaluation> findByChildGoalAndProgressLevel(ChildGoal childGoal, Integer progressLevel);
 
-    // Find evaluations by user in a date range
+    // find evaluations by user in a date range
     @Query("SELECT e FROM Evaluation e WHERE e.evaluatedBy = :user AND " +
             "e.evaluationDate >= :fromDate AND e.evaluationDate <= :toDate " +
             "ORDER BY e.evaluationDate DESC")
@@ -42,7 +47,7 @@ public interface EvaluationRepository extends JpaRepository<Evaluation, Long> {
 
     long countByChildGoal(ChildGoal childGoal);
 
-    // Find latest evaluation for a child-goal
+    // find latest evaluation for a child-goal
     @Query("SELECT e FROM Evaluation e WHERE e.childGoal = :childGoal " +
             "ORDER BY e.evaluationDate DESC, e.createdAt DESC")
     List<Evaluation> findLatestByChildGoal(@Param("childGoal") ChildGoal childGoal);

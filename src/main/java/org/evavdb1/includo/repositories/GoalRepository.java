@@ -9,6 +9,11 @@ import org.springframework.stereotype.Repository;
 import java.util.List;
 import java.util.Optional;
 
+/**
+ * Repository for Goal entity
+ * Handles government goals (leerdoelen, ontwikkelingsdoelen) and custom goals (BD_XX_001)
+ */
+
 @Repository
 public interface GoalRepository extends JpaRepository<Goal, String> {
 

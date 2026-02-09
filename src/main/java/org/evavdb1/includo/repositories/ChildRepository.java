@@ -9,6 +9,11 @@ import org.springframework.stereotype.Repository;
 import java.util.List;
 import java.util.Optional;
 
+/**
+ * Repository for Child entity
+ * Handles school-based filtering for access control
+ */
+
 @Repository
 public interface ChildRepository extends JpaRepository<Child, Long> {
 
