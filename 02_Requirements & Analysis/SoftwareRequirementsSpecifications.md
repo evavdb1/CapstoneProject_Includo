@@ -125,6 +125,6 @@ De applicatie werkt volgens het principe één kind tegelijk, zo blijft de focus
 
 ---
 
-## Toekomstige uitbreidingen
+## Toekomstige mogelijke uitbreidingen
 
 - GC2 en GCK (2de leerjaar en kleuters)

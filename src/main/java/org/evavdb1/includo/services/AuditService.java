@@ -14,6 +14,7 @@ import java.util.List;
  * Service for Audit Logging
  * GDPR compliance - tracks all user actions
  */
+
 @Service
 @Transactional
 public class AuditService {
@@ -24,8 +25,6 @@ public class AuditService {
     public AuditService(AuditLogRepository auditLogRepository) {
         this.auditLogRepository = auditLogRepository;
     }
-
-    // ========== LOGGING ACTIONS ==========
 
     /**
      * Log an action (general)
@@ -43,7 +42,7 @@ public class AuditService {
             if (entityId instanceof Long) {
                 log.setEntityId((Long) entityId);
             } else if (entityId instanceof String) {
-                log.setEntityId(null); // String IDs handled differently
+                log.setEntityId(null);
             }
         }
         log.setActionDate(LocalDateTime.now());
@@ -70,8 +69,6 @@ public class AuditService {
         auditLogRepository.save(log);
     }
 
-    // ========== QUERYING AUDIT LOGS ==========
-
     /**
      * Get all audit logs for a user
      */
@@ -80,14 +77,14 @@ public class AuditService {
     }
 
     /**
-     * Get all audit logs for a child (GDPR - who accessed this child)
+     * Get all audit logs for a child (GDPR)
      */
     public List<AuditLog> getLogsByChild(Child child) {
         return auditLogRepository.findByChildOrderByActionDateDesc(child);
     }
 
     /**
-     * Get who accessed a child (GDPR - right to know)
+     * Get who accessed a child (GDPR)
      */
     public List<User> getUsersWhoAccessedChild(Child child) {
         return auditLogRepository.findUsersWhoAccessedChild(child);

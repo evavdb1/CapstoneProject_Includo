@@ -50,11 +50,11 @@ public interface GoalRepository extends JpaRepository<Goal, String> {
             @Param("isCustom") Boolean isCustom
     );
 
-    // Get all unique domains (for dropdown)
+    // get all unique domains (for dropdown)
     @Query("SELECT DISTINCT g.domein FROM Goal g WHERE g.actief = true ORDER BY g.domein")
     List<String> findAllUniqueDomains();
 
-    // Get all unique subdomains for a domain (for cascading dropdown)
+    // get all unique subdomains for a domain (for cascading dropdown)
     @Query("SELECT DISTINCT g.subdomein FROM Goal g WHERE g.domein = :domein AND g.actief = true ORDER BY g.subdomein")
     List<String> findUniqueSubdomainsByDomain(@Param("domein") String domein);
 

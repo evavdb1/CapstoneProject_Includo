@@ -29,7 +29,7 @@ public interface ChildGoalRepository extends JpaRepository<ChildGoal, Long> {
     List<ChildGoal> findByStatus(GoalStatus status);
     List<ChildGoal> findByChildAndStatusOrderByAchievedDateDesc(Child child, GoalStatus status);
 
-    // find goals with upcoming target dates for a child (for reminders)
+    // find goals with upcoming target dates for a child
     @Query("SELECT cg FROM ChildGoal cg WHERE cg.child = :child AND " +
             "cg.targetDate IS NOT NULL AND " +
             "cg.targetDate >= :fromDate AND " +
@@ -50,11 +50,11 @@ public interface ChildGoalRepository extends JpaRepository<ChildGoal, Long> {
 
     boolean existsByChildAndGoal(Child child, Goal goal);
 
-    // Find child-goals with evaluations (for reporting)
+    // find child-goals with evaluations (for reporting)
     @Query("SELECT DISTINCT cg FROM ChildGoal cg LEFT JOIN FETCH cg.evaluations WHERE cg.child = :child")
     List<ChildGoal> findByChildWithEvaluations(@Param("child") Child child);
 
-    // Find goals assigned in a date range
+    // find goals date range
     @Query("SELECT cg FROM ChildGoal cg WHERE cg.child = :child AND " +
             "cg.assignedDate >= :fromDate AND cg.assignedDate <= :toDate " +
             "ORDER BY cg.assignedDate DESC")

@@ -1,11 +1,10 @@
 package org.evavdb1.includo.entities;
 
 import jakarta.persistence.*;
-import jakarta.validation.constraints.NotBlank;
 import java.time.LocalDateTime;
 
 /**
- * Goal entity - represents both Leerdoelen (GC) and Ontwikkelingsdoelen (Type 1,2,7,8)
+ * Goal entity - represents both Leerdoelen (GC) and Ontwikkelingsdoelen (Type Ba,2,7)
  * Can be imported from government database OR created by teachers (custom ontwikkelingsdoelen)
  */
 

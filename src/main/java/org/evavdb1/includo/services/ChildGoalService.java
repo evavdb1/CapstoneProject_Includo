@@ -15,6 +15,7 @@ import java.util.Optional;
  * Service for ChildGoal management
  * Handles assigning goals to children and tracking progress
  */
+
 @Service
 @Transactional
 public class ChildGoalService {
@@ -33,8 +34,6 @@ public class ChildGoalService {
         this.auditService = auditService;
     }
 
-    // ========== ASSIGN GOAL TO CHILD ==========
-
     /**
      * Assign a goal to a child
      * Frontend: goal browser → select goal → set target date, priority, notes
@@ -49,35 +48,28 @@ public class ChildGoalService {
     public ChildGoal assignGoal(Long childId, String goalId, LocalDate targetDate,
                                 Integer priority, String notes, User currentUser) {
 
-        // Check permission
         if (!currentUser.canModifyData()) {
             throw new RuntimeException("User does not have permission to assign goals");
         }
 
-        // Get child
         Child child = childRepository.findById(childId)
                 .orElseThrow(() -> new RuntimeException("Child not found"));
 
-        // Check school access
         if (!canAccessChild(currentUser, child)) {
             throw new RuntimeException("Access denied: Child not in your school");
         }
 
-        // Get goal
         Goal goal = goalRepository.findByDoelId(goalId)
                 .orElseThrow(() -> new RuntimeException("Goal not found"));
 
-        // Check if goal is active
         if (!goal.getActief()) {
             throw new RuntimeException("Cannot assign inactive goal");
         }
 
-        // Check if already assigned
         if (childGoalRepository.existsByChildAndGoal(child, goal)) {
             throw new RuntimeException("Goal already assigned to this child");
         }
 
-        // Create child-goal assignment
         ChildGoal childGoal = new ChildGoal(child, goal, GoalStatus.NOT_STARTED, LocalDate.now());
         childGoal.setTargetDate(targetDate);
         childGoal.setPriority(priority);
@@ -86,7 +78,6 @@ public class ChildGoalService {
 
         ChildGoal savedChildGoal = childGoalRepository.save(childGoal);
 
-        // Audit log
         auditService.logChildAction(currentUser, child, "ASSIGN_GOAL",
                 "Assigned goal: " + goal.getDoelId() + " to " + child.getFullName());
 
@@ -112,7 +103,6 @@ public class ChildGoalService {
         List<ChildGoal> assigned = new java.util.ArrayList<>();
 
         for (String goalId : goalIds) {
-            // Skip if already assigned
             Goal goal = goalRepository.findByDoelId(goalId).orElse(null);
             if (goal != null && goal.getActief() &&
                     !childGoalRepository.existsByChildAndGoal(child, goal)) {
@@ -128,8 +118,6 @@ public class ChildGoalService {
 
         return assigned;
     }
-
-    // ========== UPDATE CHILD-GOAL ==========
 
     /**
      * Update child-goal status
@@ -150,7 +138,6 @@ public class ChildGoalService {
         GoalStatus oldStatus = childGoal.getStatus();
         childGoal.setStatus(newStatus);
 
-        // Auto-set achieved date
         if (newStatus == GoalStatus.ACHIEVED && childGoal.getAchievedDate() == null) {
             childGoal.setAchievedDate(LocalDate.now());
         }
@@ -193,8 +180,6 @@ public class ChildGoalService {
 
         return updated;
     }
-
-    // ========== GET CHILD-GOALS ==========
 
     /**
      * Get all goals for a child
@@ -276,8 +261,6 @@ public class ChildGoalService {
         return childGoalRepository.findByChildAndAssignedDateBetween(child, fromDate, toDate);
     }
 
-    // ========== REMOVE GOAL ==========
-
     /**
      * Remove/discontinue a goal from a child
      * Frontend: remove button with confirmation
@@ -294,7 +277,7 @@ public class ChildGoalService {
             throw new RuntimeException("No permission to remove goals");
         }
 
-        // Set to DISCONTINUED instead of deleting
+        // soft delete
         childGoal.setStatus(GoalStatus.DISCONTINUED);
         childGoalRepository.save(childGoal);
 
@@ -307,7 +290,7 @@ public class ChildGoalService {
      * Permanently delete a child-goal (rarely used)
      */
     public void deleteChildGoal(Long childGoalId, User currentUser) {
-        // Only ADMIN can permanently delete
+        // only admin can permanently delete
         if (!currentUser.getRole().name().equals("ADMIN")) {
             throw new RuntimeException("Only ADMIN can permanently delete child-goals");
         }
@@ -323,8 +306,6 @@ public class ChildGoalService {
         auditService.logChildAction(currentUser, child, "DELETE_CHILD_GOAL",
                 "Permanently deleted child-goal: " + goalId);
     }
-
-    // ========== STATISTICS ==========
 
     /**
      * Count goals by status for a child
@@ -359,8 +340,6 @@ public class ChildGoalService {
 
         return Optional.of(childGoal);
     }
-
-    // ========== ACCESS CONTROL HELPER ==========
 
     /**
      * Check if user can access a child
