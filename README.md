@@ -1,11 +1,15 @@
 - adjust all documentation
 - adjust tree
 - db schema
-
-
 - figure out input excel
              input dummies (json, all kinds users - children - schools )
+- Bij de ontw doelen de naam van leerling invoegen vooraan de zin...
 
+
+- opmerkingen mee te geven aan gebruikers:
+  * officiële doelen beginnen met 'de leerling', de bijkomende doelen beginnen met ww (in enkelvoud)/naam llg
+  * bij ontw doelen, T7 bevat de domeinen DO (dovencultuur) en VG (vlaamse gebarentaal). die blijven ook na 2030 behouden!
+  * 
 
 ## FLOW admin
 
