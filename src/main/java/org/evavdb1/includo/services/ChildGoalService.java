@@ -1,6 +1,10 @@
 package org.evavdb1.includo.services;
 
 import org.evavdb1.includo.entities.*;
+import org.evavdb1.includo.exceptions.AccessDeniedException;
+import org.evavdb1.includo.exceptions.BusinessRuleException;
+import org.evavdb1.includo.exceptions.DuplicateResourceException;
+import org.evavdb1.includo.exceptions.ResourceNotFoundException;
 import org.evavdb1.includo.repositories.ChildGoalRepository;
 import org.evavdb1.includo.repositories.ChildRepository;
 import org.evavdb1.includo.repositories.GoalRepository;
@@ -49,25 +53,25 @@ public class ChildGoalService {
                                 Integer priority, String notes, User currentUser) {
 
         if (!currentUser.canModifyData()) {
-            throw new RuntimeException("User does not have permission to assign goals");
+            throw new BusinessRuleException("User does not have permission to assign goals");
         }
 
         Child child = childRepository.findById(childId)
-                .orElseThrow(() -> new RuntimeException("Child not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("Child", "id", childId));
 
         if (!canAccessChild(currentUser, child)) {
-            throw new RuntimeException("Access denied: Child not in your school");
+            throw new AccessDeniedException("Access denied: Child not in your school");
         }
 
         Goal goal = goalRepository.findByDoelId(goalId)
-                .orElseThrow(() -> new RuntimeException("Goal not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("Goal", "doelId", goalId));
 
         if (!goal.getActief()) {
-            throw new RuntimeException("Cannot assign inactive goal");
+            throw new BusinessRuleException("Cannot assign inactive goal");
         }
 
         if (childGoalRepository.existsByChildAndGoal(child, goal)) {
-            throw new RuntimeException("Goal already assigned to this child");
+            throw new DuplicateResourceException("Goal already assigned to this child");
         }
 
         ChildGoal childGoal = new ChildGoal(child, goal, GoalStatus.NOT_STARTED, LocalDate.now());
@@ -90,14 +94,14 @@ public class ChildGoalService {
      */
     public List<ChildGoal> assignMultipleGoals(Long childId, List<String> goalIds, User currentUser) {
         Child child = childRepository.findById(childId)
-                .orElseThrow(() -> new RuntimeException("Child not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("Child", "id", childId));
 
         if (!canAccessChild(currentUser, child)) {
-            throw new RuntimeException("Access denied");
+            throw new AccessDeniedException("Access denied");
         }
 
         if (!currentUser.canModifyData()) {
-            throw new RuntimeException("No permission to assign goals");
+            throw new BusinessRuleException("No permission to assign goals");
         }
 
         List<ChildGoal> assigned = new java.util.ArrayList<>();
@@ -125,14 +129,14 @@ public class ChildGoalService {
      */
     public ChildGoal updateStatus(Long childGoalId, GoalStatus newStatus, User currentUser) {
         ChildGoal childGoal = childGoalRepository.findById(childGoalId)
-                .orElseThrow(() -> new RuntimeException("Child-goal not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("ChildGoal", "id", childGoalId));
 
         if (!canAccessChild(currentUser, childGoal.getChild())) {
-            throw new RuntimeException("Access denied");
+            throw new AccessDeniedException("Access denied");
         }
 
         if (!currentUser.canModifyData()) {
-            throw new RuntimeException("No permission to modify");
+            throw new BusinessRuleException("No permission to modify");
         }
 
         GoalStatus oldStatus = childGoal.getStatus();
@@ -159,14 +163,14 @@ public class ChildGoalService {
                                      String notes, User currentUser) {
 
         ChildGoal childGoal = childGoalRepository.findById(childGoalId)
-                .orElseThrow(() -> new RuntimeException("Child-goal not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("ChildGoal", "id", childGoalId));
 
         if (!canAccessChild(currentUser, childGoal.getChild())) {
-            throw new RuntimeException("Access denied");
+            throw new AccessDeniedException("Access denied");
         }
 
         if (!currentUser.canModifyData()) {
-            throw new RuntimeException("No permission to modify");
+            throw new BusinessRuleException("No permission to modify");
         }
 
         childGoal.setTargetDate(targetDate);
@@ -187,10 +191,10 @@ public class ChildGoalService {
      */
     public List<ChildGoal> getGoalsForChild(Long childId, User currentUser) {
         Child child = childRepository.findById(childId)
-                .orElseThrow(() -> new RuntimeException("Child not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("Child", "childId", childId));
 
         if (!canAccessChild(currentUser, child)) {
-            throw new RuntimeException("Access denied");
+            throw new AccessDeniedException("Access denied");
         }
 
         auditService.logChildAction(currentUser, child, "VIEW_CHILD_GOALS",
@@ -204,10 +208,10 @@ public class ChildGoalService {
      */
     public List<ChildGoal> getGoalsWithEvaluations(Long childId, User currentUser) {
         Child child = childRepository.findById(childId)
-                .orElseThrow(() -> new RuntimeException("Child not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("Child", "childId", childId));
 
         if (!canAccessChild(currentUser, child)) {
-            throw new RuntimeException("Access denied");
+            throw new AccessDeniedException("Access denied");
         }
 
         return childGoalRepository.findByChildWithEvaluations(child);
@@ -219,10 +223,10 @@ public class ChildGoalService {
      */
     public List<ChildGoal> getGoalsByStatus(Long childId, GoalStatus status, User currentUser) {
         Child child = childRepository.findById(childId)
-                .orElseThrow(() -> new RuntimeException("Child not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("Child",  "childId", childId));
 
         if (!canAccessChild(currentUser, child)) {
-            throw new RuntimeException("Access denied");
+            throw new AccessDeniedException("Access denied");
         }
 
         return childGoalRepository.findByChildAndStatus(child, status);
@@ -234,10 +238,10 @@ public class ChildGoalService {
      */
     public List<ChildGoal> getUpcomingGoals(Long childId, User currentUser) {
         Child child = childRepository.findById(childId)
-                .orElseThrow(() -> new RuntimeException("Child not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("Child", "childId", childId));
 
         if (!canAccessChild(currentUser, child)) {
-            throw new RuntimeException("Access denied");
+            throw new AccessDeniedException("Access denied");
         }
 
         LocalDate today = LocalDate.now();
@@ -252,10 +256,10 @@ public class ChildGoalService {
     public List<ChildGoal> getGoalsInDateRange(Long childId, LocalDate fromDate, LocalDate toDate,
                                                User currentUser) {
         Child child = childRepository.findById(childId)
-                .orElseThrow(() -> new RuntimeException("Child not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("Child", "childId", childId));
 
         if (!canAccessChild(currentUser, child)) {
-            throw new RuntimeException("Access denied");
+            throw new AccessDeniedException("Access denied");
         }
 
         return childGoalRepository.findByChildAndAssignedDateBetween(child, fromDate, toDate);
@@ -267,17 +271,16 @@ public class ChildGoalService {
      */
     public void removeGoal(Long childGoalId, User currentUser) {
         ChildGoal childGoal = childGoalRepository.findById(childGoalId)
-                .orElseThrow(() -> new RuntimeException("Child-goal not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("ChildGoal", "childGoalId", childGoalId));
 
         if (!canAccessChild(currentUser, childGoal.getChild())) {
-            throw new RuntimeException("Access denied");
+            throw new AccessDeniedException("Access denied");
         }
 
         if (!currentUser.canModifyData()) {
-            throw new RuntimeException("No permission to remove goals");
+            throw new BusinessRuleException("No permission to remove goals");
         }
 
-        // soft delete
         childGoal.setStatus(GoalStatus.DISCONTINUED);
         childGoalRepository.save(childGoal);
 
@@ -290,13 +293,12 @@ public class ChildGoalService {
      * Permanently delete a child-goal (rarely used)
      */
     public void deleteChildGoal(Long childGoalId, User currentUser) {
-        // only admin can permanently delete
         if (!currentUser.getRole().name().equals("ADMIN")) {
-            throw new RuntimeException("Only ADMIN can permanently delete child-goals");
+            throw new BusinessRuleException("Only admin can permanently delete child-goals");
         }
 
         ChildGoal childGoal = childGoalRepository.findById(childGoalId)
-                .orElseThrow(() -> new RuntimeException("Child-goal not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("ChildGoal", "id", childGoalId));
 
         Child child = childGoal.getChild();
         String goalId = childGoal.getGoal().getDoelId();
@@ -313,10 +315,10 @@ public class ChildGoalService {
      */
     public long countGoalsByStatus(Long childId, GoalStatus status, User currentUser) {
         Child child = childRepository.findById(childId)
-                .orElseThrow(() -> new RuntimeException("Child not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("Child", "childId", childId));
 
         if (!canAccessChild(currentUser, child)) {
-            throw new RuntimeException("Access denied");
+            throw new AccessDeniedException("Access denied");
         }
 
         return childGoalRepository.countByChildAndStatus(child, status);
@@ -335,7 +337,7 @@ public class ChildGoalService {
         ChildGoal childGoal = childGoalOpt.get();
 
         if (!canAccessChild(currentUser, childGoal.getChild())) {
-            throw new RuntimeException("Access denied");
+            throw new AccessDeniedException("Access denied");
         }
 
         return Optional.of(childGoal);

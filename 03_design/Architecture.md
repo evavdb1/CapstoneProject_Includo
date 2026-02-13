@@ -34,6 +34,17 @@ Includo/
 │   │   │           │   ├── UserRepository.java      
 │   │   │           │   └── AuditLogRepository.java
 │   │   │           │
+│   │   │           ├── exception/                         
+│   │   │           │   ├── GlobalExceptionHandler.java 
+│   │   │           │   ├── AccessDeniedHandler.java       
+│   │   │           │   ├── BusinessRuleException.java  
+│   │   │           │   ├── DataImportException.java 
+│   │   │           │   ├── DuplicateResourceException.java       
+│   │   │           │   ├── FileUploadException.java    
+│   │   │           │   ├── ResourceNotFoundException.java 
+│   │   │           │   ├── UnauthorizedException.java              
+│   │   │           │   └── ValidationException.java  
+│   │   │           │  
 │   │   │           ├── services/                      
 │   │   │           │   ├── GoalService.java          
 │   │   │           │   ├── ChildService.java         
@@ -44,16 +55,48 @@ Includo/
 │   │   │           │   └── AuditService.java   
 │   │   │           │
 │   │   │           ├── dto/                          
-│   │   │           │   ├── GoalDTO.java              
-│   │   │           │   ├── ChildDTO.java             
-│   │   │           │   ├── ChildGoalDTO.java         
-│   │   │           │   ├── EvaluationDTO.java        
-│   │   │           │   ├── CreateChildRequest.java   
-│   │   │           │   ├── AssignGoalRequest.java    
-│   │   │           │   ├── CreateEvaluationRequest.java
-│   │   │           │   ├── UpdateGoalStatusRequest.java 
-│   │   │           │   ├── ReportDTO.java               
-│   │   │           │   └── .java                 
+│   │   │           │   ├── request/              
+│   │   │           │   │   ├── AddEvaluationRequest.java             
+│   │   │           │   │   ├── AssignGoalRequest.java         
+│   │   │           │   │   ├── ChangePasswordRequest.java        
+│   │   │           │   │   ├── CreateChildRequest.java   
+│   │   │           │   │   ├── CreateCustomGoalRequest.java    
+│   │   │           │   │   ├── CreateSchoolRequest.java
+│   │   │           │   │   ├── CreateUserRequest.java
+│   │   │           │   │   ├── LoginRequest.java    
+│   │   │           │   │   ├── UpdateChildGoalRequest.java
+│   │   │           │   │   ├── UpdateChildRequest.java   
+│   │   │           │   │   ├── UpdateEvaluationRequest.java    
+│   │   │           │   │   ├── UpdateSchoolRequest.java
+│   │   │           │   │   └── UpdateUserRequest.java   
+│   │   │           │   │                 
+│   │   │           │   └── response/                 
+│   │   │           │       ├── AuthResponse.java        
+│   │   │           │       ├── ChildGoalResponse.java   
+│   │   │           │       ├── ChildResponse.java    
+│   │   │           │       ├── ChildSummaryDTO.java
+│   │   │           │       ├── EvaluationResponse.java
+│   │   │           │       ├── GoalResponse.java    
+│   │   │           │       ├── GoalSummaryDTO.java
+│   │   │           │       ├── SchoolResponse.java   
+│   │   │           │       ├── SchoolSummaryDTO.java    
+│   │   │           │       ├── UserResponse.java
+│   │   │           │       └── UserSummaryDTO.java   
+│   │   │           │
+│   │   │           ├── mapper/                      
+│   │   │           │   ├── ChildMapper.java          
+│   │   │           │   ├── UserMapper.java           
+│   │   │           │   ├── SchoolMapper.java       
+│   │   │           │   ├── GoalMapper.java      
+│   │   │           │   ├── ChildGoalMapper.java          
+│   │   │           │   ├── EvaluationMapper.java            
+│   │   │           │   └── AuthMapper.java       
+│   │   │           │
+│   │   │           ├── security/                          
+│   │   │           │   ├── .java    
+│   │   │           │   ├── .java          
+│   │   │           │   ├── .java   
+│   │   │           │   └── .java     
 │   │   │           │
 │   │   │           ├── controller/                      
 │   │   │           │   ├── .java          
@@ -64,22 +107,11 @@ Includo/
 │   │   │           │   ├── .java            
 │   │   │           │   └── .java            
 │   │   │           │
-│   │   │           ├── security/                          
-│   │   │           │   ├── .java    
-│   │   │           │   ├── .java          
-│   │   │           │   ├── .java   
-│   │   │           │   └── .java               
-│   │   │           │
-│   │   │           ├── exception/                         
-│   │   │           │   ├── ResourceNotFoundException.java 
-│   │   │           │   ├── UnauthorizedException.java       
-│   │   │           │   ├── ValidationException.java         
-│   │   │           │   └── GlobalExceptionHandler.java      
-│   │   │           │
 │   │   │           └── util/                                
 │   │   │               ├── ChildIdGenerator.java                
 │   │   │               ├── DomainAbbreviationMapper.java             
 │   │   │               └── .java                   
+│   │   │
 │   │   │
 │   │   └── resources/
 │   │       ├── application.properties                      
@@ -96,6 +128,8 @@ Includo/
 │   │           └── migration/                              
 │   │               ├── V1__create_tables.sql
 │   │               └── V2__insert_goals.sql
+│   │
+│   │
 │   │
 │   ├── test/java/
 │   │       └── org/evavdb1/includo/

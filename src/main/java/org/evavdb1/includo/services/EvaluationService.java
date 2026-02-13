@@ -3,6 +3,10 @@ package org.evavdb1.includo.services;
 import org.evavdb1.includo.entities.ChildGoal;
 import org.evavdb1.includo.entities.Evaluation;
 import org.evavdb1.includo.entities.User;
+import org.evavdb1.includo.exceptions.AccessDeniedException;
+import org.evavdb1.includo.exceptions.BusinessRuleException;
+import org.evavdb1.includo.exceptions.ResourceNotFoundException;
+import org.evavdb1.includo.exceptions.ValidationException;
 import org.evavdb1.includo.repositories.ChildGoalRepository;
 import org.evavdb1.includo.repositories.EvaluationRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -16,6 +20,7 @@ import java.util.Optional;
  * Service for Evaluation management
  * Handles adding and viewing evaluations/assessments
  */
+
 @Service
 @Transactional
 public class EvaluationService {
@@ -33,7 +38,6 @@ public class EvaluationService {
         this.auditService = auditService;
     }
 
-    // ========== ADD EVALUATION ==========
 
     /**
      * Add an evaluation to a child-goal
@@ -49,31 +53,25 @@ public class EvaluationService {
     public Evaluation addEvaluation(Long childGoalId, String comment, LocalDate evaluationDate,
                                     Integer progressLevel, String evaluationType, User currentUser) {
 
-        // Check permission
         if (!currentUser.canModifyData()) {
-            throw new RuntimeException("User does not have permission to add evaluations");
+            throw new BusinessRuleException("User does not have permission to add evaluations");
         }
 
-        // Validate comment
         if (comment == null || comment.trim().isEmpty()) {
-            throw new RuntimeException("Evaluation comment is required");
+            throw new ValidationException("comment","Evaluation comment is required");
         }
 
-        // Get child-goal
         ChildGoal childGoal = childGoalRepository.findById(childGoalId)
-                .orElseThrow(() -> new RuntimeException("Child-goal not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("ChildGoal", "id",  childGoalId));
 
-        // Check school access
         if (!canAccessChild(currentUser, childGoal)) {
-            throw new RuntimeException("Access denied: Child not in your school");
+            throw new AccessDeniedException("Access denied: Child not in your school");
         }
 
-        // Validate progress level
         if (progressLevel != null && (progressLevel < 1 || progressLevel > 5)) {
-            throw new RuntimeException("Progress level must be between 1 and 5");
+            throw new ValidationException("progressLevel", "Progress level must be between 1 and 5");
         }
 
-        // Create evaluation
         Evaluation evaluation = new Evaluation(childGoal, comment,
                 evaluationDate != null ? evaluationDate : LocalDate.now());
         evaluation.setProgressLevel(progressLevel);
@@ -82,7 +80,6 @@ public class EvaluationService {
 
         Evaluation savedEvaluation = evaluationRepository.save(evaluation);
 
-        // Audit log
         auditService.logChildAction(currentUser, childGoal.getChild(), "ADD_EVALUATION",
                 "Added evaluation for goal: " + childGoal.getGoal().getDoelId() +
                         " (Progress: " + (progressLevel != null ? progressLevel : "N/A") + ")");
@@ -90,7 +87,6 @@ public class EvaluationService {
         return savedEvaluation;
     }
 
-    // ========== UPDATE EVALUATION ==========
 
     /**
      * Update an existing evaluation
@@ -100,28 +96,24 @@ public class EvaluationService {
                                        Integer progressLevel, String evaluationType, User currentUser) {
 
         Evaluation evaluation = evaluationRepository.findById(evaluationId)
-                .orElseThrow(() -> new RuntimeException("Evaluation not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("Evaluation", "id",  evaluationId));
 
-        // Check access
         if (!canAccessChild(currentUser, evaluation.getChildGoal())) {
-            throw new RuntimeException("Access denied");
+            throw new AccessDeniedException("Access denied");
         }
 
-        // Check permission (only creator or ADMIN can edit)
         if (!currentUser.getRole().name().equals("ADMIN") &&
                 !evaluation.getEvaluatedBy().getId().equals(currentUser.getId())) {
-            throw new RuntimeException("Only the creator or admin can edit this evaluation");
+            throw new BusinessRuleException("Only the creator or admin can edit this evaluation");
         }
 
-        // Validate
         if (comment != null && comment.trim().isEmpty()) {
-            throw new RuntimeException("Comment cannot be empty");
+            throw new ValidationException("comment","Comment cannot be empty");
         }
         if (progressLevel != null && (progressLevel < 1 || progressLevel > 5)) {
-            throw new RuntimeException("Progress level must be between 1 and 5");
+            throw new ValidationException("progressLevel","Progress level must be between 1 and 5");
         }
 
-        // Update fields
         if (comment != null) {
             evaluation.setComment(comment);
         }
@@ -139,7 +131,6 @@ public class EvaluationService {
         return updated;
     }
 
-    // ========== DELETE EVALUATION ==========
 
     /**
      * Delete an evaluation
@@ -147,16 +138,15 @@ public class EvaluationService {
      */
     public void deleteEvaluation(Long evaluationId, User currentUser) {
         Evaluation evaluation = evaluationRepository.findById(evaluationId)
-                .orElseThrow(() -> new RuntimeException("Evaluation not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("Evaluation", "id", evaluationId));
 
         if (!canAccessChild(currentUser, evaluation.getChildGoal())) {
-            throw new RuntimeException("Access denied");
+            throw new AccessDeniedException("Access denied");
         }
 
-        // Only creator or ADMIN can delete
         if (!currentUser.getRole().name().equals("ADMIN") &&
                 !evaluation.getEvaluatedBy().getId().equals(currentUser.getId())) {
-            throw new RuntimeException("Only the creator or admin can delete this evaluation");
+            throw new BusinessRuleException("Only the creator or admin can delete this evaluation");
         }
 
         ChildGoal childGoal = evaluation.getChildGoal();
@@ -166,7 +156,6 @@ public class EvaluationService {
                 "Deleted evaluation for goal: " + childGoal.getGoal().getDoelId());
     }
 
-    // ========== GET EVALUATIONS ==========
 
     /**
      * Get all evaluations for a child-goal
@@ -174,10 +163,10 @@ public class EvaluationService {
      */
     public List<Evaluation> getEvaluationsForChildGoal(Long childGoalId, User currentUser) {
         ChildGoal childGoal = childGoalRepository.findById(childGoalId)
-                .orElseThrow(() -> new RuntimeException("Child-goal not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("ChildGoal", "id", childGoalId));
 
         if (!canAccessChild(currentUser, childGoal)) {
-            throw new RuntimeException("Access denied");
+            throw new AccessDeniedException("Access denied");
         }
 
         return evaluationRepository.findByChildGoalOrderByEvaluationDateDesc(childGoal);
@@ -189,10 +178,10 @@ public class EvaluationService {
      */
     public List<Evaluation> getRecentEvaluations(Long childGoalId, User currentUser) {
         ChildGoal childGoal = childGoalRepository.findById(childGoalId)
-                .orElseThrow(() -> new RuntimeException("Child-goal not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("ChildGoal", "id", childGoalId));
 
         if (!canAccessChild(currentUser, childGoal)) {
-            throw new RuntimeException("Access denied");
+            throw new AccessDeniedException("Access denied");
         }
 
         return evaluationRepository.findTop5ByChildGoalOrderByEvaluationDateDesc(childGoal);
@@ -205,10 +194,10 @@ public class EvaluationService {
     public List<Evaluation> getEvaluationsByDateRange(Long childGoalId, LocalDate fromDate,
                                                       LocalDate toDate, User currentUser) {
         ChildGoal childGoal = childGoalRepository.findById(childGoalId)
-                .orElseThrow(() -> new RuntimeException("Child-goal not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("ChildGoal", "id", childGoalId));
 
         if (!canAccessChild(currentUser, childGoal)) {
-            throw new RuntimeException("Access denied");
+            throw new AccessDeniedException("Access denied");
         }
 
         return evaluationRepository.findByChildGoalAndDateBetween(childGoal, fromDate, toDate);
@@ -246,10 +235,10 @@ public class EvaluationService {
     public List<Evaluation> getEvaluationsByProgressLevel(Long childGoalId, Integer progressLevel,
                                                           User currentUser) {
         ChildGoal childGoal = childGoalRepository.findById(childGoalId)
-                .orElseThrow(() -> new RuntimeException("Child-goal not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("ChildGoal", "id", childGoalId));
 
         if (!canAccessChild(currentUser, childGoal)) {
-            throw new RuntimeException("Access denied");
+            throw new AccessDeniedException("Access denied");
         }
 
         return evaluationRepository.findByChildGoalAndProgressLevel(childGoal, progressLevel);
@@ -261,17 +250,16 @@ public class EvaluationService {
      */
     public Optional<Evaluation> getLatestEvaluation(Long childGoalId, User currentUser) {
         ChildGoal childGoal = childGoalRepository.findById(childGoalId)
-                .orElseThrow(() -> new RuntimeException("Child-goal not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("ChildGoal", "id", childGoalId));
 
         if (!canAccessChild(currentUser, childGoal)) {
-            throw new RuntimeException("Access denied");
+            throw new AccessDeniedException("Access denied");
         }
 
         List<Evaluation> latest = evaluationRepository.findLatestByChildGoal(childGoal);
         return latest.isEmpty() ? Optional.empty() : Optional.of(latest.get(0));
     }
 
-    // ========== STATISTICS ==========
 
     /**
      * Count evaluations for a child-goal
@@ -279,10 +267,10 @@ public class EvaluationService {
      */
     public long countEvaluations(Long childGoalId, User currentUser) {
         ChildGoal childGoal = childGoalRepository.findById(childGoalId)
-                .orElseThrow(() -> new RuntimeException("Child-goal not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("ChildGoal", "id", childGoalId));
 
         if (!canAccessChild(currentUser, childGoal)) {
-            throw new RuntimeException("Access denied");
+            throw new AccessDeniedException("Access denied");
         }
 
         return evaluationRepository.countByChildGoal(childGoal);
@@ -301,13 +289,12 @@ public class EvaluationService {
         Evaluation evaluation = evaluationOpt.get();
 
         if (!canAccessChild(currentUser, evaluation.getChildGoal())) {
-            throw new RuntimeException("Access denied");
+            throw new AccessDeniedException("Access denied");
         }
 
         return Optional.of(evaluation);
     }
 
-    // ========== ACCESS CONTROL HELPER ==========
 
     /**
      * Check if user can access a child-goal

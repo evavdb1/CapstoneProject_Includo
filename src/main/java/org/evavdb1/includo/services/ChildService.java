@@ -3,6 +3,10 @@ package org.evavdb1.includo.services;
 import org.evavdb1.includo.entities.Child;
 import org.evavdb1.includo.entities.School;
 import org.evavdb1.includo.entities.User;
+import org.evavdb1.includo.exceptions.AccessDeniedException;
+import org.evavdb1.includo.exceptions.BusinessRuleException;
+import org.evavdb1.includo.exceptions.ResourceNotFoundException;
+import org.evavdb1.includo.exceptions.ValidationException;
 import org.evavdb1.includo.repositories.ChildRepository;
 import org.evavdb1.includo.repositories.SchoolRepository;
 import org.evavdb1.includo.util.ChildIdGenerator;
@@ -17,6 +21,7 @@ import java.util.Optional;
  * Service for Child management
  * Handles enrollment, search with school-based access control
  */
+
 @Service
 @Transactional
 public class ChildService {
@@ -33,7 +38,6 @@ public class ChildService {
         this.auditService = auditService;
     }
 
-    // ========== ENROLL CHILD ==========
 
     /**
      * Enroll a new child in the system
@@ -56,49 +60,41 @@ public class ChildService {
                              LocalDate iacReceivedDate, String parentGuardianName,
                              String parentGuardianEmail, String notes, User currentUser) {
 
-        // Check permission
         if (!currentUser.canEnrollChildren()) {
-            throw new RuntimeException("User does not have permission to enroll children");
+            throw new BusinessRuleException("User does not have permission to enroll children");
         }
 
-        // Validate required fields
         if (firstName == null || firstName.trim().isEmpty()) {
-            throw new RuntimeException("First name is required");
+            throw new ValidationException("firstName","First name is required");
         }
         if (lastName == null || lastName.trim().isEmpty()) {
-            throw new RuntimeException("Last name is required");
+            throw new ValidationException("lastName","Last name is required");
         }
 
-        // Determine school
         School school;
         if (currentUser.isSchoolRestricted()) {
-            // User must use their assigned school
             school = currentUser.getSchool();
             if (school == null) {
-                throw new RuntimeException("User is not assigned to a school");
+                throw new BusinessRuleException("User is not assigned to a school");
             }
         } else {
-            // ADMIN or LEERONDERSTEUNER can select school
             if (schoolId == null) {
-                throw new RuntimeException("School is required");
+                throw new ValidationException("schoolId","School is required");
             }
             school = schoolRepository.findById(schoolId)
-                    .orElseThrow(() -> new RuntimeException("School not found"));
+                    .orElseThrow(() -> new ResourceNotFoundException("School", "id", schoolId));
         }
 
-        // Generate Child ID: C-YYYY-NNNN
         LocalDate enrollmentDate = LocalDate.now();
         int year = enrollmentDate.getYear();
         long count = childRepository.countByEnrollmentYear(year);
         String childId = ChildIdGenerator.generateChildId(year, (int) (count + 1));
 
-        // Ensure unique ID (safety check)
         while (childRepository.existsByChildId(childId)) {
             count++;
             childId = ChildIdGenerator.generateChildId(year, (int) (count + 1));
         }
 
-        // Create child
         Child child = new Child(childId, firstName, lastName, dateOfBirth, school, enrollmentDate);
         child.setCurrentGrade(currentGrade);
         child.setSchoolYear(schoolYear);
@@ -109,14 +105,12 @@ public class ChildService {
 
         Child savedChild = childRepository.save(child);
 
-        // Audit log
         auditService.logChildAction(currentUser, savedChild, "ENROLL_CHILD",
                 "Enrolled child: " + savedChild.getFullName() + " (ID: " + childId + ")");
 
         return savedChild;
     }
 
-    // ========== GET CHILD ==========
 
     /**
      * Get child by ID with access control
@@ -131,12 +125,10 @@ public class ChildService {
 
         Child child = childOpt.get();
 
-        // Check access
         if (!canAccessChild(currentUser, child)) {
-            throw new RuntimeException("Access denied: Child not in your school");
+            throw new AccessDeniedException("Access denied: Child not in your school");
         }
 
-        // Audit log (track who viewed)
         auditService.logChildAction(currentUser, child, "VIEW_CHILD",
                 "Viewed child: " + child.getFullName());
 
@@ -155,19 +147,16 @@ public class ChildService {
 
         Child child = childOpt.get();
 
-        // Check access
         if (!canAccessChild(currentUser, child)) {
-            throw new RuntimeException("Access denied: Child not in your school");
+            throw new AccessDeniedException("Access denied: Child not in your school");
         }
 
-        // Audit log
         auditService.logChildAction(currentUser, child, "VIEW_CHILD",
                 "Viewed child: " + child.getFullName());
 
         return Optional.of(child);
     }
 
-    // ========== SEARCH WITH ACCESS CONTROL ==========
 
     /**
      * General search (name OR child ID) with school-based access control
@@ -179,10 +168,8 @@ public class ChildService {
         }
 
         if (currentUser.isSchoolRestricted()) {
-            // Search within user's school only
             return childRepository.searchGeneralAndSchool(query, currentUser.getSchool());
         } else {
-            // ADMIN, LEERONDERSTEUNER, CLB can search all schools
             return childRepository.searchGeneral(query);
         }
     }
@@ -207,10 +194,8 @@ public class ChildService {
      */
     public List<Child> getAllAccessibleChildren(User currentUser) {
         if (currentUser.isSchoolRestricted()) {
-            // Return only children from user's school
             return childRepository.findBySchoolAndActiveTrue(currentUser.getSchool());
         } else {
-            // ADMIN, LEERONDERSTEUNER, CLB see all children
             return childRepository.findByActiveTrue();
         }
     }
@@ -220,19 +205,17 @@ public class ChildService {
      */
     public List<Child> getChildrenBySchool(Long schoolId, User currentUser) {
         if (currentUser.isSchoolRestricted()) {
-            // Can only see their own school
             if (!currentUser.getSchool().getId().equals(schoolId)) {
-                throw new RuntimeException("Access denied: Cannot view other schools");
+                throw new AccessDeniedException("Access denied: Cannot view other schools");
             }
         }
 
         School school = schoolRepository.findById(schoolId)
-                .orElseThrow(() -> new RuntimeException("School not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("School", "id",  schoolId));
 
         return childRepository.findBySchoolAndActiveTrue(school);
     }
 
-    // ========== UPDATE CHILD ==========
 
     /**
      * Update child information
@@ -244,19 +227,16 @@ public class ChildService {
                              String notes, User currentUser) {
 
         Child child = childRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Child not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("Child", "id", id));
 
-        // Check access
         if (!canAccessChild(currentUser, child)) {
-            throw new RuntimeException("Access denied: Child not in your school");
+            throw new AccessDeniedException("Access denied: Child not in your school");
         }
 
-        // Check permission to modify
         if (!currentUser.canModifyData()) {
-            throw new RuntimeException("User does not have permission to modify child data");
+            throw new BusinessRuleException("User does not have permission to modify child data");
         }
 
-        // Update fields
         if (firstName != null && !firstName.trim().isEmpty()) {
             child.setFirstName(firstName);
         }
@@ -275,7 +255,6 @@ public class ChildService {
 
         Child updatedChild = childRepository.save(child);
 
-        // Audit log
         auditService.logChildAction(currentUser, updatedChild, "UPDATE_CHILD",
                 "Updated child: " + updatedChild.getFullName());
 
@@ -290,11 +269,11 @@ public class ChildService {
                 .orElseThrow(() -> new RuntimeException("Child not found"));
 
         if (!canAccessChild(currentUser, child)) {
-            throw new RuntimeException("Access denied");
+            throw new AccessDeniedException("Access denied");
         }
 
         if (!currentUser.canModifyData()) {
-            throw new RuntimeException("No permission to modify");
+            throw new BusinessRuleException("No permission to modify");
         }
 
         child.setIacDocumentPath(iacDocumentPath);
@@ -304,7 +283,6 @@ public class ChildService {
                 "Updated IAC document for: " + child.getFullName());
     }
 
-    // ========== BATCH OPERATIONS ==========
 
     /**
      * Batch update school year for multiple children
@@ -313,7 +291,7 @@ public class ChildService {
     public void batchUpdateSchoolYear(List<Long> childIds, String newSchoolYear, User currentUser) {
         if (!currentUser.getRole().name().equals("ADMIN") &&
                 !currentUser.getRole().name().equals("ZORGLEERKRACHT")) {
-            throw new RuntimeException("Only ADMIN and ZORGLEERKRACHT can batch update");
+            throw new BusinessRuleException("Only admin and zorgleerkracht can batch update");
         }
 
         for (Long childId : childIds) {
@@ -335,7 +313,7 @@ public class ChildService {
     public void batchUpdateGrade(List<Long> childIds, String newGrade, User currentUser) {
         if (!currentUser.getRole().name().equals("ADMIN") &&
                 !currentUser.getRole().name().equals("ZORGLEERKRACHT")) {
-            throw new RuntimeException("Only ADMIN and ZORGLEERKRACHT can batch update");
+            throw new BusinessRuleException("Only admin and zorgleerkracht can batch update");
         }
 
         for (Long childId : childIds) {
@@ -351,21 +329,20 @@ public class ChildService {
                 "Child", null);
     }
 
-    // ========== DEACTIVATE (SOFT DELETE) ==========
 
     /**
      * Deactivate child (when leaving school)
      */
     public void deactivateChild(Long id, User currentUser) {
         Child child = childRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Child not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("Child", "id", id));
 
         if (!canAccessChild(currentUser, child)) {
-            throw new RuntimeException("Access denied");
+            throw new AccessDeniedException("Access denied");
         }
 
         if (!currentUser.canModifyData()) {
-            throw new RuntimeException("No permission to modify");
+            throw new BusinessRuleException("No permission to modify");
         }
 
         child.setActive(false);
@@ -380,14 +357,14 @@ public class ChildService {
      */
     public void reactivateChild(Long id, User currentUser) {
         Child child = childRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Child not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("Child", "id", id));
 
         if (!canAccessChild(currentUser, child)) {
-            throw new RuntimeException("Access denied");
+            throw new AccessDeniedException("Access denied");
         }
 
         if (!currentUser.canModifyData()) {
-            throw new RuntimeException("No permission to modify");
+            throw new BusinessRuleException("No permission to modify");
         }
 
         child.setActive(true);
@@ -397,7 +374,6 @@ public class ChildService {
                 "Reactivated child: " + child.getFullName());
     }
 
-    // ========== ACCESS CONTROL HELPER ==========
 
     /**
      * Check if user can access a child
@@ -416,7 +392,6 @@ public class ChildService {
         return false;
     }
 
-    // ========== STATISTICS ==========
 
     /**
      * Count children accessible to user
@@ -444,7 +419,6 @@ public class ChildService {
         List<Child> allByGrade = childRepository.findByCurrentGradeAndActiveTrue(grade);
 
         if (currentUser.isSchoolRestricted()) {
-            // Filter by school
             return allByGrade.stream()
                     .filter(child -> child.getSchool().getId().equals(currentUser.getSchool().getId()))
                     .toList();

@@ -423,19 +423,3 @@ POST /api/children {"firstName": ""}
 ```
 
 ---
-
-## Next Steps
-
-**Update Services:**
-Replace all `RuntimeException` with specific custom exceptions:
-- ChildService
-- UserService
-- GoalService
-- ChildGoalService
-- EvaluationService
-- SchoolService
-
-**Add @Valid Annotations:**
-In DTOs for automatic validation (when we create DTOs next)
-
-**Complete! ✅**

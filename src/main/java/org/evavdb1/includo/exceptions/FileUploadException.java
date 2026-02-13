@@ -4,6 +4,7 @@ package org.evavdb1.includo.exceptions;
  * Exception thrown when file upload fails
  * HTTP Status: 413 PAYLOAD TOO LARGE or 415 UNSUPPORTED MEDIA TYPE
  */
+
 public class FileUploadException extends RuntimeException {
 
     private String fileName;

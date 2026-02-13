@@ -12,19 +12,21 @@
 - Functionaliteiten bepalen
 - Flow en structuur
 - Analyse / documentatie
-- Backend opstarten
-
+- Database optimaliseren
+- Backend entities, util, repositories
+---
 * 07/02/2026 vergadering met klant (zus)*
 
-- voorstellen gemaakte analyse, functionaliteiten, rollen en machtigingen
+- Voorstellen gemaakte analyse, functionaliteiten, rollen en machtigingen
 - Bespreking inhoud database
-- bijkomende contextschets door klant - flow van 
+- Bijkomende contextschets door klant - flow van 
 - Opname meeting doorgestuurd naar Sofie (collega zus) voor nog meer input
 
 ---
 **Feb 2026 W2**         
 
-- Logica / services uitwerken
+- Backend exceptions, services, security, dto
+- Database optimaliseren
 
 ---
 **Feb 2026 W3**

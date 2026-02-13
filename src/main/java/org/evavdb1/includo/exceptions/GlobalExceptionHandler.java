@@ -17,6 +17,7 @@ import java.util.Map;
  * Global Exception Handler
  * Catches all exceptions and returns consistent error responses
  */
+
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
@@ -107,7 +108,7 @@ public class GlobalExceptionHandler {
         ErrorResponse error = new ErrorResponse(
                 HttpStatus.FORBIDDEN.value(),
                 "Access Denied",
-                "You do not have permission to access this resource",
+                "You do not have permission to access this file",
                 request.getDescription(false).replace("uri=", "")
         );
 
@@ -172,7 +173,6 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ErrorResponse> handleFileUploadException(
             FileUploadException ex, WebRequest request) {
 
-        // Determine status based on reason
         HttpStatus status = ex.getReason() != null && ex.getReason().contains("too large")
                 ? HttpStatus.PAYLOAD_TOO_LARGE
                 : HttpStatus.UNSUPPORTED_MEDIA_TYPE;
@@ -281,28 +281,12 @@ public class GlobalExceptionHandler {
             this.validationErrors = validationErrors;
         }
 
-        public LocalDateTime getTimestamp() {
-            return timestamp;
-        }
+        public LocalDateTime getTimestamp() {            return timestamp;        }
+        public int getStatus() {            return status;        }
+        public String getError() {            return error;        }
+        public String getMessage() {            return message;        }
+        public String getPath() {            return path;        }
+        public Map<String, String> getValidationErrors() {            return validationErrors;        }
 
-        public int getStatus() {
-            return status;
-        }
-
-        public String getError() {
-            return error;
-        }
-
-        public String getMessage() {
-            return message;
-        }
-
-        public String getPath() {
-            return path;
-        }
-
-        public Map<String, String> getValidationErrors() {
-            return validationErrors;
-        }
     }
 }

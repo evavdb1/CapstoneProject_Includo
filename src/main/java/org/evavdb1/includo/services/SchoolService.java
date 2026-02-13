@@ -2,11 +2,14 @@ package org.evavdb1.includo.services;
 
 import org.evavdb1.includo.entities.School;
 import org.evavdb1.includo.entities.User;
+import org.evavdb1.includo.exceptions.BusinessRuleException;
+import org.evavdb1.includo.exceptions.DuplicateResourceException;
+import org.evavdb1.includo.exceptions.ResourceNotFoundException;
+import org.evavdb1.includo.exceptions.ValidationException;
 import org.evavdb1.includo.repositories.SchoolRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
 import java.util.List;
 import java.util.Optional;
 
@@ -14,6 +17,7 @@ import java.util.Optional;
  * Service for School management
  * ADMIN only can manage schools
  */
+
 @Service
 @Transactional
 public class SchoolService {
@@ -26,8 +30,6 @@ public class SchoolService {
         this.schoolRepository = schoolRepository;
         this.auditService = auditService;
     }
-
-    // ========== CRUD OPERATIONS ==========
 
     /**
      * Get school by ID
@@ -64,19 +66,16 @@ public class SchoolService {
      */
     public School createSchool(String name, String address, String phone,
                                String email, User currentUser) {
-        // Check permission
         if (!currentUser.getRole().name().equals("ADMIN")) {
-            throw new RuntimeException("Only ADMIN can create schools");
+            throw new BusinessRuleException("Only admin can create schools");
         }
 
-        // Validate name
         if (name == null || name.trim().isEmpty()) {
-            throw new RuntimeException("School name is required");
+            throw new ValidationException("name","School name is required");
         }
 
-        // Check if name already exists
         if (schoolRepository.existsByName(name)) {
-            throw new RuntimeException("School with this name already exists");
+            throw new DuplicateResourceException("School", "name", name);
         }
 
         School school = new School(name);
@@ -97,17 +96,15 @@ public class SchoolService {
      */
     public School updateSchool(Long id, String name, String address, String phone,
                                String email, User currentUser) {
-        // Check permission
         if (!currentUser.getRole().name().equals("ADMIN")) {
-            throw new RuntimeException("Only ADMIN can update schools");
+            throw new BusinessRuleException("Only admin can update schools");
         }
 
         School school = schoolRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("School not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("School", "id", id));
 
-        // Check if new name conflicts with existing school
         if (name != null && !name.equals(school.getName()) && schoolRepository.existsByName(name)) {
-            throw new RuntimeException("School with this name already exists");
+            throw new DuplicateResourceException("School", "name", name);
         }
 
         if (name != null && !name.trim().isEmpty()) {
@@ -129,13 +126,12 @@ public class SchoolService {
      * Deactivate school (soft delete - ADMIN only)
      */
     public void deactivateSchool(Long id, User currentUser) {
-        // Check permission
         if (!currentUser.getRole().name().equals("ADMIN")) {
-            throw new RuntimeException("Only ADMIN can deactivate schools");
+            throw new BusinessRuleException("Only admin can deactivate schools");
         }
 
         School school = schoolRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("School not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("School", "id", id));
 
         school.setActive(false);
         schoolRepository.save(school);
@@ -148,13 +144,12 @@ public class SchoolService {
      * Reactivate school (ADMIN only)
      */
     public void reactivateSchool(Long id, User currentUser) {
-        // Check permission
         if (!currentUser.getRole().name().equals("ADMIN")) {
-            throw new RuntimeException("Only ADMIN can reactivate schools");
+            throw new BusinessRuleException("Only admin can reactivate schools");
         }
 
         School school = schoolRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("School not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("School not found"));
 
         school.setActive(true);
         schoolRepository.save(school);
@@ -163,7 +158,6 @@ public class SchoolService {
                 "Reactivated school: " + school.getName(), "School", school.getId());
     }
 
-    // ========== SEARCH ==========
 
     /**
      * Search schools by name
@@ -183,7 +177,6 @@ public class SchoolService {
         return schoolRepository.existsByName(name);
     }
 
-    // ========== INITIALIZATION ==========
 
     /**
      * Create default schools (called on first startup)
@@ -202,4 +195,5 @@ public class SchoolService {
             }
         }
     }
+
 }

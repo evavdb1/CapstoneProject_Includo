@@ -3,6 +3,7 @@ package org.evavdb1.includo.services;
 import org.evavdb1.includo.entities.School;
 import org.evavdb1.includo.entities.User;
 import org.evavdb1.includo.entities.UserRole;
+import org.evavdb1.includo.exceptions.*;
 import org.evavdb1.includo.repositories.SchoolRepository;
 import org.evavdb1.includo.repositories.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -17,6 +18,7 @@ import java.util.Optional;
  * Service for User management
  * Handles authentication, user creation, and school assignment
  */
+
 @Service
 @Transactional
 public class UserService {
@@ -67,7 +69,6 @@ public class UserService {
         }
     }
 
-    // ========== CREATE USER (ADMIN ONLY) ==========
 
     /**
      * Create a new user
@@ -85,64 +86,57 @@ public class UserService {
     public User createUser(String username, String email, String password, String firstName,
                            String lastName, UserRole role, Long schoolId, User currentUser) {
 
-        // Check permission
+
         if (!currentUser.getRole().name().equals("ADMIN")) {
-            throw new RuntimeException("Only ADMIN can create users");
+            throw new BusinessRuleException("Only admin can create users");
         }
 
-        // Validate required fields
         if (username == null || username.trim().isEmpty()) {
-            throw new RuntimeException("Username is required");
+            throw new ValidationException("username", "Username is required");
         }
         if (email == null || email.trim().isEmpty()) {
-            throw new RuntimeException("Email is required");
+            throw new ValidationException("email", "Email is required");
         }
         if (password == null || password.trim().isEmpty()) {
-            throw new RuntimeException("Password is required");
+            throw new ValidationException("password","Password is required");
         }
         if (firstName == null || firstName.trim().isEmpty()) {
-            throw new RuntimeException("First name is required");
+            throw new ValidationException("firstName","First name is required");
         }
         if (lastName == null || lastName.trim().isEmpty()) {
-            throw new RuntimeException("Last name is required");
+            throw new ValidationException("lastName","Last name is required");
         }
         if (role == null) {
-            throw new RuntimeException("Role is required");
+            throw new ValidationException("role","Role is required");
         }
 
-        // Check uniqueness
         if (userRepository.existsByUsername(username)) {
-            throw new RuntimeException("Username already exists");
+            throw new DuplicateResourceException("User", "username", username);
         }
         if (userRepository.existsByEmail(email)) {
-            throw new RuntimeException("Email already exists");
+            throw new DuplicateResourceException("User","email", email);
         }
 
-        // Validate school assignment based on role
         School school = null;
         if (role == UserRole.LEERKRACHT || role == UserRole.ZORGLEERKRACHT ||
                 role == UserRole.DIRECTEUR || role == UserRole.SCHOOL) {
-            // These roles MUST have a school
             if (schoolId == null) {
-                throw new RuntimeException("School is required for role: " + role.getDisplayName());
+                throw new ValidationException("schoolId", "School is required for role: " + role.getDisplayName());
             }
             school = schoolRepository.findById(schoolId)
-                    .orElseThrow(() -> new RuntimeException("School not found"));
+                    .orElseThrow(() -> new ResourceNotFoundException("School", "id", schoolId));
         } else {
-            // ADMIN, LEERONDERSTEUNER, CLB should NOT have a school
             if (schoolId != null) {
-                throw new RuntimeException("School should not be assigned for role: " + role.getDisplayName());
+                throw new BusinessRuleException("School should not be assigned for role: " + role.getDisplayName());
             }
         }
 
-        // Create user
         String hashedPassword = passwordEncoder.encode(password);
         User user = new User(username, email, hashedPassword, firstName, lastName, role);
         user.setSchool(school);
 
         User savedUser = userRepository.save(user);
 
-        // Audit log
         auditService.logAction(currentUser, "CREATE_USER",
                 "Created user: " + username + " (Role: " + role.getDisplayName() + ")",
                 "User", savedUser.getId());
@@ -150,7 +144,6 @@ public class UserService {
         return savedUser;
     }
 
-    // ========== UPDATE USER ==========
 
     /**
      * Update user information (ADMIN only)
@@ -158,20 +151,17 @@ public class UserService {
     public User updateUser(Long userId, String email, String firstName, String lastName,
                            UserRole role, Long schoolId, User currentUser) {
 
-        // Check permission
         if (!currentUser.getRole().name().equals("ADMIN")) {
-            throw new RuntimeException("Only ADMIN can update users");
+            throw new BusinessRuleException("Only admin can update users");
         }
 
         User user = userRepository.findById(userId)
                 .orElseThrow(() -> new RuntimeException("User not found"));
 
-        // Check email uniqueness
         if (email != null && !email.equals(user.getEmail()) && userRepository.existsByEmail(email)) {
-            throw new RuntimeException("Email already exists");
+            throw new DuplicateResourceException("User", "email", email);
         }
 
-        // Update fields
         if (email != null && !email.trim().isEmpty()) {
             user.setEmail(email);
         }
@@ -185,19 +175,17 @@ public class UserService {
             user.setRole(role);
         }
 
-        // Update school assignment based on role
         if (role != null) {
             if (role == UserRole.LEERKRACHT || role == UserRole.ZORGLEERKRACHT ||
                     role == UserRole.DIRECTEUR || role == UserRole.SCHOOL) {
-                // These roles MUST have a school
+
                 if (schoolId == null) {
-                    throw new RuntimeException("School is required for role: " + role.getDisplayName());
+                    throw new ValidationException("schoolId", "School is required for role: " + role.getDisplayName());
                 }
                 School school = schoolRepository.findById(schoolId)
-                        .orElseThrow(() -> new RuntimeException("School not found"));
+                        .orElseThrow(() -> new ResourceNotFoundException("School", "id",  schoolId));
                 user.setSchool(school);
             } else {
-                // ADMIN, LEERONDERSTEUNER, CLB should NOT have a school
                 user.setSchool(null);
             }
         }
@@ -216,29 +204,25 @@ public class UserService {
      */
     public void changePassword(Long userId, String currentPassword, String newPassword, User currentUser) {
         User user = userRepository.findById(userId)
-                .orElseThrow(() -> new RuntimeException("User not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("User", "id", userId));
 
-        // Check permission
         if (!currentUser.getId().equals(userId) && !currentUser.getRole().name().equals("ADMIN")) {
-            throw new RuntimeException("Cannot change another user's password");
+            throw new BusinessRuleException("Cannot change another user's password");
         }
 
-        // If user is changing their own password, verify current password
         if (currentUser.getId().equals(userId)) {
             if (!passwordEncoder.matches(currentPassword, user.getPassword())) {
-                throw new RuntimeException("Current password is incorrect");
+                throw new ValidationException("password", "Current password is incorrect");
             }
         }
 
-        // Validate new password
         if (newPassword == null || newPassword.trim().isEmpty()) {
-            throw new RuntimeException("New password is required");
+            throw new ValidationException("password", "New password is required");
         }
         if (newPassword.length() < 8) {
-            throw new RuntimeException("Password must be at least 8 characters");
+            throw new ValidationException("password", "Password must be at least 8 characters");
         }
 
-        // Update password
         String hashedPassword = passwordEncoder.encode(newPassword);
         user.setPassword(hashedPassword);
         userRepository.save(user);
@@ -252,13 +236,12 @@ public class UserService {
      */
     public String resetPassword(Long userId, User currentUser) {
         if (!currentUser.getRole().name().equals("ADMIN")) {
-            throw new RuntimeException("Only ADMIN can reset passwords");
+            throw new BusinessRuleException("Only admin can reset passwords");
         }
 
         User user = userRepository.findById(userId)
-                .orElseThrow(() -> new RuntimeException("User not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("User", "id", userId));
 
-        // Generate temporary password
         String tempPassword = generateTemporaryPassword();
         String hashedPassword = passwordEncoder.encode(tempPassword);
         user.setPassword(hashedPassword);
@@ -267,10 +250,9 @@ public class UserService {
         auditService.logAction(currentUser, "RESET_PASSWORD",
                 "Reset password for user: " + user.getUsername(), "User", user.getId());
 
-        return tempPassword; // Return to admin to give to user
+        return tempPassword;
     }
 
-    // ========== USER QUERIES ==========
 
     /**
      * Get user by ID
@@ -305,16 +287,14 @@ public class UserService {
      * Frontend: show all staff in a school
      */
     public List<User> getUsersBySchool(Long schoolId, User currentUser) {
-        // Only ADMIN can view users in any school
         if (!currentUser.getRole().name().equals("ADMIN")) {
-            // Others can only see users in their own school
             if (currentUser.getSchool() == null || !currentUser.getSchool().getId().equals(schoolId)) {
-                throw new RuntimeException("Access denied");
+                throw new AccessDeniedException("Access denied");
             }
         }
 
         School school = schoolRepository.findById(schoolId)
-                .orElseThrow(() -> new RuntimeException("School not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("School", " id", schoolId));
 
         return userRepository.findBySchoolAndActiveTrue(school);
     }
@@ -326,23 +306,21 @@ public class UserService {
         return userRepository.findBySchoolIsNull();
     }
 
-    // ========== DEACTIVATE / REACTIVATE ==========
 
     /**
      * Deactivate user (soft delete - ADMIN only)
      */
     public void deactivateUser(Long userId, User currentUser) {
         if (!currentUser.getRole().name().equals("ADMIN")) {
-            throw new RuntimeException("Only ADMIN can deactivate users");
+            throw new BusinessRuleException("Only admin can deactivate users");
         }
 
-        // Cannot deactivate yourself
         if (currentUser.getId().equals(userId)) {
-            throw new RuntimeException("Cannot deactivate your own account");
+            throw new BusinessRuleException("Cannot deactivate your own account");
         }
 
         User user = userRepository.findById(userId)
-                .orElseThrow(() -> new RuntimeException("User not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("User", "id", userId));
 
         user.setActive(false);
         userRepository.save(user);
@@ -356,11 +334,11 @@ public class UserService {
      */
     public void reactivateUser(Long userId, User currentUser) {
         if (!currentUser.getRole().name().equals("ADMIN")) {
-            throw new RuntimeException("Only ADMIN can reactivate users");
+            throw new BusinessRuleException("Only admin can reactivate users");
         }
 
         User user = userRepository.findById(userId)
-                .orElseThrow(() -> new RuntimeException("User not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("User",  "id", userId));
 
         user.setActive(true);
         userRepository.save(user);
@@ -369,7 +347,6 @@ public class UserService {
                 "Reactivated user: " + user.getUsername(), "User", user.getId());
     }
 
-    // ========== VALIDATION ==========
 
     /**
      * Check if username is available
@@ -385,14 +362,13 @@ public class UserService {
         return !userRepository.existsByEmail(email);
     }
 
-    // ========== INITIALIZATION ==========
 
     /**
      * Create initial ADMIN user (called on first startup)
      */
     public User createInitialAdmin(String username, String password) {
         if (userRepository.existsByUsername(username)) {
-            throw new RuntimeException("Admin user already exists");
+            throw new DuplicateResourceException("Admin user already exists");
         }
 
         String hashedPassword = passwordEncoder.encode(password);
@@ -402,14 +378,12 @@ public class UserService {
         return userRepository.save(admin);
     }
 
-    // ========== HELPER METHODS ==========
 
     /**
      * Generate temporary password for password reset
      */
     private String generateTemporaryPassword() {
-        // Simple temporary password generator
-        // In production, use more secure method
+        // Simple temporary password generator, in production, use more secure method
         String chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%";
         StringBuilder password = new StringBuilder();
         for (int i = 0; i < 12; i++) {

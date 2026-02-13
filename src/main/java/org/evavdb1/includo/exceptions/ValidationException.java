@@ -7,6 +7,7 @@ import java.util.Map;
  * Exception thrown when request validation fails
  * HTTP Status: 400 BAD REQUEST
  */
+
 public class ValidationException extends RuntimeException {
 
     private Map<String, String> errors = new HashMap<>();
@@ -25,9 +26,8 @@ public class ValidationException extends RuntimeException {
         this.errors = errors;
     }
 
-    public Map<String, String> getErrors() {
-        return errors;
-    }
+
+    public Map<String, String> getErrors() {        return errors;    }
 
     public void addError(String field, String error) {
         this.errors.put(field, error);

@@ -2,6 +2,9 @@ package org.evavdb1.includo.services;
 
 import org.evavdb1.includo.entities.Goal;
 import org.evavdb1.includo.entities.User;
+import org.evavdb1.includo.exceptions.BusinessRuleException;
+import org.evavdb1.includo.exceptions.ResourceNotFoundException;
+import org.evavdb1.includo.exceptions.ValidationException;
 import org.evavdb1.includo.repositories.GoalRepository;
 import org.evavdb1.includo.util.DomainAbbreviationMapper;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -14,6 +17,7 @@ import java.util.Optional;
  * Service for Goal management
  * Handles government goals and custom goal creation
  */
+
 @Service
 @Transactional
 public class GoalService {
@@ -27,7 +31,6 @@ public class GoalService {
         this.auditService = auditService;
     }
 
-    // ========== BASIC CRUD ==========
 
     /**
      * Get goal by ID
@@ -55,7 +58,7 @@ public class GoalService {
      */
     public void deactivateGoal(String doelId, User currentUser) {
         Goal goal = goalRepository.findByDoelId(doelId)
-                .orElseThrow(() -> new RuntimeException("Goal not found: " + doelId));
+                .orElseThrow(() -> new ResourceNotFoundException("Goal not found: " + doelId));
 
         goal.setActief(false);
         goalRepository.save(goal);
@@ -69,7 +72,7 @@ public class GoalService {
      */
     public void reactivateGoal(String doelId, User currentUser) {
         Goal goal = goalRepository.findByDoelId(doelId)
-                .orElseThrow(() -> new RuntimeException("Goal not found: " + doelId));
+                .orElseThrow(() -> new ResourceNotFoundException("Goal not found: " + doelId));
 
         goal.setActief(true);
         goalRepository.save(goal);
@@ -78,10 +81,9 @@ public class GoalService {
                 "Reactivated goal: " + doelId, "Goal", goal.getDoelId());
     }
 
-    // ========== ADVANCED SEARCH (OPTION 3) ==========
 
     /**
-     * Advanced search with all filters (Option 3)
+     * Advanced search with all filters
      * Frontend: dropdowns + keyword input + checkboxes
      *
      * @param domein - Selected domain (can be null)
@@ -97,7 +99,7 @@ public class GoalService {
     }
 
     /**
-     * Simple keyword search (search box)
+     * Simple keyword search
      */
     public List<Goal> searchByKeyword(String keyword) {
         if (keyword == null || keyword.trim().isEmpty()) {
@@ -105,8 +107,6 @@ public class GoalService {
         }
         return goalRepository.searchByKeyword(keyword);
     }
-
-    // ========== DOMAIN/SUBDOMAIN DROPDOWNS ==========
 
     /**
      * Get all unique domains for dropdown
@@ -127,7 +127,6 @@ public class GoalService {
         return goalRepository.findUniqueSubdomainsByDomain(domein);
     }
 
-    // ========== FILTERING ==========
 
     /**
      * Get goals by domain
@@ -171,7 +170,6 @@ public class GoalService {
         return goalRepository.findByCreatedByAndIsCustomTrue(creator);
     }
 
-    // ========== CREATE CUSTOM GOAL ==========
 
     /**
      * Create a custom ontwikkelingsdoel (BD_XX_001 format)
@@ -184,33 +182,27 @@ public class GoalService {
      * @return Created goal
      */
     public Goal createCustomGoal(String doel, String domein, String subdomein, User currentUser) {
-        // Validate permissions
         if (!currentUser.canCreateCustomGoals()) {
-            throw new RuntimeException("User does not have permission to create custom goals");
+            throw new BusinessRuleException("User does not have permission to create custom goals");
         }
 
-        // Validate required fields
         if (doel == null || doel.trim().isEmpty()) {
-            throw new RuntimeException("Goal description is required");
+            throw new ValidationException("Goal", "Goal descriptions is required");
         }
         if (domein == null || domein.trim().isEmpty()) {
-            throw new RuntimeException("Domain is required");
+            throw new ValidationException("domein", "Domain is required");
         }
 
-        // Get next sequence number for this domain
         long count = goalRepository.countByDomeinAndIsCustom(domein);
         int sequenceNumber = (int) (count + 1);
 
-        // Generate custom goal ID: BD_XX_001
         String customId = DomainAbbreviationMapper.generateCustomGoalId(domein, sequenceNumber);
 
-        // Check if ID already exists (shouldn't happen, but safety check)
         while (goalRepository.existsByDoelIdAndActiefTrue(customId)) {
             sequenceNumber++;
             customId = DomainAbbreviationMapper.generateCustomGoalId(domein, sequenceNumber);
         }
 
-        // Create goal
         Goal goal = new Goal(customId, doel, domein, subdomein, currentUser);
         Goal savedGoal = goalRepository.save(goal);
 
@@ -229,20 +221,17 @@ public class GoalService {
     public Goal updateCustomGoal(String doelId, String doel, String domein,
                                  String subdomein, User currentUser) {
         Goal goal = goalRepository.findByDoelId(doelId)
-                .orElseThrow(() -> new RuntimeException("Goal not found: " + doelId));
+                .orElseThrow(() -> new ResourceNotFoundException("Goal", "doelId", doelId));
 
-        // Check if it's a custom goal
         if (!goal.getIsCustom()) {
-            throw new RuntimeException("Cannot update government goals");
+            throw new BusinessRuleException("Cannot update government goals");
         }
 
-        // Check permissions (creator or admin)
         if (!currentUser.getRole().name().equals("ADMIN") &&
                 !goal.getCreatedBy().getId().equals(currentUser.getId())) {
-            throw new RuntimeException("Only the creator or admin can update this goal");
+            throw new BusinessRuleException("Only admin can update this goal");
         }
 
-        // Update fields
         if (doel != null && !doel.trim().isEmpty()) {
             goal.setDoel(doel);
         }
@@ -261,7 +250,6 @@ public class GoalService {
         return updatedGoal;
     }
 
-    // ========== BULK IMPORT (FOR ADMIN) ==========
 
     /**
      * Import goals from Excel (ADMIN only)
@@ -269,7 +257,7 @@ public class GoalService {
      */
     public void importGoals(List<Goal> goals, User currentUser) {
         if (!currentUser.getRole().name().equals("ADMIN")) {
-            throw new RuntimeException("Only ADMIN can import goals");
+            throw new RuntimeException("Only admin can import goals");
         }
 
         for (Goal goal : goals) {

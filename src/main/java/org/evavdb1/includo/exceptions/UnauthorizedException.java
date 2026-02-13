@@ -4,6 +4,7 @@ package org.evavdb1.includo.exceptions;
  * Exception thrown when user is not authenticated
  * HTTP Status: 401 UNAUTHORIZED
  */
+
 public class UnauthorizedException extends RuntimeException {
 
     private String reason;
