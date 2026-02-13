@@ -4,7 +4,9 @@
 - figure out input excel
              input dummies (json, all kinds users - children - schools )
 - Bij de ontw doelen de naam van leerling invoegen vooraan de zin...
+- paswoord production (temp passw for user, userService!)
 
+- hoe app laten werken?
 
 - opmerkingen mee te geven aan gebruikers:
   * officiële doelen beginnen met 'de leerling', de bijkomende doelen beginnen met ww (in enkelvoud)/naam llg
