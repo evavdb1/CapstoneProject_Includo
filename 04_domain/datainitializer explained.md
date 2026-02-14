@@ -12,11 +12,11 @@
 
 Three schools are created automatically:
 
-| Name | Address | Phone | Email |
-|------|---------|-------|-------|
-| School Zee | Zeedijk 123, 8000 Brugge | 050 12 34 56 | info@schoolzee.be |
-| School Stad | Marktplein 45, 9000 Gent | 09 23 45 67 | contact@schoolstad.be |
-| School Dorp | Dorpsstraat 78, 3000 Leuven | 016 34 56 78 | info@schooldorp.be |
+| Name | Address                          | Phone        | Email              |
+|------|----------------------------------|--------------|--------------------|
+| School Zee | Zeedijk 1, 8030 Blankenberge     | 050 12 34 56 | info@schoolzee.be  |
+| School Stad | Markt 1, 8000 Brugge             | 050 78 91 01 | info@schoolstad.be |
+| School Dorp | Dorpsstraat 1, 8020 Ruddervoorde | 050 11 21 31 | info@schooldorp.be |
 
 **Note:** If schools already exist, they are not recreated.
 
@@ -26,13 +26,13 @@ Three schools are created automatically:
 
 One admin user is created automatically:
 
-| Field | Default Value | Configurable |
-|-------|---------------|--------------|
-| Username | admin | Yes |
-| Password | admin123 | Yes |
-| Email | admin@includo.be | Yes |
-| Role | ADMIN | No |
-| School | None | No |
+| Field | Default Value  | Configurable |
+|-------|----------------|--------------|
+| Username | admin          | Yes |
+| Password | admin123       | Yes |
+| Email | eva@includo.be | Yes |
+| Role | ADMIN          | No |
+| School | None           | No |
 
 **⚠️ IMPORTANT:** Change the default password in production!
 
@@ -42,15 +42,15 @@ One admin user is created automatically:
 
 If enabled via `app.init.create-sample-data=true`, creates test users:
 
-| Username | Password | Role | School | Access |
-|----------|----------|------|--------|--------|
-| lisa.ondersteuner | password123 | LEERONDERSTEUNER | None | All schools |
-| zorg.zee | password123 | ZORGLEERKRACHT | School Zee | School Zee only |
-| jan.leerkracht | password123 | LEERKRACHT | School Zee | School Zee only |
-| dirk.directeur | password123 | DIRECTEUR | School Zee | School Zee only (view) |
-| clb.medewerker | password123 | CLB | None | All schools (view) |
-| school.stad | password123 | SCHOOL | School Stad | School Stad only (view) |
-| petra.leerkracht | password123 | LEERKRACHT | School Stad | School Stad only |
+| Username   | Password | Role | School | Access |
+|------------|----------|------|--------|--------|
+| jonivdb    | password123 | LEERONDERSTEUNER | None | All schools |
+| zlk01      | password123 | ZORGLEERKRACHT | School Zee | School Zee only |
+| lk01       | password123 | LEERKRACHT | School Zee | School Zee only |
+| dir01      | password123 | DIRECTEUR | School Zee | School Zee only (view) |
+| clb01      | password123 | CLB | None | All schools (view) |
+| schoolStad | password123 | SCHOOL | School Stad | School Stad only (view) |
+| lk02       | password123 | LEERKRACHT | School Stad | School Stad only |
 
 **All sample users have password:** `password123`
 
@@ -61,9 +61,7 @@ If enabled via `app.init.create-sample-data=true`, creates test users:
 ### application.properties
 
 ```properties
-# ========================================
 # DATA INITIALIZATION
-# ========================================
 # Create sample users for testing
 app.init.create-sample-data=false
 
@@ -154,35 +152,31 @@ Application Ready
 ### Example Log Output
 
 ```
-========================================
-Starting Data Initialization...
-========================================
+*** Starting Data Initialization... ***
 Creating default schools...
-✓ Created school: School Zee
-✓ Created school: School Stad
-✓ Created school: School Dorp
+Created school: School Zee
+Created school: School Stad
+Created school: School Dorp
 Schools: 3 created, 0 already existed
 
 Creating admin user...
-✓ Created admin user
+  Created admin user
   Username: admin
   Password: admin123 (CHANGE THIS IN PRODUCTION!)
-  Email: admin@includo.be
+  Email: eva@includo.be
 
 Creating sample users for testing...
-✓ Created LEERONDERSTEUNER: lisa.ondersteuner
-✓ Created ZORGLEERKRACHT: zorg.zee (School Zee)
-✓ Created LEERKRACHT: jan.leerkracht (School Zee)
-✓ Created DIRECTEUR: dirk.directeur (School Zee)
-✓ Created CLB: clb.medewerker
-✓ Created SCHOOL: school.stad (School Stad)
-✓ Created LEERKRACHT: petra.leerkracht (School Stad)
+Created LEERONDERSTEUNER: jonivdb
+Created ZORGLEERKRACHT: zlk01 (School Zee)
+Created LEERKRACHT: lk01 (School Zee)
+Created DIRECTEUR: dir01 (School Zee)
+Created CLB: clb01
+Created SCHOOL: schoolStad (School Stad)
+Created LEERKRACHT: lk02 (School Stad)
 Sample users: 7 created
 Default password for all sample users: password123
 
-========================================
-Data Initialization Complete!
-========================================
+*** Data Initialization complete ***
 ```
 
 ---
@@ -203,7 +197,7 @@ java -jar includo-0.0.1-SNAPSHOT.jar
 
 ### 2. Check Logs
 
-Look for "Data Initialization Complete!" in console
+Look for "Data Initialization complete" in console
 
 ### 3. Login
 
@@ -221,14 +215,14 @@ POST http://localhost:8080/api/auth/login
 # LEERONDERSTEUNER (sees all schools)
 POST http://localhost:8080/api/auth/login
 {
-  "username": "lisa.ondersteuner",
+  "username": "jonivdb",
   "password": "password123"
 }
 
 # LEERKRACHT (sees only School Zee)
 POST http://localhost:8080/api/auth/login
 {
-  "username": "jan.leerkracht",
+  "username": "lk01",
   "password": "password123"
 }
 ```
@@ -258,7 +252,6 @@ String[] schoolNames = {
     "School Zee", 
     "School Stad", 
     "School Dorp",
-    "School Noord"  // Add new school
 };
 ```
 
@@ -268,12 +261,6 @@ Option 1: Edit application.properties
 ```properties
 app.init.admin.username=myadmin
 app.init.admin.password=MySecurePass123
-```
-
-Option 2: Use environment variables (recommended)
-```bash
-export ADMIN_USERNAME=myadmin
-export ADMIN_PASSWORD=MySecurePass123
 ```
 
 ### Add More Sample Users
@@ -291,7 +278,7 @@ if (!userRepository.existsByUsername("new.user")) {
         schoolZee
     );
     userRepository.save(newUser);
-    logger.info("✓ Created NEW USER: new.user");
+    logger.info("Created NEW USER: new.user");
     created++;
 }
 ```

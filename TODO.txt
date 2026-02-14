@@ -6,11 +6,26 @@
 - Bij de ontw doelen de naam van leerling invoegen vooraan de zin...
 
 
-- opmerkingen mee te geven aan gebruikers:
+- paswoord production (temp passw for user, userService!)
+
+- hoe app laten werken?
+
+- SecurityConfig:
+    * corsConfigurationSource (adjust frontend origins)
+    * filterChain() requestMatch H2-console disable
+    * enable frame options (L179)
+
+
+
+
+-------------------------------------------------------------------------------
+Opmerkingen mee te geven aan gebruikers:
   * officiële doelen beginnen met 'de leerling', de bijkomende doelen beginnen met ww (in enkelvoud)/naam llg
   * bij ontw doelen, T7 bevat de domeinen DO (dovencultuur) en VG (vlaamse gebarentaal). die blijven ook na 2030 behouden!
   * 
 
+
+--------------------------------------------------------------------------------
 ## FLOW admin
 
 - doelen aanwezig?

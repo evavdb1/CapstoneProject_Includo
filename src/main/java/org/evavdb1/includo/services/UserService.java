@@ -308,6 +308,33 @@ public class UserService {
 
 
     /**
+     * Validate user credentials for login
+     * Returns user if valid, empty if invalid
+     * Updates lastLogin on successful validation
+     */
+    public Optional<User> validateCredentials(String username, String rawPassword) {
+        Optional<User> userOpt = userRepository.findByUsernameAndActiveTrue(username);
+
+        if (userOpt.isEmpty()) {
+            return Optional.empty();
+        }
+
+        User user = userOpt.get();
+
+        if (!passwordEncoder.matches(rawPassword, user.getPassword())) {
+            return Optional.empty();
+        }
+
+        user.setLastLogin(LocalDateTime.now());
+        userRepository.save(user);
+
+        auditService.logAction(user, "LOGIN", "User logged in", "User", user.getId());
+
+        return Optional.of(user);
+    }
+
+
+    /**
      * Deactivate user (soft delete - ADMIN only)
      */
     public void deactivateUser(Long userId, User currentUser) {

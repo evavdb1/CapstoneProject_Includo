@@ -78,9 +78,11 @@ public class SecurityConfig {
         CorsConfiguration configuration = new CorsConfiguration();
 
         // Allow frontend origins (adjust for production)
-        configuration.setAllowedOrigins(Arrays.asList(
-                "http://localhost:3000",    // React dev server
-                "http://localhost:4200"    // Angular dev server
+        configuration.setAllowedOriginPatterns(Arrays.asList(
+                "http://localhost:3000",
+                "http://localhost:4200",
+                "http://localhost:8080",
+                "http://localhost:5173"
         ));
 
         configuration.setAllowedMethods(Arrays.asList(

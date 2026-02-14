@@ -15,16 +15,15 @@ import java.util.function.Function;
 
 /**
  * JWT Utility for generating and validating tokens
- * Uses HS512 algorithm with 256-bit secret key
  */
 
 @Component
 public class JwtUtil {
 
-    @Value("${jwt.secret:MyVerySecretKeyForIncludoApplicationThatIsAtLeast256BitsLongForHS512Algorithm}")
-    private String secretKey;
+    //@Value("${jwt.secret}")
+    private String secretKey = "ThisIsAVeryLongSecretKeyForHS512ThatMeetsThe512BitRequirement1234567890";
 
-    @Value("${jwt.expiration:86400000}") // 24h
+    @Value("${jwt.expiration}") // 24h
     private Long jwtExpirationMs;
 
     /**

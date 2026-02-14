@@ -25,7 +25,6 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/users")
-@CrossOrigin(origins = "*", maxAge = 3600)
 public class UserController {
 
     @Autowired
@@ -124,7 +123,8 @@ public class UserController {
      */
     @GetMapping("/school/{schoolId}")
     public ResponseEntity<List<UserSummaryDTO>> getUsersBySchool(@PathVariable Long schoolId) {
-        List<User> users = userService.getUsersBySchool(schoolId);
+        User currentUser = JwtAuthenticationFilter.getCurrentUser();
+        List<User> users = userService.getUsersBySchool(schoolId, currentUser);
 
         List<UserSummaryDTO> summaries = users.stream()
                 .map(UserMapper::toSummary)

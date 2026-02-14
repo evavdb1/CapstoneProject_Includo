@@ -1,8 +1,8 @@
 package org.evavdb1.includo.exceptions;
 
+import org.evavdb1.includo.dto.response.ErrorResponse;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.access.AccessDeniedException;
 import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -29,6 +29,7 @@ public class GlobalExceptionHandler {
             ValidationException ex, WebRequest request) {
 
         ErrorResponse error = new ErrorResponse(
+                LocalDateTime.now(),
                 HttpStatus.BAD_REQUEST.value(),
                 "Validation Failed",
                 ex.getMessage(),
@@ -54,6 +55,7 @@ public class GlobalExceptionHandler {
         });
 
         ErrorResponse error = new ErrorResponse(
+                LocalDateTime.now(),
                 HttpStatus.BAD_REQUEST.value(),
                 "Validation Failed",
                 "Invalid input data",
@@ -72,6 +74,7 @@ public class GlobalExceptionHandler {
             UnauthorizedException ex, WebRequest request) {
 
         ErrorResponse error = new ErrorResponse(
+                LocalDateTime.now(),
                 HttpStatus.UNAUTHORIZED.value(),
                 "Unauthorized",
                 ex.getMessage(),
@@ -86,29 +89,13 @@ public class GlobalExceptionHandler {
      */
     @ExceptionHandler(AccessDeniedException.class)
     public ResponseEntity<ErrorResponse> handleAccessDeniedException(
-            org.evavdb1.includo.exceptions.AccessDeniedException ex, WebRequest request) {
-
-        ErrorResponse error = new ErrorResponse(
-                HttpStatus.FORBIDDEN.value(),
-                "Access Denied",
-                ex.getMessage(),
-                request.getDescription(false).replace("uri=", "")
-        );
-
-        return new ResponseEntity<>(error, HttpStatus.FORBIDDEN);
-    }
-
-    /**
-     * 403 FORBIDDEN - Spring Security access denied
-     */
-    @ExceptionHandler(AccessDeniedException.class)
-    public ResponseEntity<ErrorResponse> handleSpringAccessDeniedException(
             AccessDeniedException ex, WebRequest request) {
 
         ErrorResponse error = new ErrorResponse(
+                LocalDateTime.now(),
                 HttpStatus.FORBIDDEN.value(),
                 "Access Denied",
-                "You do not have permission to access this file",
+                ex.getMessage(),
                 request.getDescription(false).replace("uri=", "")
         );
 
@@ -123,6 +110,7 @@ public class GlobalExceptionHandler {
             ResourceNotFoundException ex, WebRequest request) {
 
         ErrorResponse error = new ErrorResponse(
+                LocalDateTime.now(),
                 HttpStatus.NOT_FOUND.value(),
                 "Resource Not Found",
                 ex.getMessage(),
@@ -140,6 +128,7 @@ public class GlobalExceptionHandler {
             DuplicateResourceException ex, WebRequest request) {
 
         ErrorResponse error = new ErrorResponse(
+                LocalDateTime.now(),
                 HttpStatus.CONFLICT.value(),
                 "Resource Already Exists",
                 ex.getMessage(),
@@ -157,6 +146,7 @@ public class GlobalExceptionHandler {
             MaxUploadSizeExceededException ex, WebRequest request) {
 
         ErrorResponse error = new ErrorResponse(
+                LocalDateTime.now(),
                 HttpStatus.PAYLOAD_TOO_LARGE.value(),
                 "File Too Large",
                 "Uploaded file exceeds maximum size limit (10MB)",
@@ -178,6 +168,7 @@ public class GlobalExceptionHandler {
                 : HttpStatus.UNSUPPORTED_MEDIA_TYPE;
 
         ErrorResponse error = new ErrorResponse(
+                LocalDateTime.now(),
                 status.value(),
                 "File Upload Failed",
                 ex.getMessage(),
@@ -195,6 +186,7 @@ public class GlobalExceptionHandler {
             BusinessRuleException ex, WebRequest request) {
 
         ErrorResponse error = new ErrorResponse(
+                LocalDateTime.now(),
                 HttpStatus.UNPROCESSABLE_ENTITY.value(),
                 "Business Rule Violation",
                 ex.getMessage(),
@@ -212,6 +204,7 @@ public class GlobalExceptionHandler {
             DataImportException ex, WebRequest request) {
 
         ErrorResponse error = new ErrorResponse(
+                LocalDateTime.now(),
                 HttpStatus.INTERNAL_SERVER_ERROR.value(),
                 "Data Import Failed",
                 ex.getMessage(),
@@ -229,6 +222,7 @@ public class GlobalExceptionHandler {
             RuntimeException ex, WebRequest request) {
 
         ErrorResponse error = new ErrorResponse(
+                LocalDateTime.now(),
                 HttpStatus.INTERNAL_SERVER_ERROR.value(),
                 "Internal Server Error",
                 ex.getMessage(),
@@ -246,6 +240,7 @@ public class GlobalExceptionHandler {
             Exception ex, WebRequest request) {
 
         ErrorResponse error = new ErrorResponse(
+                LocalDateTime.now(),
                 HttpStatus.INTERNAL_SERVER_ERROR.value(),
                 "Internal Server Error",
                 "An unexpected error occurred. Please contact support.",
@@ -253,40 +248,5 @@ public class GlobalExceptionHandler {
         );
 
         return new ResponseEntity<>(error, HttpStatus.INTERNAL_SERVER_ERROR);
-    }
-
-    /**
-     * Error Response DTO
-     * Consistent error response structure for all exceptions
-     */
-    public static class ErrorResponse {
-        private LocalDateTime timestamp;
-        private int status;
-        private String error;
-        private String message;
-        private String path;
-        private Map<String, String> validationErrors;
-
-        public ErrorResponse(int status, String error, String message, String path) {
-            this.timestamp = LocalDateTime.now();
-            this.status = status;
-            this.error = error;
-            this.message = message;
-            this.path = path;
-        }
-
-        public ErrorResponse(int status, String error, String message, String path,
-                             Map<String, String> validationErrors) {
-            this(status, error, message, path);
-            this.validationErrors = validationErrors;
-        }
-
-        public LocalDateTime getTimestamp() {            return timestamp;        }
-        public int getStatus() {            return status;        }
-        public String getError() {            return error;        }
-        public String getMessage() {            return message;        }
-        public String getPath() {            return path;        }
-        public Map<String, String> getValidationErrors() {            return validationErrors;        }
-
     }
 }

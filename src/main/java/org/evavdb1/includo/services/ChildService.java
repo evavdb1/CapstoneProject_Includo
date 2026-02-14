@@ -380,7 +380,7 @@ public class ChildService {
      * - ADMIN, LEERONDERSTEUNER, CLB can access all children
      * - Others can only access children in their school
      */
-    private boolean canAccessChild(User user, Child child) {
+    public boolean canAccessChild(User user, Child child) {
         if (user.canAccessAllSchools()) {
             return true;
         }

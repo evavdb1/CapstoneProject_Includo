@@ -110,21 +110,19 @@ mvn spring-boot:run -Dspring-boot.run.profiles=dev
   IAC Tracking System for Flemish Primary Schools
   Version 1.0.0
 
-========================================
-Starting Data Initialization...
-========================================
-✓ Created school: School Zee
-✓ Created school: School Stad
-✓ Created school: School Dorp
-✓ Created admin user
-✓ Created sample users (7 users)
-========================================
-Data Initialization Complete!
-========================================
+*** Starting Data Initialization... ***
+Created school: School Zee
+Created school: School Stad
+Created school: School Dorp
+Created admin user
+Created sample users (7 users)
 
-========================================
-✓ INCLUDO Application Started Successfully!
-========================================
+*** Data Initialization Complete ***
+
+
+
+*** INCLUDO Application Started Successfully ***
+
 
 Access the application:
   • API: http://localhost:8080/api
@@ -133,7 +131,7 @@ Access the application:
 Default credentials:
   • Username: admin
   • Password: admin123
-========================================
+
 ```
 
 ### 3. Test Login
