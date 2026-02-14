@@ -7,11 +7,21 @@
 - paswoord production (temp passw for user, userService!)
 
 - hoe app laten werken?
+- SecurityConfig: corsConfigurationSource (adjust frontend origins)
+
+
+
 
 - opmerkingen mee te geven aan gebruikers:
   * officiële doelen beginnen met 'de leerling', de bijkomende doelen beginnen met ww (in enkelvoud)/naam llg
   * bij ontw doelen, T7 bevat de domeinen DO (dovencultuur) en VG (vlaamse gebarentaal). die blijven ook na 2030 behouden!
   * 
+
+
+
+
+
+
 
 ## FLOW admin
 
