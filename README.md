@@ -7,8 +7,9 @@
 - paswoord production (temp passw for user, userService!)
 
 - hoe app laten werken?
-- SecurityConfig: corsConfigurationSource (adjust frontend origins)
-
+- SecurityConfig: * corsConfigurationSource (adjust frontend origins)
+                  * filterChain() requestMatch H2-console disable
+                  * enable frameoptions (L179)
 
 
 
