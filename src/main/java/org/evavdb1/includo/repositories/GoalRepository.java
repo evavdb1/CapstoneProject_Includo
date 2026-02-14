@@ -3,6 +3,7 @@ package org.evavdb1.includo.repositories;
 import org.evavdb1.includo.entities.Goal;
 import org.evavdb1.includo.entities.User;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
@@ -60,4 +61,11 @@ public interface GoalRepository extends JpaRepository<Goal, String> {
 
 
     boolean existsByDoelIdAndActiefTrue(String doelId);
+    long countByActiefTrue();
+    long countByIsCustomTrue();
+    long countByIsCustomFalse();
+
+    @Modifying
+    @Query("DELETE FROM Goal g WHERE g.isCustom = false")
+    long deleteByIsCustomFalse();
 }

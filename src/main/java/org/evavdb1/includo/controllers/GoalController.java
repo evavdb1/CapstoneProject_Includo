@@ -2,17 +2,24 @@ package org.evavdb1.includo.controllers;
 
 import jakarta.validation.Valid;
 import org.evavdb1.includo.dto.request.CreateCustomGoalRequest;
+import org.evavdb1.includo.dto.request.UpdateCustomGoalRequest;
 import org.evavdb1.includo.dto.response.GoalResponse;
+import org.evavdb1.includo.dto.response.ImportResultResponse;
 import org.evavdb1.includo.entities.Goal;
 import org.evavdb1.includo.entities.User;
 import org.evavdb1.includo.mappers.GoalMapper;
 import org.evavdb1.includo.security.JwtAuthenticationFilter;
+import org.evavdb1.includo.services.AuditService;
 import org.evavdb1.includo.services.GoalService;
+import org.evavdb1.includo.services.OdsImportService;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 import java.util.List;
 
 /**
@@ -24,8 +31,16 @@ import java.util.List;
 @RequestMapping("/api/goals")
 public class GoalController {
 
+    private static final Logger logger = LoggerFactory.getLogger(GoalController.class);
+
     @Autowired
     private GoalService goalService;
+
+    @Autowired
+    private OdsImportService odsImportService;
+
+    @Autowired
+    private AuditService auditService;
 
     /**
      * Get all active goals
@@ -58,13 +73,6 @@ public class GoalController {
     /**
      * Advanced search with all filters (Option 3)
      * GET /api/goals/search?domein=...&subdomein=...&keyword=...&typeDoel=...&isCustom=...
-     *
-     * All parameters optional:
-     * - domein: Filter by domain
-     * - subdomein: Filter by subdomain
-     * - keyword: Search in goal description
-     * - typeDoel: "Leerdoel" or "Ontwikkelingsdoel"
-     * - isCustom: true/false for custom goals only
      */
     @GetMapping("/search")
     public ResponseEntity<List<GoalResponse>> advancedSearch(
@@ -238,6 +246,50 @@ public class GoalController {
     }
 
     /**
+     * Import goals from ODS file
+     * POST /api/goals/import
+     *
+     * Permissions: ADMIN only
+     */
+    @PostMapping("/import")
+    @PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<ImportResultResponse> importGoals(@RequestParam("file") MultipartFile file) {
+        User currentUser = JwtAuthenticationFilter.getCurrentUser();
+
+        logger.info("ADMIN {} importing goals from ODS", currentUser.getUsername());
+
+        ImportResultResponse result = odsImportService.importGoalsFromOds(file);
+
+        auditService.logAction(
+                currentUser,
+                "IMPORT_GOALS",
+                "Imported " + result.getTotalImported() + " goals from ODS",
+                "Goal",
+                null
+        );
+
+        return ResponseEntity.ok(result);
+    }
+
+    /**
+     * Delete all government goals (prepare for re-import)
+     * DELETE /api/goals/import
+     *
+     * Permissions: ADMIN only
+     */
+    @DeleteMapping("/import")
+    @PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<String> deleteGovernmentGoals() {
+        User currentUser = JwtAuthenticationFilter.getCurrentUser();
+
+        logger.info("ADMIN {} deleting government goals for re-import", currentUser.getUsername());
+
+        odsImportService.deleteGovernmentGoals();
+
+        return ResponseEntity.ok("Government goals deleted. Ready for re-import.");
+    }
+
+    /**
      * Update custom goal
      * PUT /api/goals/{doelId}
      *
@@ -328,39 +380,5 @@ public class GoalController {
     public ResponseEntity<Long> countGovernmentGoals() {
         long count = goalService.countGovernmentGoals();
         return ResponseEntity.ok(count);
-    }
-
-
-    /**
-     * Request DTO for updating custom goal
-     */
-    public static class UpdateCustomGoalRequest {
-        private String doel;
-        private String domein;
-        private String subdomein;
-
-        public String getDoel() {
-            return doel;
-        }
-
-        public void setDoel(String doel) {
-            this.doel = doel;
-        }
-
-        public String getDomein() {
-            return domein;
-        }
-
-        public void setDomein(String domein) {
-            this.domein = domein;
-        }
-
-        public String getSubdomein() {
-            return subdomein;
-        }
-
-        public void setSubdomein(String subdomein) {
-            this.subdomein = subdomein;
-        }
     }
 }

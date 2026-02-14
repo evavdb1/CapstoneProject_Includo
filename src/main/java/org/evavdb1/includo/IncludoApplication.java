@@ -15,11 +15,9 @@ public class IncludoApplication {
      * @param args Command line arguments
      */
     public static void main(String[] args) {
-        printBanner();
 
         SpringApplication.run(IncludoApplication.class, args);
 
-        printStartupComplete();
     }
 
     /**

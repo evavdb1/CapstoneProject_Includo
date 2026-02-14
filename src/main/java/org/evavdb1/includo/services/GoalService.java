@@ -206,7 +206,6 @@ public class GoalService {
         Goal goal = new Goal(customId, doel, domein, subdomein, currentUser);
         Goal savedGoal = goalRepository.save(goal);
 
-        // Audit log
         auditService.logAction(currentUser, "CREATE_CUSTOM_GOAL",
                 "Created custom goal: " + customId + " in domain: " + domein,
                 "Goal", customId);
@@ -252,8 +251,7 @@ public class GoalService {
 
 
     /**
-     * Import goals from Excel (ADMIN only)
-     * This will be used by the import utility
+     * Import goals from Ods (ADMIN only)
      */
     public void importGoals(List<Goal> goals, User currentUser) {
         if (!currentUser.getRole().name().equals("ADMIN")) {
