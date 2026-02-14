@@ -174,7 +174,6 @@ Includo/
 │   ├── Flow_FindChild.puml
 │   └── Flow_Login.puml
 │    
-│
 ├── 03_design/
 │   ├── ERD.puml
 │   ├── Sequence_AssignGoal.puml
@@ -185,8 +184,11 @@ Includo/
 ├── 04_domain/
 │   ├── EntityClassDiagram.puml
 │   ├── database schema
-│   ├── repositories.md   
-│   └── services.md
+│   ├── mappers explained.md
+│   ├── exceptions explained.md
+│   ├── dto's erxplained.md
+│   ├── repositories explained.md   
+│   └── services explained.md
 │    
 ├── 05_testing/
 │   ├── TestPlan.pdf

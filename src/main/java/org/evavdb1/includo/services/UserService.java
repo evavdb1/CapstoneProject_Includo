@@ -383,7 +383,7 @@ public class UserService {
      * Generate temporary password for password reset
      */
     private String generateTemporaryPassword() {
-        // Simple temporary password generator, in production, use more secure method
+        // temporary password generator. production needs more secure way
         String chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%";
         StringBuilder password = new StringBuilder();
         for (int i = 0; i < 12; i++) {
