@@ -1,1 +1,351 @@
-<p>dashboard works!</p>
+<div class="dashboard">
+  <!-- Header -->
+  <header class="header">
+    <div class="logo">🖇 INCLUDO</div>
+    <div class="user-info">
+      <span class="username">{{ currentUser?.username }}</span>
+      <span class="role">{{ currentUser?.role }}</span>
+      <button class="logout-btn" (click)="logout()">Afmelden</button>
+    </div>
+  </header>
+
+  <!-- Navigation -->
+  <nav class="nav">
+    <button 
+      [class.active]="activeView === 'children'" 
+      (click)="switchView('children')">
+      Kinderen
+    </button>
+    <button 
+      [class.active]="activeView === 'goals'" 
+      (click)="switchView('goals')">
+      Doelen
+    </button>
+    <button 
+      *ngIf="isAdmin()"
+      [class.active]="activeView === 'import'" 
+      (click)="switchView('import')">
+      Importeren
+    </button>
+  </nav>
+
+  <!-- Error message -->
+  <div class="error-bar" *ngIf="error">{{ error }}</div>
+
+  <!-- Main content -->
+  <div class="content">
+    
+    <!-- CHILDREN VIEW -->
+    <div *ngIf="activeView === 'children'" class="children-view">
+      <div class="sidebar">
+        <div class="sidebar-header">
+          <h2>Kinderen</h2>
+          <button *ngIf="canModify()" class="add-btn" (click)="showAddChildForm()">+ Kind</button>
+        </div>
+        
+        <div class="children-list">
+          <div 
+            *ngFor="let child of children"
+            class="child-item"
+            [class.selected]="selectedChild?.id === child.id"
+            (click)="selectChild(child)">
+            <div class="child-name">{{ child.firstName }} {{ child.lastName }}</div>
+            <div class="child-id">{{ child.childId }}</div>
+          </div>
+          
+          <div *ngIf="children.length === 0" class="empty-state">
+            Geen kinderen gevonden
+          </div>
+        </div>
+      </div>
+
+      <div class="main-panel">
+        <!-- Child form -->
+        <div *ngIf="showChildForm" class="form-panel">
+          <h3>{{ editingChild ? 'Kind bijwerken' : 'Kind toevoegen' }}</h3>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label>Voornaam *</label>
+              <input type="text" [(ngModel)]="childForm.firstName" required />
+            </div>
+            <div class="form-group">
+              <label>Achternaam *</label>
+              <input type="text" [(ngModel)]="childForm.lastName" required />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Geboortedatum *</label>
+              <input type="date" [(ngModel)]="childForm.dateOfBirth" required />
+            </div>
+            <div class="form-group">
+              <label>School *</label>
+              <select [(ngModel)]="childForm.schoolId" required>
+                <option *ngFor="let school of schools" [value]="school.id">
+                  {{ school.name }}
+                </option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Leerjaar</label>
+              <input type="text" [(ngModel)]="childForm.currentGrade" />
+            </div>
+            <div class="form-group">
+              <label>Schooljaar</label>
+              <input type="text" [(ngModel)]="childForm.schoolYear" placeholder="2024-2025" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Noodcontact</label>
+              <input type="text" [(ngModel)]="childForm.emergencyContact" />
+            </div>
+            <div class="form-group">
+              <label>Telefoonnummer</label>
+              <input type="tel" [(ngModel)]="childForm.emergencyPhone" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Opmerkingen</label>
+            <textarea [(ngModel)]="childForm.notes" rows="3"></textarea>
+          </div>
+
+          <div class="form-actions">
+            <button class="btn-secondary" (click)="cancelChildForm()">Annuleren</button>
+            <button class="btn-primary" (click)="saveChild()">Opslaan</button>
+          </div>
+        </div>
+
+        <!-- Child details -->
+        <div *ngIf="selectedChild && !showChildForm" class="details-panel">
+          <div class="details-header">
+            <div>
+              <h3>{{ selectedChild.firstName }} {{ selectedChild.lastName }}</h3>
+              <p class="child-id">{{ selectedChild.childId }}</p>
+            </div>
+            <div class="actions" *ngIf="canModify()">
+              <button class="btn-secondary" (click)="showEditChildForm(selectedChild)">Bewerken</button>
+              <button class="btn-danger" (click)="deleteChild(selectedChild)">Verwijderen</button>
+            </div>
+          </div>
+
+          <div class="info-grid">
+            <div class="info-item">
+              <label>Geboortedatum</label>
+              <span>{{ selectedChild.dateOfBirth }}</span>
+            </div>
+            <div class="info-item">
+              <label>School</label>
+              <span>{{ selectedChild.school.name }}</span>
+            </div>
+            <div class="info-item">
+              <label>Leerjaar</label>
+              <span>{{ selectedChild.currentGrade || '-' }}</span>
+            </div>
+            <div class="info-item">
+              <label>Schooljaar</label>
+              <span>{{ selectedChild.schoolYear || '-' }}</span>
+            </div>
+          </div>
+
+          <!-- Goals section -->
+          <div class="goals-section">
+            <h4>Toegewezen doelen ({{ childGoals.length }})</h4>
+            
+            <div class="goal-list">
+              <div *ngFor="let cg of childGoals" class="goal-card">
+                <div class="goal-header">
+                  <span class="goal-id">{{ cg.goal.doelId }}</span>
+                  <span class="status-badge" [ngClass]="getStatusClass(cg.status)">
+                    {{ getStatusLabel(cg.status) }}
+                  </span>
+                </div>
+                <p class="goal-text">{{ cg.goal.doel }}</p>
+                <div class="goal-meta">
+                  <span>{{ cg.goal.domein }}</span>
+                  <span *ngIf="cg.goal.subdomein">› {{ cg.goal.subdomein }}</span>
+                </div>
+                
+                <div class="goal-actions" *ngIf="canModify()">
+                  <select 
+                    [value]="cg.status" 
+                    (change)="updateGoalStatus(cg, $any($event.target).value)"
+                    class="status-select">
+                    <option value="NOT_STARTED">Niet gestart</option>
+                    <option value="IN_PROGRESS">Bezig</option>
+                    <option value="ACHIEVED">Behaald</option>
+                    <option value="DISCONTINUED">Stopgezet</option>
+                  </select>
+                  <button class="btn-small" (click)="showAddEvaluation(cg)">+ Evaluatie</button>
+                </div>
+              </div>
+
+              <div *ngIf="childGoals.length === 0" class="empty-state">
+                Nog geen doelen toegewezen
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div *ngIf="!selectedChild && !showChildForm" class="empty-state">
+          Selecteer een kind om details te bekijken
+        </div>
+      </div>
+    </div>
+
+    <!-- GOALS VIEW -->
+    <div *ngIf="activeView === 'goals'" class="goals-view">
+      <div class="search-panel">
+        <h2>Doelen zoeken</h2>
+        
+        <div class="search-controls">
+          <input 
+            type="text" 
+            [(ngModel)]="goalSearchTerm" 
+            placeholder="Zoeken in doelen..."
+            class="search-input" />
+          
+          <select [(ngModel)]="selectedDomain" class="domain-select">
+            <option value="">Alle domeinen</option>
+            <option *ngFor="let domain of domains" [value]="domain">
+              {{ domain }}
+            </option>
+          </select>
+        </div>
+
+        <div class="goal-results">
+          <div 
+            *ngFor="let goal of filteredGoals"
+            class="goal-result-item"
+            [class.selected]="selectedGoal?.doelId === goal.doelId"
+            (click)="selectGoal(goal)">
+            <div class="goal-result-header">
+              <span class="goal-id">{{ goal.doelId }}</span>
+              <span class="goal-type">{{ goal.typeDoel }}</span>
+            </div>
+            <p class="goal-result-text">{{ goal.doel }}</p>
+            <div class="goal-result-meta">
+              {{ goal.domein }}
+              <span *ngIf="goal.subdomein">› {{ goal.subdomein }}</span>
+            </div>
+          </div>
+
+          <div *ngIf="filteredGoals.length === 0" class="empty-state">
+            Geen doelen gevonden
+          </div>
+        </div>
+      </div>
+
+      <div *ngIf="selectedGoal" class="goal-detail-panel">
+        <h3>Doel details</h3>
+        
+        <div class="detail-row">
+          <label>ID:</label>
+          <span>{{ selectedGoal.doelId }}</span>
+        </div>
+        <div class="detail-row">
+          <label>Type:</label>
+          <span>{{ selectedGoal.typeDoel }}</span>
+        </div>
+        <div class="detail-row">
+          <label>Domein:</label>
+          <span>{{ selectedGoal.domein }}</span>
+        </div>
+        <div class="detail-row" *ngIf="selectedGoal.subdomein">
+          <label>Subdomein:</label>
+          <span>{{ selectedGoal.subdomein }}</span>
+        </div>
+        <div class="detail-row">
+          <label>Beschrijving:</label>
+          <p>{{ selectedGoal.doel }}</p>
+        </div>
+        <div class="detail-row" *ngIf="selectedGoal.bron">
+          <label>Bron:</label>
+          <span>{{ selectedGoal.bron }}</span>
+        </div>
+
+        <button 
+          *ngIf="canModify() && selectedChild" 
+          class="btn-primary"
+          (click)="assignGoalToChild(selectedGoal)">
+          Toewijzen aan {{ selectedChild.firstName }}
+        </button>
+
+        <p *ngIf="!selectedChild && canModify()" class="hint">
+          Selecteer eerst een kind in het Kinderen-tabblad
+        </p>
+      </div>
+    </div>
+
+    <!-- IMPORT VIEW -->
+    <div *ngIf="activeView === 'import'" class="import-view">
+      <h2>Doelen importeren</h2>
+      
+      <div class="import-panel">
+        <p>Upload een .ods bestand met doelen (Leerdoelen en Ontwikkelingsdoelen)</p>
+        
+        <input type="file" accept=".ods" (change)="onFileSelected($event)" />
+        
+        <button 
+          class="btn-primary" 
+          (click)="importGoals()" 
+          [disabled]="!importFile || loading">
+          {{ loading ? 'Importeren...' : 'Importeren' }}
+        </button>
+
+        <div *ngIf="importResult" class="import-result">
+          <h4>Import resultaat:</h4>
+          <p>Totaal geïmporteerd: {{ importResult.totalImported }}</p>
+          <p>Leerdoelen: {{ importResult.leerdoelenCount }}</p>
+          <p>Ontwikkelingsdoelen: {{ importResult.ontwikkelingsdoelenCount }}</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Evaluation modal -->
+  <div *ngIf="showEvaluationForm" class="modal-overlay" (click)="cancelEvaluationForm()">
+    <div class="modal" (click)="$event.stopPropagation()">
+      <h3>Evaluatie toevoegen</h3>
+      
+      <div class="form-group">
+        <label>Vorderingsniveau (1-5)</label>
+        <select [(ngModel)]="evaluationForm.progressLevel">
+          <option value="1">1 - Beginfase</option>
+          <option value="2">2 - Ontwikkelingsfase</option>
+          <option value="3">3 - Oefenfase</option>
+          <option value="4">4 - Beheersingsfase</option>
+          <option value="5">5 - Behaald</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Type</label>
+        <select [(ngModel)]="evaluationForm.evaluationType">
+          <option value="Formeel">Formeel</option>
+          <option value="Informeel">Informeel</option>
+          <option value="Observatie">Observatie</option>
+          <option value="Test">Test</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Opmerkingen</label>
+        <textarea [(ngModel)]="evaluationForm.comments" rows="4"></textarea>
+      </div>
+
+      <div class="form-actions">
+        <button class="btn-secondary" (click)="cancelEvaluationForm()">Annuleren</button>
+        <button class="btn-primary" (click)="saveEvaluation()">Opslaan</button>
+      </div>
+    </div>
+  </div>
+</div>

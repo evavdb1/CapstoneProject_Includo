@@ -1,1 +1,41 @@
-<p>login works!</p>
+<div class="login-container">
+  <div class="login-box">
+    <div class="logo">🖇</div>
+    <h1>INCLUDO</h1>
+    <p class="subtitle">IAC Tracking Systeem</p>
+
+    <form (ngSubmit)="onSubmit()" class="login-form">
+      <div class="form-group">
+        <label for="username">Gebruikersnaam</label>
+        <input
+          type="text"
+          id="username"
+          name="username"
+          [(ngModel)]="username"
+          [disabled]="loading"
+          required
+          autocomplete="username"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="password">Wachtwoord</label>
+        <input
+          type="password"
+          id="password"
+          name="password"
+          [(ngModel)]="password"
+          [disabled]="loading"
+          required
+          autocomplete="current-password"
+        />
+      </div>
+
+      <div class="error" *ngIf="error">{{ error }}</div>
+
+      <button type="submit" [disabled]="loading" class="login-button">
+        {{ loading ? 'Aanmelden...' : 'Aanmelden' }}
+      </button>
+    </form>
+  </div>
+</div>

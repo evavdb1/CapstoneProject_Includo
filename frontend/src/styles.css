@@ -1,1 +1,54 @@
-/* You can add global styles to this file, and also import other style files */
+/* Global Styles - Windows Classic Theme */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-size: 14px;
+  color: #4a4a4a;
+  background: #e8e8e8;
+}
+
+html, body {
+  height: 100%;
+}
+
+/* Reset margins */
+h1, h2, h3, h4, h5, h6, p {
+  margin: 0;
+  padding: 0;
+}
+
+/* Ensure all inputs, selects, textareas have consistent styling */
+input, select, textarea, button {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+/* Remove default button styling */
+button {
+  border: none;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+/* Links */
+a {
+  color: #7a6a92;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Selection color */
+::selection {
+  background: #9b8bb3;
+  color: white;
+}
