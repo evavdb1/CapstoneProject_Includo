@@ -1,0 +1,171 @@
+
+SWAGGER/OPEN API documentation
+
+polish & testing
+
+
+-----------------------------------------------
+CHECK REPORTS
+
+### 1. Start Beide Servers
+
+**Backend:**
+```powershell
+cd C:\Users\eva duh\IdeaProjects\Includo
+mvn spring-boot:run
+```
+
+**Frontend:**
+```powershell
+cd C:\Users\eva duh\IdeaProjects\Includo\frontend
+ng serve
+```
+
+---
+
+### 2. Test Voortgangsrapport
+
+1. **Login** als admin (admin/admin123)
+2. **Ga naar Kinderen tab**
+3. **Selecteer een kind** met evaluaties
+4. **Klik "📄 Rapport Genereren"** button
+5. **Selecteer evaluaties:**
+   - Formeel & Test = automatisch geselecteerd (aanbevolen)
+   - Informeel & Observatie = handmatig selecteren indien gewenst
+6. **Kies opties:**
+   - ✅ Volledige doelbeschrijving (optioneel)
+   - Datumbereik (standaard huidig schooljaar)
+7. **Klik "Rapport Genereren"**
+8. **Verifieer:** PDF download start
+9. **Open PDF:** Controleer inhoud
+
+**Verwachte inhoud:**
+- Header met 🖇 INCLUDO logo
+- Kindgegevens blok (naam, ID, school, leerjaar)
+- Doelen sectie (1 per subdomein, hoogste ID)
+- Geselecteerde evaluaties (datum, doel, niveau, opmerkingen)
+- Footer met generatiedatum
+
+---
+
+### 3. Test Jaarrapport Batch (Admin)
+
+1. **Ga naar Importeren tab**
+2. **Scroll naar "Jaarrapporten Genereren"**
+3. **Selecteer een school** uit dropdown
+4. **Klik "Genereer Jaarrapporten (ZIP)"**
+5. **Bevestig** actie (kan minuten duren)
+6. **Verifieer:** ZIP bestand download
+7. **Open ZIP:** Controleer PDFs (1 per kind)
+
+**Verwachte inhoud per PDF:**
+- Header met jaarrapport titel
+- Kindgegevens
+- Doelen overzicht (alleen IDs, gegroepeerd per domein)
+- Evaluaties (alleen Formeel & Test type)
+- Compacte layout
+
+---
+
+## Rapport Types
+
+### Voortgangsrapport (Individueel)
+
+**Inhoud:**
+- Kindgegevens
+- 1 doel per subdomein (hoogste ID nummer)
+- Geselecteerde evaluaties
+- Optioneel: volledige doeltekst
+
+**Opties:**
+- ✅ Evaluaties selecteren (Formeel/Test aanbevolen)
+- ✅ Volledige doeltekst toevoegen
+- ✅ Datumbereik filteren
+
+**Bestandsnaam:** `Voortgangsrapport_C-YYYY-NNNN_Voornaam_Achternaam.pdf`
+
+---
+
+### Jaarrapport (Batch ZIP)
+
+**Inhoud per kind:**
+- Kindgegevens
+- Alle doelen (alleen IDs, gegroepeerd per domein)
+- Formele evaluaties (Formeel & Test types)
+- Compacte layout
+
+**Bestandsnaam ZIP:** `Jaarrapporten_School_{schoolId}_{datum}.zip`
+
+**Bestandsnaam PDF:** `Jaarrapport_C-YYYY-NNNN_Voornaam_Achternaam.pdf`
+
+---
+
+## Evaluatie Types
+
+### Altijd Aanbevolen voor Rapporten:
+- ✅ **Formeel** - Officiële evaluaties
+- ✅ **Test** - Toetsen en examens
+
+### Optioneel (Handmatig Selecteren):
+- ⚪ **Informeel** - Dagelijkse observaties
+- ⚪ **Observatie** - Specifieke observaties
+
+**Leerkrachten kunnen zelf kiezen welke evaluaties in rapport komen.**
+
+---
+
+## Productie Overwegingen
+
+### Voor Productie Deployment:
+
+1. **Logo upgraden:**
+   - Vervang tekst logo met echte .svg/.png
+   - Plaats in `/resources/static/`
+   - Update ReportService om afbeelding te laden
+
+2. **PDF optimalisatie:**
+   - Compressie toevoegen voor grote batches
+   - Async generatie voor grote scholen (>100 kinderen)
+
+3. **Storage:**
+   - Optie om rapporten op te slaan ipv direct downloaden
+   - Document management systeem integreren
+
+4. **Email:**
+   - Functie om rapporten per email te versturen
+   - Bulk email voor jaarrapporten
+
+
+-------------------------
+CHECK IAC UPLOAD
+
+### 2. Test Upload
+
+1. **Login** as admin (admin/admin123)
+2. **Go to Kinderen tab**
+3. **Select a child** (or add new child)
+4. **Scroll down** to "IAC Document" section
+5. **Click "Upload document"**
+6. **Select a PDF file** (max 10MB)
+7. **Verify** "Document succesvol geüpload" message appears
+
+### 3. Test Download
+
+1. **Click "Download" button**
+2. **Verify** PDF downloads with name format: `IAC_C-YYYY-NNNN_FirstName_LastName.pdf`
+
+### 4. Test Delete
+
+1. **Click "Verwijder" button**
+2. **Confirm** deletion
+3. **Verify** document removed
+
+### 5. Verify File Storage
+
+**Check filesystem:**
+```
+C:\Users\eva duh\IdeaProjects\Includo\src\uploaded_iac_documents\
+└── C-2026-0001\
+    └── IAC_C-2026-0001_2026-02-15_a1b2c3d4.pdf
+```
+---------------------------------

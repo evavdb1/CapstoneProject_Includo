@@ -11,30 +11,21 @@
 
   <!-- Navigation -->
   <nav class="nav">
-    <button 
-      [class.active]="activeView === 'children'" 
-      (click)="switchView('children')">
+    <button [class.active]="activeView === 'children'" (click)="switchView('children')">
       Kinderen
     </button>
-    <button 
-      [class.active]="activeView === 'goals'" 
-      (click)="switchView('goals')">
+    <button [class.active]="activeView === 'goals'" (click)="switchView('goals')">
       Doelen
     </button>
-    <button 
-      *ngIf="isAdmin()"
-      [class.active]="activeView === 'import'" 
-      (click)="switchView('import')">
+    <button *ngIf="isAdmin()" [class.active]="activeView === 'import'" (click)="switchView('import')">
       Importeren
     </button>
   </nav>
 
-  <!-- Error message -->
   <div class="error-bar" *ngIf="error">{{ error }}</div>
 
-  <!-- Main content -->
   <div class="content">
-    
+
     <!-- CHILDREN VIEW -->
     <div *ngIf="activeView === 'children'" class="children-view">
       <div class="sidebar">
@@ -42,17 +33,14 @@
           <h2>Kinderen</h2>
           <button *ngIf="canModify()" class="add-btn" (click)="showAddChildForm()">+ Kind</button>
         </div>
-        
+
         <div class="children-list">
-          <div 
-            *ngFor="let child of children"
-            class="child-item"
-            [class.selected]="selectedChild?.id === child.id"
+          <div *ngFor="let child of children" class="child-item" [class.selected]="selectedChild?.id === child.id"
             (click)="selectChild(child)">
             <div class="child-name">{{ child.firstName }} {{ child.lastName }}</div>
             <div class="child-id">{{ child.childId }}</div>
           </div>
-          
+
           <div *ngIf="children.length === 0" class="empty-state">
             Geen kinderen gevonden
           </div>
@@ -63,7 +51,7 @@
         <!-- Child form -->
         <div *ngIf="showChildForm" class="form-panel">
           <h3>{{ editingChild ? 'Kind bijwerken' : 'Kind toevoegen' }}</h3>
-          
+
           <div class="form-row">
             <div class="form-group">
               <label>Voornaam *</label>
@@ -133,6 +121,11 @@
             <div class="actions" *ngIf="canModify()">
               <button class="btn-secondary" (click)="showEditChildForm(selectedChild)">Bewerken</button>
               <button class="btn-danger" (click)="deleteChild(selectedChild)">Verwijderen</button>
+              <button *ngIf="selectedChild && !showChildForm" class="btn-primary"
+                (click)="showReportOptions(selectedChild)">
+                📄 Rapport Genereren
+              </button>
+
             </div>
           </div>
 
@@ -155,10 +148,54 @@
             </div>
           </div>
 
+          <!-- IAC Document Section -->
+          <div class="iac-document-section" *ngIf="selectedChild">
+            <h4>IAC Document</h4>
+
+            <div class="iac-document-status">
+              <div *ngIf="selectedChild.hasIacDocument" class="document-info">
+                <span class="document-icon">📄</span>
+                <div class="document-details">
+                  <p class="document-name">IAC Document beschikbaar</p>
+                  <p class="document-date" *ngIf="selectedChild.iacReceivedDate">
+                    Ontvangen: {{ selectedChild.iacReceivedDate }}
+                  </p>
+                </div>
+
+                <div class="document-actions">
+                  <button class="btn-small" (click)="downloadIacDocument(selectedChild)">
+                    Download
+                  </button>
+                  <button *ngIf="canModify()" class="btn-small btn-danger-small"
+                    (click)="deleteIacDocument(selectedChild)">
+                    Verwijder
+                  </button>
+                </div>
+              </div>
+
+              <div *ngIf="!selectedChild.hasIacDocument" class="no-document">
+                <p>Geen IAC document geüpload</p>
+              </div>
+            </div>
+
+            <!-- Upload section -->
+            <div *ngIf="canModify()" class="upload-section">
+              <label class="upload-label" [class.uploading]="uploadingFile">
+                <input type="file" accept=".pdf" (change)="onFileSelected($event, selectedChild)"
+                  [disabled]="uploadingFile" style="display: none;" />
+                <span class="upload-button">
+                  {{ uploadingFile ? 'Uploaden...' : (selectedChild.hasIacDocument ? 'Vervang document' : 'Upload
+                  document') }}
+                </span>
+              </label>
+              <p class="upload-hint">Alleen PDF, max 10MB</p>
+            </div>
+          </div>
+
           <!-- Goals section -->
           <div class="goals-section">
             <h4>Toegewezen doelen ({{ childGoals.length }})</h4>
-            
+
             <div class="goal-list">
               <div *ngFor="let cg of childGoals" class="goal-card">
                 <div class="goal-header">
@@ -172,11 +209,9 @@
                   <span>{{ cg.goal.domein }}</span>
                   <span *ngIf="cg.goal.subdomein">› {{ cg.goal.subdomein }}</span>
                 </div>
-                
+
                 <div class="goal-actions" *ngIf="canModify()">
-                  <select 
-                    [value]="cg.status" 
-                    (change)="updateGoalStatus(cg, $any($event.target).value)"
+                  <select [value]="cg.status" (change)="updateGoalStatus(cg, $any($event.target).value)"
                     class="status-select">
                     <option value="NOT_STARTED">Niet gestart</option>
                     <option value="IN_PROGRESS">Bezig</option>
@@ -204,14 +239,10 @@
     <div *ngIf="activeView === 'goals'" class="goals-view">
       <div class="search-panel">
         <h2>Doelen zoeken</h2>
-        
+
         <div class="search-controls">
-          <input 
-            type="text" 
-            [(ngModel)]="goalSearchTerm" 
-            placeholder="Zoeken in doelen..."
-            class="search-input" />
-          
+          <input type="text" [(ngModel)]="goalSearchTerm" placeholder="Zoeken in doelen..." class="search-input" />
+
           <select [(ngModel)]="selectedDomain" class="domain-select">
             <option value="">Alle domeinen</option>
             <option *ngFor="let domain of domains" [value]="domain">
@@ -221,11 +252,8 @@
         </div>
 
         <div class="goal-results">
-          <div 
-            *ngFor="let goal of filteredGoals"
-            class="goal-result-item"
-            [class.selected]="selectedGoal?.doelId === goal.doelId"
-            (click)="selectGoal(goal)">
+          <div *ngFor="let goal of filteredGoals" class="goal-result-item"
+            [class.selected]="selectedGoal?.doelId === goal.doelId" (click)="selectGoal(goal)">
             <div class="goal-result-header">
               <span class="goal-id">{{ goal.doelId }}</span>
               <span class="goal-type">{{ goal.typeDoel }}</span>
@@ -245,7 +273,7 @@
 
       <div *ngIf="selectedGoal" class="goal-detail-panel">
         <h3>Doel details</h3>
-        
+
         <div class="detail-row">
           <label>ID:</label>
           <span>{{ selectedGoal.doelId }}</span>
@@ -271,10 +299,7 @@
           <span>{{ selectedGoal.bron }}</span>
         </div>
 
-        <button 
-          *ngIf="canModify() && selectedChild" 
-          class="btn-primary"
-          (click)="assignGoalToChild(selectedGoal)">
+        <button *ngIf="canModify() && selectedChild" class="btn-primary" (click)="assignGoalToChild(selectedGoal)">
           Toewijzen aan {{ selectedChild.firstName }}
         </button>
 
@@ -287,16 +312,13 @@
     <!-- IMPORT VIEW -->
     <div *ngIf="activeView === 'import'" class="import-view">
       <h2>Doelen importeren</h2>
-      
+
       <div class="import-panel">
-        <p>Upload een .ods bestand met doelen (Leerdoelen en Ontwikkelingsdoelen)</p>
-        
+        <p>Upload .ods bestand met doelen</p>
+
         <input type="file" accept=".ods" (change)="onFileSelected($event)" />
-        
-        <button 
-          class="btn-primary" 
-          (click)="importGoals()" 
-          [disabled]="!importFile || loading">
+
+        <button class="btn-primary" (click)="importGoals()" [disabled]="!importFile || loading">
           {{ loading ? 'Importeren...' : 'Importeren' }}
         </button>
 
@@ -309,13 +331,33 @@
       </div>
     </div>
 
+    <div *ngIf="activeView === 'import' && isAdmin()" class="year-end-section">
+      <h3>Jaarrapporten Genereren</h3>
+      <p>Genereer rapporten voor alle kinderen van een school</p>
+
+      <div class="form-group">
+        <label>Selecteer School</label>
+        <select #schoolSelect>
+          <option value="">Kies een school...</option>
+          <option *ngFor="let school of schools" [value]="school.id">
+            {{ school.name }}
+          </option>
+        </select>
+      </div>
+
+      <button class="btn-primary" (click)="generateYearEndBatch(+schoolSelect.value)"
+        [disabled]="!schoolSelect.value || generatingReport">
+        {{ generatingReport ? 'Bezig met genereren...' : 'Genereer Jaarrapporten (ZIP)' }}
+      </button>
+    </div>
+
   </div>
 
   <!-- Evaluation modal -->
   <div *ngIf="showEvaluationForm" class="modal-overlay" (click)="cancelEvaluationForm()">
     <div class="modal" (click)="$event.stopPropagation()">
       <h3>Evaluatie toevoegen</h3>
-      
+
       <div class="form-group">
         <label>Vorderingsniveau (1-5)</label>
         <select [(ngModel)]="evaluationForm.progressLevel">
@@ -345,6 +387,92 @@
       <div class="form-actions">
         <button class="btn-secondary" (click)="cancelEvaluationForm()">Annuleren</button>
         <button class="btn-primary" (click)="saveEvaluation()">Opslaan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Report Generation Modal -->
+  <div *ngIf="showReportModal" class="modal-overlay" (click)="closeReportModal()">
+    <div class="modal modal-large" (click)="$event.stopPropagation()">
+      <h3>Rapport Genereren</h3>
+
+      <div *ngIf="selectedChild" class="report-child-info">
+        <p><strong>{{ selectedChild.firstName }} {{ selectedChild.lastName }}</strong></p>
+        <p class="child-id-small">{{ selectedChild.childId }}</p>
+      </div>
+
+      <div class="report-options-section">
+        <h4>Rapportopties</h4>
+
+        <div class="option-row">
+          <label class="checkbox-label">
+            <input type="checkbox" [(ngModel)]="reportOptions.includeFullGoalText" />
+            <span>Volledige doelbeschrijving toevoegen</span>
+          </label>
+        </div>
+
+        <div class="date-range-row">
+          <div class="form-group">
+            <label>Van datum</label>
+            <input type="date" [(ngModel)]="reportOptions.startDate" />
+          </div>
+          <div class="form-group">
+            <label>Tot datum</label>
+            <input type="date" [(ngModel)]="reportOptions.endDate" />
+          </div>
+        </div>
+      </div>
+
+      <div class="evaluation-selection-section">
+        <div class="section-header">
+          <h4>Evaluaties Selecteren ({{ reportOptions.selectedEvaluations.length }} geselecteerd)</h4>
+          <div class="selection-actions">
+            <button class="btn-link" (click)="selectRecommendedEvaluations()">Aanbevolen</button>
+            <button class="btn-link" (click)="selectAllEvaluations()">Alles</button>
+            <button class="btn-link" (click)="deselectAllEvaluations()">Geen</button>
+          </div>
+        </div>
+
+        <div class="evaluation-list">
+          <div *ngFor="let eval of availableEvaluations" class="evaluation-item"
+            [class.selected]="isEvaluationSelected(eval.id)" [class.recommended]="eval.recommended"
+            (click)="toggleEvaluationSelection(eval.id)">
+
+            <div class="eval-checkbox">
+              <input type="checkbox" [checked]="isEvaluationSelected(eval.id)" (click)="$event.stopPropagation()" />
+            </div>
+
+            <div class="eval-details">
+              <div class="eval-header">
+                <span class="eval-date">{{ eval.evaluationDate }}</span>
+                <span class="eval-type" [class.formal]="eval.recommended">
+                  {{ eval.evaluationType }}
+                </span>
+              </div>
+              <div class="eval-goal">
+                <span class="goal-id">{{ eval.goalId }}</span>
+                <span class="goal-desc">{{ eval.goalDescription }}</span>
+              </div>
+              <div class="eval-level">
+                Niveau: {{ eval.progressLevel }}/5
+              </div>
+            </div>
+          </div>
+
+          <div *ngIf="availableEvaluations.length === 0" class="empty-state">
+            Geen evaluaties beschikbaar
+          </div>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button class="btn-secondary" (click)="closeReportModal()" [disabled]="generatingReport">
+          Annuleren
+        </button>
+        <button class="btn-primary" (click)="generateProgressReport()"
+          [disabled]="generatingReport || reportOptions.selectedEvaluations.length === 0">
+          {{ generatingReport ? 'Bezig...' : 'Rapport Genereren' }}
+        </button>
       </div>
     </div>
   </div>

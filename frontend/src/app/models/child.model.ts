@@ -11,10 +11,14 @@ export interface Child {
   currentGrade?: string;
   schoolYear?: string;
   enrollmentDate: string;
-  notes?: string;
-  emergencyContact?: string;
-  emergencyPhone?: string;
+  parentGuardianName?: string;
+  parentGuardianEmail?: string;
+  iacReceivedDate?: string;
+  iacDocumentPath?: string;
+  hasIacDocument?: boolean;
   active: boolean;
+  notes?: string;
+
 }
 
 export interface ChildRequest {
@@ -24,7 +28,8 @@ export interface ChildRequest {
   schoolId: number;
   currentGrade?: string;
   schoolYear?: string;
-  notes?: string;
-  emergencyContact?: string;
-  emergencyPhone?: string;
+  parentGuardianName?: string;
+  parentGuardianEmail?: string;
+  iacReceivedDate?: string;
+  notes?: string; 
 }

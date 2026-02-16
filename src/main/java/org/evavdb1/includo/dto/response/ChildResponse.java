@@ -26,6 +26,7 @@ public class ChildResponse {
     private String parentGuardianEmail;
     private String notes;
     private Boolean active;
+    private boolean hasIacDocument;
 
 
     public ChildResponse() {    }
@@ -65,4 +66,6 @@ public class ChildResponse {
     public void setNotes(String notes) {        this.notes = notes;    }
     public Boolean getActive() {        return active;    }
     public void setActive(Boolean active) {        this.active = active;    }
+    public boolean isHasIacDocument() {        return hasIacDocument;    }
+    public void setHasIacDocument(boolean hasIacDocument) {        this.hasIacDocument = hasIacDocument;    }
 }

@@ -9,7 +9,7 @@ import { environment } from '../../environments/environment';
 export class ApiService {
   private apiUrl = 'http://localhost:8080/api';
 
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient) { }
 
   private getHeaders(): HttpHeaders {
     const token = localStorage.getItem('token');
@@ -19,7 +19,6 @@ export class ApiService {
     });
   }
 
-  // Generic methods
   get<T>(endpoint: string): Observable<T> {
     return this.http.get<T>(`${this.apiUrl}${endpoint}`, { headers: this.getHeaders() });
   }
@@ -40,11 +39,10 @@ export class ApiService {
     return this.http.patch<T>(`${this.apiUrl}${endpoint}`, data, { headers: this.getHeaders() });
   }
 
-  // File upload
   uploadFile(endpoint: string, file: File): Observable<any> {
     const formData = new FormData();
     formData.append('file', file);
-    
+
     const token = localStorage.getItem('token');
     const headers = new HttpHeaders({
       ...(token && { 'Authorization': `Bearer ${token}` })
@@ -52,4 +50,30 @@ export class ApiService {
 
     return this.http.post(`${this.apiUrl}${endpoint}`, formData, { headers });
   }
+
+  getFile(endpoint: string): Observable<Blob> {
+    const token = localStorage.getItem('token');
+    const headers = new HttpHeaders({
+      ...(token && { 'Authorization': `Bearer ${token}` })
+    });
+
+    return this.http.get(`${this.apiUrl}${endpoint}`, {
+      headers,
+      responseType: 'blob'
+    });
+  }
+
+  postReport(endpoint: string, data: any): Observable<Blob> {
+    const token = localStorage.getItem('token');
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      ...(token && { 'Authorization': `Bearer ${token}` })
+    });
+
+    return this.http.post(`${this.apiUrl}${endpoint}`, data, {
+      headers,
+      responseType: 'blob'
+    });
+  }
+
 }

@@ -6,9 +6,9 @@ v *** GOALS finalized
 
 v A. ods Import - Government Goals 
 v B. Angular Frontend Setup
-  C. Sample data, db check, backend functioning
-  D. File Upload - IAC Documents 
-  E. Report Generation 
+v C. Sample data, db check, backend functioning
+v D. File Upload - IAC Documents
+v E. Report Generation
   F. Swagger/OpenAPI Documentation
   G. Polish & Testing
 
@@ -23,6 +23,7 @@ v B. Angular Frontend Setup
 
 
 *** DOCUMENTATION
++ architectuur afwerken, nodige file regenereren, toadjust, .gitignore
 
 
 *** EXTRA SECURITY

@@ -262,25 +262,51 @@ public class ChildService {
     }
 
     /**
-     * Update IAC document path
+     * Update only IAC document fields
+     * Used by file upload to avoid full entity update
      */
-    public void updateIacDocument(Long id, String iacDocumentPath, User currentUser) {
-        Child child = childRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Child not found"));
-
-        if (!canAccessChild(currentUser, child)) {
-            throw new AccessDeniedException("Access denied");
-        }
-
-        if (!currentUser.canModifyData()) {
-            throw new BusinessRuleException("No permission to modify");
-        }
+    @Transactional
+    public Child updateIacDocument(Long childId, String iacDocumentPath, LocalDate iacReceivedDate, User currentUser) {
+        Child child = getChildById(childId, currentUser)
+                .orElseThrow(() -> new ResourceNotFoundException("Child", "id", childId));
 
         child.setIacDocumentPath(iacDocumentPath);
-        childRepository.save(child);
+        child.setIacReceivedDate(iacReceivedDate);
 
-        auditService.logChildAction(currentUser, child, "UPDATE_IAC_DOCUMENT",
-                "Updated IAC document for: " + child.getFullName());
+        Child updated = childRepository.save(child);
+
+        auditService.logAction(
+                currentUser,
+                "UPDATE_IAC_DOCUMENT",
+                "Updated IAC document for child " + child.getChildId(),
+                "Child",
+                childId
+        );
+
+        return updated;
+    }
+
+    /**
+     * Remove IAC document
+    */
+    @Transactional
+    public Child removeIacDocument(Long childId, User currentUser) {
+        Child child = getChildById(childId, currentUser)
+                .orElseThrow(() -> new ResourceNotFoundException("Child", "id", childId));
+
+        child.setIacDocumentPath(null);
+
+        Child updated = childRepository.save(child);
+
+        auditService.logAction(
+                currentUser,
+                "REMOVE_IAC_DOCUMENT",
+                "Removed IAC document for child " + child.getChildId(),
+                "Child",
+                childId
+        );
+
+        return updated;
     }
 
 

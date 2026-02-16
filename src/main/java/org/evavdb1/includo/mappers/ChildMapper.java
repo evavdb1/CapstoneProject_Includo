@@ -17,35 +17,31 @@ public class ChildMapper {
      * Convert Child entity to ChildResponse DTO
      */
     public static ChildResponse toResponse(Child child) {
-        if (child == null) {
-            return null;
-        }
+        if (child == null) return null;
 
         ChildResponse response = new ChildResponse();
         response.setId(child.getId());
         response.setChildId(child.getChildId());
         response.setFirstName(child.getFirstName());
         response.setLastName(child.getLastName());
-        response.setFullName(child.getFullName());
         response.setDateOfBirth(child.getDateOfBirth());
-        response.setAge(calculateAge(child.getDateOfBirth()));
-
-        if (child.getSchool() != null) {
-            response.setSchool(new SchoolSummaryDTO(
-                    child.getSchool().getId(),
-                    child.getSchool().getName()
-            ));
-        }
-
         response.setEnrollmentDate(child.getEnrollmentDate());
         response.setCurrentGrade(child.getCurrentGrade());
         response.setSchoolYear(child.getSchoolYear());
-        response.setIacReceivedDate(child.getIacReceivedDate());
-        response.setIacDocumentPath(child.getIacDocumentPath());
-        response.setParentGuardianName(child.getParentGuardianName());
-        response.setParentGuardianEmail(child.getParentGuardianEmail());
         response.setNotes(child.getNotes());
         response.setActive(child.getActive());
+
+        // IAC document fields - ADD THESE
+        response.setIacReceivedDate(child.getIacReceivedDate());
+        response.setIacDocumentPath(child.getIacDocumentPath());
+        response.setHasIacDocument(child.getIacDocumentPath() != null && !child.getIacDocumentPath().isEmpty());
+
+        response.setParentGuardianName(child.getParentGuardianName());
+        response.setParentGuardianEmail(child.getParentGuardianEmail());
+
+        if (child.getSchool() != null) {
+            response.setSchool(SchoolMapper.toSummary(child.getSchool()));
+        }
 
         return response;
     }

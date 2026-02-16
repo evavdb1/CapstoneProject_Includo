@@ -12,6 +12,7 @@ import org.springframework.stereotype.Repository;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 /**
  * Repository for ChildGoal entity
@@ -41,6 +42,8 @@ public interface ChildGoalRepository extends JpaRepository<ChildGoal, Long> {
             @Param("fromDate") LocalDate fromDate,
             @Param("toDate") LocalDate toDate
     );
+
+    List<ChildGoal> findByChildAndActiveTrue(Child child);
 
     // count goals by status for a child
     long countByChildAndStatus(Child child, GoalStatus status);

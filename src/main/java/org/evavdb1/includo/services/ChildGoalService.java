@@ -266,6 +266,14 @@ public class ChildGoalService {
     }
 
     /**
+     * Get active child goals for a child
+    * Used by report generation
+    */
+    public List<ChildGoal> getActiveChildGoals(Child child) {
+        return childGoalRepository.findByChildAndActiveTrue(child);
+    }
+
+    /**
      * Remove/discontinue a goal from a child
      * Frontend: remove button with confirmation
      */
