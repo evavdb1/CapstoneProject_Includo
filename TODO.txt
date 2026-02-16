@@ -38,7 +38,7 @@ Opmerkingen mee te geven aan gebruikers:
 
 ## FLOW schoolgebonden / enkel kinderen school
 - aanmaken kind en dossier
-- toeveogen doelen
+- toevoegen doelen
 - evalueren
 
 ## FLOW niet-schoolgebonden / alle kinderen
@@ -47,6 +47,6 @@ Opmerkingen mee te geven aan gebruikers:
 
 ## FLOW schoolgebonden / enkel kinderen school
 - aanmaken kind en dossier
-- toeveogen doelen
+- toevoegen doelen
 - evalueren
 

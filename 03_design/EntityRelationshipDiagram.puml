@@ -116,7 +116,6 @@ entity "audit_logs" as audit {
   * action_date : DATETIME
 }
 
-' Relationships with cardinality
 
 school ||--o{ user : "has\n(optional for some roles)"
 school ||--o{ child : "enrolls"
@@ -133,7 +132,6 @@ goal ||--o{ childgoal : "assigned via"
 
 childgoal ||--o{ evaluation : "has"
 
-' Legend
 legend right
   **Cardinality:**
   ||--o{ = One-to-Many

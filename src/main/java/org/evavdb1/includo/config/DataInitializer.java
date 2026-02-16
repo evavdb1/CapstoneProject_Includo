@@ -51,11 +51,10 @@ public class DataInitializer implements CommandLineRunner {
     public void run(String... args) throws Exception {
         logger.info("*** Starting Data Initialization... ***");
 
-        createDefaultSchools();
-
         createAdminUser();
 
         if (createSampleData) {
+            createSampleSchools();
             createSampleUsers();
         }
 
@@ -68,7 +67,7 @@ public class DataInitializer implements CommandLineRunner {
      * - School Stad
      * - School Dorp
      */
-    private void createDefaultSchools() {
+    private void createSampleSchools() {
         logger.info("Creating default schools...");
 
         String[] schoolNames = {"School Zee", "School Stad", "School Dorp"};
@@ -140,7 +139,7 @@ public class DataInitializer implements CommandLineRunner {
 
         logger.info("  Created admin user");
         logger.info("  Username: {}", adminUsername);
-        logger.info("  Password: {} (CHANGE THIS IN PRODUCTION!)", adminPassword);
+        logger.info("  Password: {} ", adminPassword);
         logger.info("  Email: {}", adminEmail);
     }
 

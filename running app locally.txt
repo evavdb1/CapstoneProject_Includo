@@ -1,0 +1,19 @@
+PowerShell 1/IntelliJ terminal:
+
+cd "C:\Users\eva duh\IdeaProjects\Includo"
+mvn spring-boot:run
+
+
+
+PowerShell 2/VSC terminal:
+
+cd "C:\Users\eva duh\IdeaProjects\Includo\frontend"
+ng serve
+
+
+Open browser: http://localhost:4200
+
+
+Login with
+Username: admin
+Password: admin123
