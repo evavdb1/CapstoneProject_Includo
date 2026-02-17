@@ -1,11 +1,68 @@
+CHECK BASICS APP
 
-SWAGGER/OPEN API documentation
+1. Authentication
 
-polish & testing
+Login / logout
+Wrong password error message
+User management
+School management
+System settings
+initial excel upload (admin)
+Login page
+JWT token storage
+Auto-logout on expiration
+Role-based UI (show/hide based on permissions)
+Overview stats (total children, goals, evaluations)
+Quick actions
+Recent activity
+Role-specific dashboard
+
+2. Children
+
+Add new child
+Edit child
+View child details
+Deactivate child
+Upload IAC document
+Download IAC document
+Delete IAC document
+List all children (with search/filter)
+View child details
+Enroll new child
+Edit child info
+Deactivate child
+
+3. Goals
+
+Import ODS file
+Browse goals
+Search by keyword
+Filter by domain
+Assign goal to child
+Browse government goals
+Advanced search (domain, subdomain, keyword)
+Create custom goals
+View goal details
+Assign goals to child
+Track progress (status, priority, dates)
+Update goal status
+Discontinue goals
 
 
------------------------------------------------
-CHECK REPORTS
+4. Evaluations
+
+Add evaluation to child goal
+Change evaluation type (Formeel/Informeel/Test/Observatie)
+Update goal status
+Add evaluation to goal
+Progress levels (1-5)
+Evaluation history
+Filter by date
+
+
+
+----------------------------------------------------------------------
+5. CHECK REPORTS
 
 ### 1. Start Beide Servers
 
@@ -33,7 +90,7 @@ ng serve
    - Formeel & Test = automatisch geselecteerd (aanbevolen)
    - Informeel & Observatie = handmatig selecteren indien gewenst
 6. **Kies opties:**
-   - ✅ Volledige doelbeschrijving (optioneel)
+   - Volledige doelbeschrijving (optioneel)
    - Datumbereik (standaard huidig schooljaar)
 7. **Klik "Rapport Genereren"**
 8. **Verifieer:** PDF download start
@@ -136,8 +193,8 @@ ng serve
    - Bulk email voor jaarrapporten
 
 
--------------------------
-CHECK IAC UPLOAD
+--------------------------------------------------------------------------
+6. CHECK IAC UPLOAD
 
 ### 2. Test Upload
 
@@ -168,4 +225,72 @@ C:\Users\eva duh\IdeaProjects\Includo\src\uploaded_iac_documents\
 └── C-2026-0001\
     └── IAC_C-2026-0001_2026-02-15_a1b2c3d4.pdf
 ```
----------------------------------
+----------------------------------------------------------------------
+
+
+
+7. ALLE BACKEND FILES CHECK
+
+8. ALLE FRONTEND FILES CHECK
+
+
+
+
+9. *** DOCUMENTATION
++ architectuur afwerken, nodige file regenereren, toadjust, .gitignore
+
+
+10. *** EXTRA SECURITY
+
+A. Production Security
+	Move JWT secret to environment variables
+	Password reset functionality
+	Account lockout after failed attempts
+	Audit log improvements
+
+B. Data Privacy (GDPR)
+	Data retention policies
+	Export child data (GDPR right)
+	Delete child data (GDPR right to be forgotten)
+	Consent tracking
+
+
+
+*** PRODUCTION configuration
+
+A. Database
+	MySQL production setup
+	Database migrations (Flyway/Liquibase)
+	Backup strategy documentation
+
+B. Docker & Deployment
+	Dockerfile for backend
+	Docker Compose (backend + MySQL)
+	Environment configuration
+	Deployment instructions
+
+
+
+*** EXTRA PRODUCTION
+
+1. Performance & Scalability
+Database indexing optimization
+Caching (Redis optional)
+Load testing
+Query optimization
+
+2. Deployment Package
+Complete documentation
+Installation guide
+Configuration guide
+User manual
+Admin manual
+
+3. Security Hardening
+Security audit
+Penetration testing checklist
+SSL/HTTPS configuration
+Rate limiting
+Input sanitization review
+
+----------------------------------------------------

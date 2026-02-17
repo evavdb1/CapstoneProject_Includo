@@ -270,7 +270,7 @@ public class ChildGoalService {
     * Used by report generation
     */
     public List<ChildGoal> getActiveChildGoals(Child child) {
-        return childGoalRepository.findByChildAndActiveTrue(child);
+        return childGoalRepository.findByChildAndStatusNot(child, GoalStatus.DISCONTINUED);
     }
 
     /**

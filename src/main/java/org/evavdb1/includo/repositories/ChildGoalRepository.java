@@ -29,6 +29,7 @@ public interface ChildGoalRepository extends JpaRepository<ChildGoal, Long> {
     List<ChildGoal> findByAssignedBy(User assignedBy);
     List<ChildGoal> findByStatus(GoalStatus status);
     List<ChildGoal> findByChildAndStatusOrderByAchievedDateDesc(Child child, GoalStatus status);
+    List<ChildGoal> findByChildAndStatusNot(Child child, GoalStatus status);
 
     // find goals with upcoming target dates for a child
     @Query("SELECT cg FROM ChildGoal cg WHERE cg.child = :child AND " +
@@ -42,8 +43,6 @@ public interface ChildGoalRepository extends JpaRepository<ChildGoal, Long> {
             @Param("fromDate") LocalDate fromDate,
             @Param("toDate") LocalDate toDate
     );
-
-    List<ChildGoal> findByChildAndActiveTrue(Child child);
 
     // count goals by status for a child
     long countByChildAndStatus(Child child, GoalStatus status);

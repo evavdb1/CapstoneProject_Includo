@@ -13,10 +13,10 @@
 - Flow en structuur
 - Analyse / documentatie
 - Database optimaliseren
-- Backend entities, util, repositories
----
-### *07/02/2026 vergadering met klant (zus)*
+- Backend opstarten
 
+---
+### *07/02/2026 vergadering met klant*
 - Voorstellen gemaakte analyse, functionaliteiten, rollen en machtigingen
 - Bespreking inhoud database
 - Bijkomende contextschets door klant - flow van 
@@ -25,19 +25,23 @@
 ---
 ## Feb 2026 W2
 
-- Backend exceptions, services, security, dto
+- Backend afwerken
+- Endpoints klaar
+- Testing
 - Database optimaliseren
+- Frontend Angular setup
+- Eerste build van app succesvol
 
 ---
 ## Feb 2026 W3
 
-- Endpoints klaar,
-- JUnit toevoegen
+- Toevoegen functionaliteiten in back- en frontend
+- Werking en layout app optimaliseren en testen
 
 ---
 ## Feb 2026 W4        
 
-- Frontend opstarten
+opstarten
 
 ---
 ## Maa 2026 W1

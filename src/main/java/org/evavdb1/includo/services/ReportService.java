@@ -248,7 +248,7 @@ public class ReportService {
                 .setFontColor(PURPLE);
         document.add(sectionTitle);
 
-        List<ChildGoal> childGoals = childGoalRepository.findByChildAndActiveTrue(child);
+        List<ChildGoal> childGoals = childGoalRepository.findByChildAndStatusNot(child, GoalStatus.DISCONTINUED);
 
         Map<String, ChildGoal> goalsBySubdomain = new HashMap<>();
         for (ChildGoal cg : childGoals) {
@@ -330,7 +330,7 @@ public class ReportService {
                 .setFontColor(PURPLE);
         document.add(sectionTitle);
 
-        List<ChildGoal> childGoals = childGoalRepository.findByChildAndActiveTrue(child);
+        List<ChildGoal> childGoals = childGoalRepository.findByChildAndStatusNot(child, GoalStatus.DISCONTINUED);
 
         Map<String, List<String>> goalsByDomain = childGoals.stream()
                 .collect(Collectors.groupingBy(
@@ -357,7 +357,7 @@ public class ReportService {
                 .setFontColor(PURPLE);
         document.add(sectionTitle);
 
-        List<ChildGoal> childGoals = childGoalRepository.findByChildAndActiveTrue(child);
+        List<ChildGoal> childGoals = childGoalRepository.findByChildAndStatusNot(child, GoalStatus.DISCONTINUED);
         List<Evaluation> allEvaluations = new ArrayList<>();
 
         for (ChildGoal cg : childGoals) {
