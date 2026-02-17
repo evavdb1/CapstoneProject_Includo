@@ -1,14 +1,10 @@
 - adjust all documentation
 - adjust tree
 - db schema
-- figure out input excel
-             input dummies (json, all kinds users - children - schools )
-- Bij de ontw doelen de naam van leerling invoegen vooraan de zin...
 
+- Bij de ontw doelen de naam van leerling invoegen vooraan de zin...?
 
 - paswoord production (temp passw for user, userService!)
-
-- hoe app laten werken?
 
 - SecurityConfig:
     * corsConfigurationSource (adjust frontend origins)
@@ -32,21 +28,25 @@ Opmerkingen mee te geven aan gebruikers:
 - school aanmaken
 - user aanmaken
 
-## FLOW niet-schoolgebonden / alle kinderen
+## FLOW LEERONDERSTEUNER niet-schoolgebonden / alle kinderen
 - toevoegen doelen
 - evalueren
 
-## FLOW schoolgebonden / enkel kinderen school
+## FLOW LEERKRACHT, ZORGLEERKRACHT schoolgebonden / enkel kinderen school
 - aanmaken kind en dossier
+- iac uploaden
 - toevoegen doelen
 - evalueren
-
-## FLOW niet-schoolgebonden / alle kinderen
+- rapport genereren
+  
+## FLOW CLB niet-schoolgebonden / alle kinderen
 - toevoegen doelen
 - evalueren
-
-## FLOW schoolgebonden / enkel kinderen school
+- rapport genereren
+ 
+## FLOW DIRECTEUR schoolgebonden / enkel kinderen school
 - aanmaken kind en dossier
+- iac uploaden
 - toevoegen doelen
 - evalueren
-
+- rapport genereren
