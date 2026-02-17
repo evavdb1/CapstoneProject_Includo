@@ -56,7 +56,7 @@ in Flemish primary schools. It provides complete functionality for:
 - Soft delete (deactivate/reactivate)
 
 **Goal System**
-- Government goals (1000+ from Excel)
+- Government goals (1000+ from own Calc-file)
 - Custom goal creation (BD_XX_001)
 - Advanced search (domain, subdomain, keyword, type)
 - Domain/subdomain cascading dropdowns
@@ -131,221 +131,6 @@ in Flemish primary schools. It provides complete functionality for:
 
 ---
 
-## Project Structure
-
-```
-src/main/java/org/evavdb1/includo/
-├── IncludoApplication.java           # Main application class
-├── config/
-│   ├── SecurityConfig.java           # Security & JWT config
-│   └── DataInitializer.java          # Default data on startup
-├── controller/
-│   ├── AuthController.java           # Login & authentication
-│   ├── ChildController.java          # Child management (14 endpoints)
-│   ├── ChildGoalController.java      # Goal assignment (12 endpoints)
-│   ├── EvaluationController.java     # Evaluations (14 endpoints)
-│   ├── GoalController.java           # Goal browsing (19 endpoints)
-│   ├── SchoolController.java         # School management (10 endpoints)
-│   └── UserController.java           # User management (13 endpoints)
-├── dto/
-│   ├── request/                      # Request DTOs (13 files)
-│   └── response/                     # Response DTOs (11 files)
-├── entities/
-│   ├── AuditLog.java                 # Audit trail
-│   ├── Child.java                    # Child entity
-│   ├── ChildGoal.java                # Goal assignment
-│   ├── Evaluation.java               # Assessment
-│   ├── Goal.java                     # Learning goal
-│   ├── GoalStatus.java               # Enum: NOT_STARTED, IN_PROGRESS, etc.
-│   ├── School.java                   # School entity
-│   ├── User.java                     # User entity
-│   └── UserRole.java                 # Enum: ADMIN, LEERKRACHT, etc.
-├── exception/
-│   ├── AccessDeniedException.java    # 403 errors
-│   ├── BusinessRuleException.java    # 422 errors
-│   ├── DataImportException.java      # Import errors
-│   ├── DuplicateResourceException.java # 409 errors
-│   ├── FileUploadException.java      # Upload errors
-│   ├── GlobalExceptionHandler.java   # Centralized error handling
-│   ├── ResourceNotFoundException.java # 404 errors
-│   ├── UnauthorizedException.java    # 401 errors
-│   └── ValidationException.java      # 400 errors
-├── mapper/
-│   ├── AuthMapper.java               # Auth responses
-│   ├── ChildGoalMapper.java          # ChildGoal mapping
-│   ├── ChildMapper.java              # Child mapping
-│   ├── EvaluationMapper.java         # Evaluation mapping
-│   ├── GoalMapper.java               # Goal mapping
-│   ├── SchoolMapper.java             # School mapping
-│   └── UserMapper.java               # User mapping
-├── repository/
-│   ├── AuditLogRepository.java       # Audit queries
-│   ├── ChildGoalRepository.java      # ChildGoal queries
-│   ├── ChildRepository.java          # Child queries
-│   ├── EvaluationRepository.java     # Evaluation queries
-│   ├── GoalRepository.java           # Goal queries
-│   ├── SchoolRepository.java         # School queries
-│   └── UserRepository.java           # User queries
-├── security/
-│   ├── CustomUserDetails.java        # User wrapper for Spring Security
-│   ├── CustomUserDetailsService.java # Load users for auth
-│   ├── JwtAuthenticationEntryPoint.java # Handle 401 errors
-│   ├── JwtAuthenticationFilter.java  # Validate JWT on requests
-│   └── JwtUtil.java                  # Generate/validate tokens
-├── service/
-│   ├── AuditService.java             # Audit logging
-│   ├── ChildGoalService.java         # Goal assignment logic
-│   ├── ChildService.java             # Child management
-│   ├── EvaluationService.java        # Evaluation logic
-│   ├── GoalService.java              # Goal management
-│   ├── SchoolService.java            # School management
-│   └── UserService.java              # User management
-└── util/
-    ├── ChildIdGenerator.java         # Generate C-YYYY-NNNN
-    └── DomainAbbreviationMapper.java # Generate BD_XX_001
-
-src/main/resources/
-├── application.properties            # Main config
-├── application-dev.properties        # Development config
-└── application-prod.properties       # Production config
-```
-
-**Total Files:** 80 Java files + 3 config files
-
----
-
-## Getting Started
-
-### Prerequisites
-
-- **Java 17** or higher
-- **Maven 3.6+**
-- **MySQL 8.0+** (for production) OR **H2** (for development)
-- **Git**
-
-### Installation
-
-1. **Clone the repository**
-```bash
-git clone https://github.com/yourusername/includo.git
-cd includo
-```
-
-2. **Configure the database**
-
-For development (H2 - no setup needed):
-```properties
-# Already configured in application.properties
-spring.datasource.url=jdbc:h2:mem:includo
-```
-
-For production (MySQL):
-```bash
-# Create database
-mysql -u root -p
-CREATE DATABASE includo CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-```
-
-3. **Build the project**
-```bash
-mvn clean install
-```
-
-4. **Run the application**
-
-Development mode:
-```bash
-mvn spring-boot:run
-```
-
-With dev profile:
-```bash
-mvn spring-boot:run -Dspring-boot.run.profiles=dev
-```
-
-Production mode:
-```bash
-export ADMIN_PASSWORD=SecurePassword123
-export JWT_SECRET=YourVeryLongSecretKeyHere
-java -jar target/includo-0.0.1-SNAPSHOT.jar --spring.profiles.active=prod
-```
-
-5. **Verify startup**
-
-Look for this in console:
-```
-✓ INCLUDO Application Started Successfully!
-  • API: http://localhost:8080/api
-  • H2 Console: http://localhost:8080/h2-console
-```
-
-6. **Test login**
-```bash
-curl -X POST http://localhost:8080/api/auth/login \
-  -H "Content-Type: application/json" \
-  -d '{"username":"admin","password":"admin123"}'
-```
-
----
-
-## Configuration
-
-### application.properties (Main)
-
-```properties
-# Server
-server.port=8080
-
-# Database (H2 for development)
-spring.datasource.url=jdbc:h2:mem:includo
-spring.jpa.hibernate.ddl-auto=update
-
-# JWT
-jwt.secret=YourSecretKey
-jwt.expiration=86400000
-
-# Data Initialization
-app.init.create-sample-data=false
-app.init.admin.username=admin
-app.init.admin.password=admin123
-```
-
-### Environment Variables (Production)
-
-```bash
-# Required
-export JWT_SECRET=YourVeryLongSecretKeyAtLeast256BitsForHS512
-export ADMIN_PASSWORD=YourSecureAdminPassword
-
-# Optional
-export ADMIN_USERNAME=admin
-export ADMIN_EMAIL=admin@yourschool.be
-export DB_USERNAME=includo_user
-export DB_PASSWORD=db_password
-```
-
-### Profiles
-
-**Development:**
-```bash
-mvn spring-boot:run -Dspring-boot.run.profiles=dev
-```
-- Uses H2 in-memory database
-- Creates sample data (7 test users)
-- Verbose logging
-- H2 console enabled
-
-**Production:**
-```bash
-java -jar includo.jar --spring.profiles.active=prod
-```
-- Uses MySQL database
-- No sample data
-- Minimal logging
-- H2 console disabled
-
----
-
 ## API Documentation
 
 ### Base URL
@@ -391,8 +176,6 @@ Authorization: Bearer eyJhbGci...
 | EvaluationController | `/api/evaluations` | 14 | Assessments |
 | UserController | `/api/users` | 13 | User management |
 | SchoolController | `/api/schools` | 10 | School management |
-
-**Total: 86 endpoints**
 
 
 ---
@@ -510,7 +293,7 @@ GOAL → USER (created_by, for custom goals)
 
 ```bash
 # Development mode with sample data
-mvn spring-boot:run -Dspring-boot.run.profiles=dev
+mvn spring-boot:run 
 
 # Access H2 Console
 http://localhost:8080/h2-console
@@ -519,97 +302,20 @@ Username: sa
 Password: (blank)
 ```
 
-### Sample Users (Dev Mode)
+### Sample Users 
 
 When `app.init.create-sample-data=true`:
 
 ```
 admin / admin123 (ADMIN)
-lisa.ondersteuner / password123 (LEERONDERSTEUNER)
-zorg.zee / password123 (ZORGLEERKRACHT - School Zee)
-jan.leerkracht / password123 (LEERKRACHT - School Zee)
-dirk.directeur / password123 (DIRECTEUR - School Zee)
-clb.medewerker / password123 (CLB)
-school.stad / password123 (SCHOOL - School Stad)
-petra.leerkracht / password123 (LEERKRACHT - School Stad)
+jonivdb / password123 (LEERONDERSTEUNER)
+zlk01 / password123 (ZORGLEERKRACHT - School Zee)
+lk01 / password123 (LEERKRACHT - School Zee)
+dir01 / password123 (DIRECTEUR - School Zee)
+clb01 / password123 (CLB)
+schoolStad / password123 (SCHOOL - School Stad)
+lk02 / password123 (LEERKRACHT - School Stad)
 ```
-
-### Hot Reload
-
-Add to `application-dev.properties`:
-```properties
-spring.devtools.restart.enabled=true
-```
-
----
-
-## Production Deployment
-
-### Pre-Deployment Checklist
-
-- [ ] Change default admin password
-- [ ] Use environment variables for secrets
-- [ ] Generate strong JWT secret (64+ characters)
-- [ ] Set `app.init.create-sample-data=false`
-- [ ] Use MySQL (not H2)
-- [ ] Set `spring.jpa.hibernate.ddl-auto=validate`
-- [ ] Disable H2 console
-- [ ] Configure HTTPS
-- [ ] Set up reverse proxy (nginx/Apache)
-- [ ] Configure CORS for production frontend URL
-- [ ] Set up logging to file
-- [ ] Configure backup strategy
-- [ ] Test all endpoints
-- [ ] Load test with expected user count
-
-### Build for Production
-
-```bash
-mvn clean package -DskipTests
-```
-
-### Deploy
-
-```bash
-# Set environment variables
-export ADMIN_PASSWORD=SecurePassword123!
-export JWT_SECRET=$(openssl rand -base64 64)
-export DB_USERNAME=includo_user
-export DB_PASSWORD=db_secure_password
-
-# Run
-java -jar target/includo-0.0.1-SNAPSHOT.jar \
-  --spring.profiles.active=prod
-```
-
-### Systemd Service (Linux)
-
-Create `/etc/systemd/system/includo.service`:
-```ini
-[Unit]
-Description=INCLUDO IAC Tracking System
-After=network.target
-
-[Service]
-Type=simple
-User=includo
-WorkingDirectory=/opt/includo
-Environment="ADMIN_PASSWORD=SecurePassword"
-Environment="JWT_SECRET=YourSecretKey"
-ExecStart=/usr/bin/java -jar /opt/includo/includo.jar --spring.profiles.active=prod
-Restart=always
-
-[Install]
-WantedBy=multi-user.target
-```
-
-Enable and start:
-```bash
-sudo systemctl enable includo
-sudo systemctl start includo
-sudo systemctl status includo
-```
-
 ---
 
 ## Testing

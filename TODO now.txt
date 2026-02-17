@@ -48,7 +48,6 @@ Track progress (status, priority, dates)
 Update goal status
 Discontinue goals
 
-
 4. Evaluations
 
 Add evaluation to child goal
