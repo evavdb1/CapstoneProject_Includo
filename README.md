@@ -18,7 +18,7 @@
 Opmerkingen mee te geven aan gebruikers:
   * officiële doelen beginnen met 'de leerling', de bijkomende doelen beginnen met ww (in enkelvoud)/naam llg
   * bij ontw doelen, T7 bevat de domeinen DO (dovencultuur) en VG (vlaamse gebarentaal). die blijven ook na 2030 behouden!
-  * 
+  * geen optie om username te wijzigen (ivm. logs)
 
 
 --------------------------------------------------------------------------------
