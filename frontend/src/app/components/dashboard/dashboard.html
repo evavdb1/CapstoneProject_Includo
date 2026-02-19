@@ -1,5 +1,4 @@
 <div class="dashboard">
-  <!-- Header -->
   <header class="header">
     <div class="logo">🖇 INCLUDO</div>
     <div class="user-info">
@@ -12,13 +11,13 @@
   <!-- Navigation -->
   <nav class="nav">
     <button [class.active]="activeView === 'children'" (click)="switchView('children')">
-      Kinderen
+      Leerlingen
     </button>
     <button [class.active]="activeView === 'goals'" (click)="switchView('goals')">
       Doelen
     </button>
     <button *ngIf="isAdmin()" [class.active]="activeView === 'import'" (click)="switchView('import')">
-      Importeren
+      Importeren 
     </button>
   </nav>
 
@@ -42,7 +41,7 @@
           </div>
 
           <div *ngIf="children.length === 0" class="empty-state">
-            Geen kinderen gevonden
+            Geen leerlingen gevonden
           </div>
         </div>
       </div>

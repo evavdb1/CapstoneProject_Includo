@@ -1,7 +1,7 @@
 ```
 Includo/
 │
-├── src/
+├── src/ (backend)
 │   ├── main/java/
 │   │           └── org/evavdb/includo/
 │   │               │
@@ -119,7 +119,6 @@ Includo/
 │   │
 │   ├── test/java/
 │   │       └── org/evavdb1/includo/
-│   │               │
 │   │               ├── IncludoApplicationTests 
 │   │               │
 │   │               ├── security/ 
@@ -135,7 +134,6 @@ Includo/
 │   │               └── controllers/ 
 │   │                   └── AuthControllerIntegrationTest.java
 │   │
-│   │
 │   ├── test/resources/
 │   │               └── application-test.properties                               
 │   │                                  
@@ -144,9 +142,50 @@ Includo/
 │      
 │      
 ├── frontend/
-│   ├── 
-│   ├── 
-│   └── 
+│   ├── src/
+│   │   ├── app/
+│   │   │   ├── components/
+│   │   │   │   ├── dashboard/
+│   │   │   │   │   ├── dashboard.css
+│   │   │   │   │   ├── dashboard.html
+│   │   │   │   │   └── dashboard.ts
+│   │   │   │   │   
+│   │   │   │   └── login/
+│   │   │   │       ├── login.css
+│   │   │   │       ├── login.html
+│   │   │   │       └── login.ts
+│   │   │   │    
+│   │   │   ├── guards/
+│   │   │   │   └── auth-guard.ts   
+│   │   │   ├── models/
+│   │   │   │   ├── auth.response.model.ts
+│   │   │   │   ├── child.model.ts
+│   │   │   │   ├── goal.model.ts
+│   │   │   │   ├── report.model.ts
+│   │   │   │   └── user.model.ts
+│   │   │   │   
+│   │   │   ├── services/
+│   │   │   │   ├── api.ts
+│   │   │   │   └── auth.ts
+│   │   │   │
+│   │   │   ├── app.config.ts
+│   │   │   ├── app.routes.ts
+│   │   │   └── app.ts
+│   │   │
+│   │   ├── environments/
+│   │   │   └── environment.ts
+│   │   │  
+│   │   ├── index.html
+│   │   ├── main.ts
+│   │   ├── material-theme.scss
+│   │   └── styles.css
+│   │   
+│   ├── angular.json
+│   ├── package.json
+│   ├── package-lock.json
+│   ├── tsconfig.app.json
+│   ├── tsconfig.json
+│   └── README.md
 │    
 │                  
 ├── pom.xml         
