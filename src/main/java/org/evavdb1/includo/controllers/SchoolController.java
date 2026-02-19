@@ -7,6 +7,7 @@ import org.evavdb1.includo.dto.response.SchoolResponse;
 import org.evavdb1.includo.dto.response.SchoolSummaryDTO;
 import org.evavdb1.includo.entities.School;
 import org.evavdb1.includo.entities.User;
+import org.evavdb1.includo.exceptions.ResourceNotFoundException;
 import org.evavdb1.includo.mappers.SchoolMapper;
 import org.evavdb1.includo.security.JwtAuthenticationFilter;
 import org.evavdb1.includo.services.SchoolService;
@@ -79,7 +80,7 @@ public class SchoolController {
     @GetMapping("/by-name/{name}")
     public ResponseEntity<SchoolResponse> getSchoolByName(@PathVariable String name) {
         School school = schoolService.getSchoolByName(name)
-                .orElseThrow(() -> new RuntimeException("School not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("School not found"));
 
         SchoolResponse response = SchoolMapper.toResponse(school);
         return ResponseEntity.ok(response);
