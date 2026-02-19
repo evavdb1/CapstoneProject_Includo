@@ -23,30 +23,31 @@ Opmerkingen mee te geven aan gebruikers:
 
 --------------------------------------------------------------------------------
 ## FLOW admin
-
-- doelen aanwezig?
+- doelen aanwezig? importeren
 - school aanmaken
 - user aanmaken
 
 ## FLOW LEERONDERSTEUNER niet-schoolgebonden / alle kinderen
-- toevoegen doelen
+- aanmaken doelen
+- aanmaken kind en dossier?
 - evalueren
+- rapport genereren
 
 ## FLOW LEERKRACHT, ZORGLEERKRACHT schoolgebonden / enkel kinderen school
 - aanmaken kind en dossier
 - iac uploaden
-- toevoegen doelen
+- aanmaken doelen
 - evalueren
 - rapport genereren
   
 ## FLOW CLB niet-schoolgebonden / alle kinderen
-- toevoegen doelen
+- aanmaken doelen
 - evalueren
 - rapport genereren
  
 ## FLOW DIRECTEUR schoolgebonden / enkel kinderen school
 - aanmaken kind en dossier
 - iac uploaden
-- toevoegen doelen
+- aanmaken doelen
 - evalueren
 - rapport genereren
