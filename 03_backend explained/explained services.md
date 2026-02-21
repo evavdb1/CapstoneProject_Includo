@@ -120,7 +120,7 @@ createDefaultSchools(adminUser)
 **Enroll Child:**
 ```java
 enrollChild(firstName, lastName, dateOfBirth, schoolId,
-           currentGrade, schoolYear, iacReceivedDate,
+           leerjaar, schoolYear, iacReceivedDate,
            parentGuardianName, parentGuardianEmail, notes, currentUser)
 ```
 - Auto-generates Child ID: C-2024-0001

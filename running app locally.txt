@@ -3,8 +3,17 @@ PowerShell 1/IntelliJ terminal:
 cd "C:\Users\eva duh\IdeaProjects\Includo"
 mvn spring-boot:run
 
+SWAGGER
+http://localhost:8080/swagger-ui/index.html
 
+DATABASE
+http://localhost:8080/h2-console
 
+JDBC URL: jdbc:h2:mem:includo
+User: sa
+Password: (empty)
+
+***
 PowerShell 2/VSC terminal:
 
 cd "C:\Users\eva duh\IdeaProjects\Includo\frontend"
@@ -16,14 +25,10 @@ Login with
 Username: admin
 Password: admin123
 
-DATABASE
-http://localhost:8080/h2-console
-
-JDBC URL: jdbc:h2:mem:includo
-User: sa
-Password: (empty)
-
-
-SWAGGER
-http://localhost:8080/swagger-ui
-
+***
+SELECT * FROM USERS;
+SELECT * FROM SCHOOLS ;
+SELECT * FROM CHILDREN;
+SELECT * FROM GOALS;
+SELECT * FROM EVALUATIONS;
+SELECT * FROM CHILD_GOALS;

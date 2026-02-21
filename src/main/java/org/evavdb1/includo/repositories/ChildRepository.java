@@ -73,7 +73,7 @@ public interface ChildRepository extends JpaRepository<Child, Long> {
             "c.active = true")
     List<Child> searchGeneralAndSchool(@Param("query") String query, @Param("school") School school);
 
-    List<Child> findByCurrentGradeAndActiveTrue(String currentGrade);
+    List<Child> findByLeerjaarAndActiveTrue(int leerjaar);
     List<Child> findBySchoolYearAndActiveTrue(String schoolYear);
     List<Child> findBySchoolYearAndSchoolAndActiveTrue(String schoolYear, School school);
     boolean existsByChildId(String childId);

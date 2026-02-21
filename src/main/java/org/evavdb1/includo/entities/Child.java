@@ -20,7 +20,7 @@ public class Child {
     private Long id;
 
     @Column(name = "child_id", unique = true, nullable = false)
-    private String childId;  // format: C-YYYY-NNNN
+    private String childId;  // format: LL-YYYY-NNNN
 
     @NotBlank
     @Column(name = "first_name", nullable = false)
@@ -41,12 +41,12 @@ public class Child {
     private LocalDate enrollmentDate;  // registered on includo
 
     @Column(name = "current_grade")
-    private String currentGrade;  // vb. "1ste leerjaar", "2de leerjaar"
+    private int leerjaar;  // vb. "1ste leerjaar", "2de leerjaar"
 
     @Column(name = "school_year")
     private String schoolYear;  // vb. "2024-2025"
 
-    @Column(name = "notes", length = 2000)
+    @Column(name = "notes", length = 4000)
     private String notes;
 
     @Column(name = "active", nullable = false)
@@ -124,8 +124,8 @@ public class Child {
     public void setDateOfBirth(LocalDate dateOfBirth) {        this.dateOfBirth = dateOfBirth;    }
     public LocalDate getEnrollmentDate() {        return enrollmentDate;    }
     public void setEnrollmentDate(LocalDate enrollmentDate) {        this.enrollmentDate = enrollmentDate;    }
-    public String getCurrentGrade() {        return currentGrade;    }
-    public void setCurrentGrade(String currentGrade) {        this.currentGrade = currentGrade;    }
+    public int getLeerjaar() {        return leerjaar;    }
+    public void setLeerjaar(int leerjaar) {        this.leerjaar = leerjaar;    }
     public String getSchoolYear() {        return schoolYear;    }
     public void setSchoolYear(String schoolYear) {        this.schoolYear = schoolYear;    }
     public String getNotes() {        return notes;    }

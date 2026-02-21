@@ -153,7 +153,7 @@ public class GoalService {
      * Get government goals only
      */
     public List<Goal> getGovernmentGoals() {
-        return goalRepository.findByIsCustomFalseAndActiefTrue();
+        return goalRepository.findByTypeDoel("Leerdoel");
     }
 
     /**
@@ -251,22 +251,6 @@ public class GoalService {
 
 
     /**
-     * Import goals from Ods (ADMIN only)
-     */
-    public void importGoals(List<Goal> goals, User currentUser) {
-        if (!currentUser.getRole().name().equals("ADMIN")) {
-            throw new RuntimeException("Only admin can import goals");
-        }
-
-        for (Goal goal : goals) {
-            goalRepository.save(goal);
-        }
-
-        auditService.logAction(currentUser, "IMPORT_GOALS",
-                "Imported " + goals.size() + " goals from Excel", "Goal", null);
-    }
-
-    /**
      * Check if goal exists
      */
     public boolean goalExists(String doelId) {
@@ -291,6 +275,6 @@ public class GoalService {
      * Count government goals
      */
     public long countGovernmentGoals() {
-        return goalRepository.findByIsCustomFalseAndActiefTrue().size();
+        return goalRepository.findByTypeDoel("Leerdoel").size();
     }
 }

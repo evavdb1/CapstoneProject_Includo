@@ -13,7 +13,7 @@ public class UpdateChildRequest {
     private String firstName;
     private String lastName;
     private LocalDate dateOfBirth;
-    private String currentGrade;
+    private int currentLeerjaar;
     private String schoolYear;
     private LocalDate iacReceivedDate;
     private String parentGuardianName;
@@ -33,8 +33,8 @@ public class UpdateChildRequest {
     public void setLastName(String lastName) {        this.lastName = lastName;    }
     public LocalDate getDateOfBirth() {        return dateOfBirth;    }
     public void setDateOfBirth(LocalDate dateOfBirth) {        this.dateOfBirth = dateOfBirth;    }
-    public String getCurrentGrade() {        return currentGrade;    }
-    public void setCurrentGrade(String currentGrade) {        this.currentGrade = currentGrade;    }
+    public int getCurrentLeerjaar() {        return currentLeerjaar;    }
+    public void setCurrentLeerjaar(int currentLeerjaar) {        this.currentLeerjaar = currentLeerjaar;    }
     public String getSchoolYear() {        return schoolYear;    }
     public void setSchoolYear(String schoolYear) {        this.schoolYear = schoolYear;    }
     public LocalDate getIacReceivedDate() {        return iacReceivedDate;    }

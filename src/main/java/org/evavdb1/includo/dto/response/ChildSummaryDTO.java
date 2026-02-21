@@ -15,7 +15,7 @@ public class ChildSummaryDTO {
     private LocalDate dateOfBirth;
     private Integer age;
     private String schoolName;
-    private String currentGrade;
+    private int leerjaar;
     private String schoolYear;
 
 
@@ -34,8 +34,8 @@ public class ChildSummaryDTO {
     public void setAge(Integer age) {        this.age = age;    }
     public String getSchoolName() {        return schoolName;    }
     public void setSchoolName(String schoolName) {        this.schoolName = schoolName;    }
-    public String getCurrentGrade() {        return currentGrade;    }
-    public void setCurrentGrade(String currentGrade) {        this.currentGrade = currentGrade;    }
+    public int getLeerjaar() {        return leerjaar;    }
+    public void setLeerjaar(int leerjaar) {        this.leerjaar = leerjaar;    }
     public String getSchoolYear() {        return schoolYear;    }
     public void setSchoolYear(String schoolYear) {        this.schoolYear = schoolYear;    }
 }

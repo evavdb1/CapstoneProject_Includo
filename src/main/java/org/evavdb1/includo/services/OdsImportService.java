@@ -86,10 +86,25 @@ public class OdsImportService {
             }
 
             if (!goalsToSave.isEmpty()) {
-                logger.info("Saving {} goals to database", goalsToSave.size());
-                goalRepository.saveAll(goalsToSave);
-                result.setTotalImported(goalsToSave.size());
+                logger.info("Saving {} goals to database in batches", goalsToSave.size());
+
+                int batchSize = 500;
+                int totalSaved = 0;
+
+                for (int i = 0; i < goalsToSave.size(); i += batchSize) {
+                    int end = Math.min(i + batchSize, goalsToSave.size());
+                    List<Goal> batch = goalsToSave.subList(i, end);
+
+                    goalRepository.saveAll(batch);
+                    goalRepository.flush();
+
+                    totalSaved += batch.size();
+                    logger.info("Saved batch: {}/{} goals", totalSaved, goalsToSave.size());
+                }
+
+                result.setTotalImported(totalSaved);
                 result.setSuccess(true);
+                logger.info("All {} goals saved successfully", totalSaved);
             } else {
                 throw new DataImportException("No goals found in ODS file");
             }
@@ -271,7 +286,7 @@ public class OdsImportService {
     @Transactional
     public void deleteGovernmentGoals() {
         logger.info("Deleting all government goals");
-        long deleted = goalRepository.deleteByIsCustomFalse();
+        int deleted = goalRepository.deleteByIsCustomFalse();
         logger.info("Deleted {} government goals", deleted);
     }
 }

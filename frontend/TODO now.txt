@@ -1,8 +1,15 @@
-## Postman
-
+v ## Postman aanmaken
+v ## import goals
+## fix remarks
+## endpoints responses
 ## Check Exceptions in Controllers
+## Frontend changes:
 
-## Installation Steps
+!!
+child.model.ts - change currentGrade?: string to leerjaar?: number
+dashboard.ts - update form handling
+dashboard.html - change input type to number
+
 
 ### 1. Copy Logo File
 Copy the logo from backend to frontend assets:

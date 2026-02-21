@@ -11,7 +11,6 @@ import org.evavdb1.includo.entities.Evaluation;
 import org.evavdb1.includo.entities.User;
 import org.evavdb1.includo.exceptions.ResourceNotFoundException;
 import org.evavdb1.includo.mappers.ChildMapper;
-import org.evavdb1.includo.repositories.ChildRepository;
 import org.evavdb1.includo.security.JwtAuthenticationFilter;
 import org.evavdb1.includo.services.*;
 import org.slf4j.Logger;
@@ -74,7 +73,7 @@ public class ChildController {
                 request.getLastName(),
                 request.getDateOfBirth(),
                 request.getSchoolId(),
-                request.getCurrentGrade(),
+                request.getCurrentLeerjaar(),
                 request.getSchoolYear(),
                 request.getIacReceivedDate(),
                 request.getParentGuardianName(),
@@ -202,10 +201,10 @@ public class ChildController {
      * GET /api/children/grade/{grade}
      */
     @GetMapping("/grade/{grade}")
-    public ResponseEntity<List<ChildSummaryDTO>> getChildrenByGrade(@PathVariable String grade) {
+    public ResponseEntity<List<ChildSummaryDTO>> getChildrenByLeerjaar(@PathVariable int leerjaar) {
         User currentUser = JwtAuthenticationFilter.getCurrentUser();
 
-        List<Child> children = childService.getChildrenByGrade(grade, currentUser);
+        List<Child> children = childService.getChildrenByLeerjaar(leerjaar, currentUser);
 
         List<ChildSummaryDTO> summaries = children.stream()
                 .map(ChildMapper::toSummary)
@@ -233,7 +232,7 @@ public class ChildController {
                 request.getFirstName(),
                 request.getLastName(),
                 request.getDateOfBirth(),
-                request.getCurrentGrade(),
+                request.getCurrentLeerjaar(),
                 request.getSchoolYear(),
                 request.getIacReceivedDate(),
                 request.getParentGuardianName(),
@@ -315,14 +314,14 @@ public class ChildController {
      */
     @PatchMapping("/batch/grade")
     @PreAuthorize("hasAnyRole('ADMIN', 'ZORGLEERKRACHT')")
-    public ResponseEntity<Void> batchUpdateGrade(
+    public ResponseEntity<Void> batchUpdateLeerjaar(
             @RequestBody BatchUpdateGradeRequest request) {
 
         User currentUser = JwtAuthenticationFilter.getCurrentUser();
 
-        childService.batchUpdateGrade(
+        childService.batchUpdateLeerjaar(
                 request.getChildIds(),
-                request.getGrade(),
+                request.getLeerjaar(),
                 currentUser
         );
 
@@ -627,12 +626,12 @@ public class ChildController {
      */
     public static class BatchUpdateGradeRequest {
         private List<Long> childIds;
-        private String grade;
+        private int leerjaar;
 
         public List<Long> getChildIds() {            return childIds;        }
         public void setChildIds(List<Long> childIds) {            this.childIds = childIds;        }
-        public String getGrade() {            return grade;        }
-        public void setGrade(String grade) {            this.grade = grade;        }
+        public int getLeerjaar() {            return leerjaar;        }
+        public void setLeerjaar(int leerjaar) {            this.leerjaar = this.leerjaar;        }
     }
 
 }

@@ -343,7 +343,7 @@ curl -X POST http://localhost:8080/api/children \
     "lastName": "Janssens",
     "dateOfBirth": "2015-05-10",
     "schoolId": 1,
-    "currentGrade": "2de leerjaar",
+    "leerjaar": "2de leerjaar",
     "schoolYear": "2024-2025"
   }'
 ```

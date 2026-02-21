@@ -47,7 +47,7 @@ public class ChildService {
      * @param lastName - Required
      * @param dateOfBirth - Optional
      * @param schoolId - School ID (auto-filled for school-restricted users)
-     * @param currentGrade - e.g. "1ste leerjaar"
+     * @param leerjaar - e.g. "1ste leerjaar"
      * @param schoolYear - e.g. "2024-2025"
      * @param iacReceivedDate - When IAC was received from CLB
      * @param parentGuardianName - Parent/guardian name for reports
@@ -56,7 +56,7 @@ public class ChildService {
      * @param currentUser - Who is enrolling the child
      */
     public Child enrollChild(String firstName, String lastName, LocalDate dateOfBirth,
-                             Long schoolId, String currentGrade, String schoolYear,
+                             Long schoolId, int leerjaar, String schoolYear,
                              LocalDate iacReceivedDate, String parentGuardianName,
                              String parentGuardianEmail, String notes, User currentUser) {
 
@@ -96,7 +96,7 @@ public class ChildService {
         }
 
         Child child = new Child(childId, firstName, lastName, dateOfBirth, school, enrollmentDate);
-        child.setCurrentGrade(currentGrade);
+        child.setLeerjaar(leerjaar);
         child.setSchoolYear(schoolYear);
         child.setIacReceivedDate(iacReceivedDate);
         child.setParentGuardianName(parentGuardianName);
@@ -222,7 +222,7 @@ public class ChildService {
      * Frontend: edit form with all fields
      */
     public Child updateChild(Long id, String firstName, String lastName, LocalDate dateOfBirth,
-                             String currentGrade, String schoolYear, LocalDate iacReceivedDate,
+                             int leerjaar, String schoolYear, LocalDate iacReceivedDate,
                              String parentGuardianName, String parentGuardianEmail,
                              String notes, User currentUser) {
 
@@ -246,7 +246,7 @@ public class ChildService {
         if (dateOfBirth != null) {
             child.setDateOfBirth(dateOfBirth);
         }
-        child.setCurrentGrade(currentGrade);
+        child.setLeerjaar(leerjaar);
         child.setSchoolYear(schoolYear);
         child.setIacReceivedDate(iacReceivedDate);
         child.setParentGuardianName(parentGuardianName);
@@ -334,9 +334,9 @@ public class ChildService {
     }
 
     /**
-     * Batch update current grade
+     * Batch update current leerjaar
      */
-    public void batchUpdateGrade(List<Long> childIds, String newGrade, User currentUser) {
+    public void batchUpdateLeerjaar(List<Long> childIds, int newLeerjaar, User currentUser) {
         if (!currentUser.getRole().name().equals("ADMIN") &&
                 !currentUser.getRole().name().equals("ZORGLEERKRACHT")) {
             throw new BusinessRuleException("Only admin and zorgleerkracht can batch update");
@@ -345,13 +345,13 @@ public class ChildService {
         for (Long childId : childIds) {
             Child child = childRepository.findById(childId).orElse(null);
             if (child != null && canAccessChild(currentUser, child)) {
-                child.setCurrentGrade(newGrade);
+                child.setLeerjaar(newLeerjaar);
                 childRepository.save(child);
             }
         }
 
-        auditService.logAction(currentUser, "BATCH_UPDATE_GRADE",
-                "Updated grade for " + childIds.size() + " children to: " + newGrade,
+        auditService.logAction(currentUser, "BATCH_UPDATE_LEERJAAR",
+                "Updated leerjaar for " + childIds.size() + " children to: " + newLeerjaar,
                 "Child", null);
     }
 
@@ -439,17 +439,17 @@ public class ChildService {
     }
 
     /**
-     * Get children by current grade (accessible to user)
+     * Get children by current leerjaar (accessible to user)
      */
-    public List<Child> getChildrenByGrade(String grade, User currentUser) {
-        List<Child> allByGrade = childRepository.findByCurrentGradeAndActiveTrue(grade);
+    public List<Child> getChildrenByLeerjaar(int leerjaar, User currentUser) {
+        List<Child> allByLJ = childRepository.findByLeerjaarAndActiveTrue(leerjaar);
 
         if (currentUser.isSchoolRestricted()) {
-            return allByGrade.stream()
+            return allByLJ.stream()
                     .filter(child -> child.getSchool().getId().equals(currentUser.getSchool().getId()))
                     .toList();
         }
 
-        return allByGrade;
+        return allByLJ;
     }
 }

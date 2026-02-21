@@ -18,7 +18,7 @@ public class ChildResponse {
     private Integer age;  // Calculated
     private SchoolSummaryDTO school;
     private LocalDate enrollmentDate;
-    private String currentGrade;
+    private int leerjaar;
     private String schoolYear;
     private LocalDate iacReceivedDate;
     private String iacDocumentPath;
@@ -50,8 +50,8 @@ public class ChildResponse {
     public void setSchool(SchoolSummaryDTO school) {        this.school = school;    }
     public LocalDate getEnrollmentDate() {        return enrollmentDate;    }
     public void setEnrollmentDate(LocalDate enrollmentDate) {        this.enrollmentDate = enrollmentDate;    }
-    public String getCurrentGrade() {        return currentGrade;    }
-    public void setCurrentGrade(String currentGrade) {        this.currentGrade = currentGrade;    }
+    public int getLeerjaar() {        return leerjaar;    }
+    public void setLeerjaar(int leerjaar) {        this.leerjaar = leerjaar;    }
     public String getSchoolYear() {        return schoolYear;    }
     public void setSchoolYear(String schoolYear) {        this.schoolYear = schoolYear;    }
     public LocalDate getIacReceivedDate() {        return iacReceivedDate;    }

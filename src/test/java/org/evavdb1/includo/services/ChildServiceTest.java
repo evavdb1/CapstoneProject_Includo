@@ -83,7 +83,7 @@ class ChildServiceTest {
 
         Child result = childService.enrollChild(
                 "Jan", "Janssens", LocalDate.of(2015, 5, 10),
-                1L, "2de leerjaar", "2024-2025",
+                1L, 2, "2024-2025",
                 null, null, null, null, schoolRestrictedUser
         );
 
@@ -100,7 +100,7 @@ class ChildServiceTest {
         assertThrows(ValidationException.class, () ->
                 childService.enrollChild(
                         null, "Janssens", LocalDate.of(2015, 5, 10),
-                        1L, "2de leerjaar", "2024-2025",
+                        1L, 2, "2024-2025",
                         null, null, null, null, schoolRestrictedUser
                 )
         );

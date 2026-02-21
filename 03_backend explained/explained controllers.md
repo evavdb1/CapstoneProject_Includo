@@ -93,7 +93,7 @@ Authorization: Bearer <token>
   "lastName": "Janssens",
   "dateOfBirth": "2015-05-10",
   "schoolId": 1,
-  "currentGrade": "2de leerjaar",
+  "leerjaar": "2de leerjaar",
   "schoolYear": "2024-2025"
 }
 
@@ -123,7 +123,7 @@ Response (200):
     "childId": "C-2024-0042",
     "fullName": "Jan Janssens",
     "schoolName": "School Zee",
-    "currentGrade": "2de leerjaar"
+    "leerjaar": "2de leerjaar"
   }
 ]
 ```

@@ -16,8 +16,9 @@ public class IncludoApplication {
      */
     public static void main(String[] args) {
 
+        printBanner();
         SpringApplication.run(IncludoApplication.class, args);
-
+        printStartupComplete();
     }
 
     /**
@@ -75,11 +76,6 @@ public class IncludoApplication {
         System.out.println("Default credentials:");
         System.out.println("  • Username: admin");
         System.out.println("  • Password: admin123");
-        System.out.println();
-        System.out.println("API Documentation:");
-        System.out.println("  • Login: POST /api/auth/login");
-        System.out.println("  • Children: GET /api/children");
-        System.out.println("  • Goals: GET /api/goals");
         System.out.println();
         System.out.println("!! Remember to change default password in production");
         System.out.println();

@@ -40,7 +40,7 @@ public class ChildGoal {
     @Column(name = "achieved_date")
     private LocalDate achievedDate;
 
-    @Column(name = "notes", length = 2000)
+    @Column(name = "notes", length = 2500)
     private String notes;
 
     @Column(name = "priority")

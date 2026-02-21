@@ -20,7 +20,7 @@ public class CreateChildRequest {
 
     private Long schoolId;
 
-    private String currentGrade;  // e.g. "1ste leerjaar"
+    private int currentLeerjaar;
 
     private String schoolYear;  // e.g. "2024-2025"
 
@@ -44,8 +44,8 @@ public class CreateChildRequest {
     public void setDateOfBirth(LocalDate dateOfBirth) {        this.dateOfBirth = dateOfBirth;    }
     public Long getSchoolId() {        return schoolId;    }
     public void setSchoolId(Long schoolId) {        this.schoolId = schoolId;    }
-    public String getCurrentGrade() {        return currentGrade;    }
-    public void setCurrentGrade(String currentGrade) {        this.currentGrade = currentGrade;    }
+    public int getCurrentLeerjaar() {        return currentLeerjaar;    }
+    public void setCurrentLeerjaar(int currentLeerjaar) {        this.currentLeerjaar = currentLeerjaar;    }
     public String getSchoolYear() {        return schoolYear;    }
     public void setSchoolYear(String schoolYear) {        this.schoolYear = schoolYear;    }
     public LocalDate getIacReceivedDate() {        return iacReceivedDate;    }

@@ -85,7 +85,6 @@ public class Goal {
         this.subdomein = subdomein;
         this.typeDoel = "Ontwikkelingsdoel";
         this.type = "Custom";
-        this.bron = "School";
         this.actief = true;
         this.isCustom = true;
         this.createdBy = createdBy;

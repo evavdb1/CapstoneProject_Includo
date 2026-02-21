@@ -19,7 +19,7 @@ Complete set of Data Transfer Objects for clean API communication.
 
 ### Child Management
 2. **CreateChildRequest** - Enroll new child
-    - firstName, lastName, dateOfBirth, schoolId, currentGrade, schoolYear
+    - firstName, lastName, dateOfBirth, schoolId, leerjaar, schoolYear
     - iacReceivedDate, parentGuardianName, parentGuardianEmail, notes
     - Validations: @NotBlank, @Email
 
@@ -84,13 +84,13 @@ Complete set of Data Transfer Objects for clean API communication.
 ### Child
 2. **ChildResponse** - Full child details
     - id, childId, firstName, lastName, fullName, dateOfBirth, age
-    - school (SchoolSummaryDTO), enrollmentDate, currentGrade, schoolYear
+    - school (SchoolSummaryDTO), enrollmentDate, leerjaar, schoolYear
     - iacReceivedDate, iacDocumentPath, parentGuardianName, parentGuardianEmail
     - notes, active
 
 3. **ChildSummaryDTO** - Child in lists/search
     - id, childId, fullName, dateOfBirth, age
-    - schoolName, currentGrade, schoolYear
+    - schoolName, leerjaar, schoolYear
 
 ### User
 4. **UserResponse** - Full user details (without password)
@@ -196,7 +196,7 @@ POST /api/children
   "lastName": "Janssens",
   "dateOfBirth": "2015-05-10",
   "schoolId": 1,
-  "currentGrade": "2de leerjaar",
+  "leerjaar": "2de leerjaar",
   "schoolYear": "2024-2025"
 }
 ```
@@ -229,7 +229,7 @@ public ResponseEntity<ChildResponse> createChild(
     "name": "School Zee"
   },
   "enrollmentDate": "2024-02-07",
-  "currentGrade": "2de leerjaar",
+  "leerjaar": "2de leerjaar",
   "schoolYear": "2024-2025",
   "active": true
 }

@@ -229,7 +229,7 @@ public class ReportService {
         addInfoRow(table, "Naam:", child.getFirstName() + " " + child.getLastName());
         addInfoRow(table, "Kind ID:", child.getChildId());
         addInfoRow(table, "School:", child.getSchool().getName());
-        addInfoRow(table, "Leerjaar:", child.getCurrentGrade() != null ? child.getCurrentGrade() : "-");
+        addInfoRow(table, "Leerjaar:", child.getLeerjaar() != null ? child.getLeerjaar() : "-");
         addInfoRow(table, "Schooljaar:", child.getSchoolYear() != null ? child.getSchoolYear() : "-");
         addInfoRow(table, "Geboortedatum:", child.getDateOfBirth() != null ?
                 child.getDateOfBirth().format(DateTimeFormatter.ofPattern("dd/MM/yyyy")) : "-");

@@ -54,7 +54,7 @@ public class DataInitializer implements CommandLineRunner {
         createAdminUser();
 
         if (createSampleData) {
-            createSampleSchools();
+            createSchools();
             createSampleUsers();
         }
 
@@ -67,7 +67,7 @@ public class DataInitializer implements CommandLineRunner {
      * - School Stad
      * - School Dorp
      */
-    private void createSampleSchools() {
+    private void createSchools() {
         logger.info("Creating default schools...");
 
         String[] schoolNames = {"School Zee", "School Stad", "School Dorp"};
@@ -129,7 +129,7 @@ public class DataInitializer implements CommandLineRunner {
                 adminUsername,
                 adminEmail,
                 hashedPassword,
-                "System",
+                "Eva",
                 "Administrator",
                 UserRole.ADMIN
         );
@@ -162,9 +162,9 @@ public class DataInitializer implements CommandLineRunner {
 
         int created = 0;
 
-        if (!userRepository.existsByUsername("jonivdb")) {
+        if (!userRepository.existsByUsername("joni")) {
             User leerondersteuner = createUser(
-                    "jonivdb",
+                    "joni",
                     "joni@includo.be",
                     "Joni",
                     "Ondersteuner",
@@ -172,7 +172,7 @@ public class DataInitializer implements CommandLineRunner {
                     null
             );
             userRepository.save(leerondersteuner);
-            logger.info("Created LEERONDERSTEUNER: jonivdb");
+            logger.info("Created LEERONDERSTEUNER: joni");
             created++;
         }
 
@@ -234,7 +234,7 @@ public class DataInitializer implements CommandLineRunner {
 
         if (!userRepository.existsByUsername("schoolStad")) {
             User school = createUser(
-                    "schoolStad",
+                    "stad",
                     "contact@schoolstad.be",
                     "Stad",
                     "School Account",
@@ -250,13 +250,27 @@ public class DataInitializer implements CommandLineRunner {
             User leerkracht2 = createUser(
                     "lk02",
                     "lk02@schoolstad.be",
-                    "Liezie",
+                    "Christel",
                     "Leerkracht",
                     UserRole.LEERKRACHT,
                     schoolStad
             );
             userRepository.save(leerkracht2);
             logger.info("Created LEERKRACHT: lk02 (School Stad)");
+            created++;
+        }
+
+        if (!userRepository.existsByUsername("lo02")) {
+            User leerondersteuner = createUser(
+                    "lo02",
+                    "lo02@includo.be",
+                    "Dries",
+                    "Ondersteuner",
+                    UserRole.LEERONDERSTEUNER,
+                    null
+            );
+            userRepository.save(leerondersteuner);
+            logger.info("Created LEERONDERSTEUNER: lo02");
             created++;
         }
 
