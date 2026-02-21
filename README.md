@@ -14,7 +14,7 @@
 - logo wordt logo gebruiker
 - includo logo op home en nog ergens?
 - raporten en verslagen in grijstinten printen standaard en spaarstans, geen keuze
-
+- childId (LL-2026-0001) aanpassen aan nummering eigen aan centrum of scholengroep? of enkel voor app?
 
 -------------------------------------------------------------------------------
 Opmerkingen mee te geven aan gebruikers:
