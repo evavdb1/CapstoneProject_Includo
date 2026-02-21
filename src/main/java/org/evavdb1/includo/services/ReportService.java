@@ -81,7 +81,7 @@ public class ReportService {
             PdfDocument pdfDoc = new PdfDocument(writer);
             Document document = new Document(pdfDoc);
 
-            addHeader(document, "Opvolging Curriculum " + child.getFirstName());
+            addHeader(document, "Opvolging curriculum " + child.getFirstName());
             addChildInfo(document, child);
             addGoalsSummary(document, child, includeFullGoalText);
             addSelectedEvaluations(document, child, evaluationIds);
@@ -89,12 +89,12 @@ public class ReportService {
 
             document.close();
 
-            logger.info("Progress report generated for child {}", child.getChildId());
+            logger.info("pdf successfully generated for {}", child.getChildId());
             return baos.toByteArray();
 
         } catch (Exception e) {
             logger.error("Error generating progress report", e);
-            throw new RuntimeException("Fout bij genereren rapport: " + e.getMessage());
+            throw new RuntimeException("Fout bij genereren groeiverslag: " + e.getMessage());
         }
     }
 
@@ -117,7 +117,7 @@ public class ReportService {
             for (Child child : children) {
                 byte[] pdfBytes = generateYearEndReport(child);
 
-                String filename = String.format("Jaarrapport_%s_%s_%s.pdf",
+                String filename = String.format("GroeiRapport_%s_%s_%s.pdf",
                         child.getChildId(),
                         child.getFirstName(),
                         child.getLastName());
@@ -137,7 +137,7 @@ public class ReportService {
 
         } catch (Exception e) {
             logger.error("Error generating year-end batch report", e);
-            throw new RuntimeException("Fout bij genereren jaarrapporten: " + e.getMessage());
+            throw new RuntimeException("Fout bij genereren groeirapporten: " + e.getMessage());
         }
     }
 
@@ -151,7 +151,7 @@ public class ReportService {
             PdfDocument pdfDoc = new PdfDocument(writer);
             Document document = new Document(pdfDoc);
 
-            addHeader(document, "Jaarverslag " + child.getFirstName());
+            addHeader(document, "GroeiRapport " + child.getFirstName());
             addChildInfo(document, child);
             addYearEndGoalsSummary(document, child);
             addYearEndEvaluations(document, child);
@@ -163,7 +163,7 @@ public class ReportService {
 
         } catch (Exception e) {
             logger.error("Error generating year-end report for child {}", child.getChildId(), e);
-            throw new RuntimeException("Fout bij genereren jaarrapport");
+            throw new RuntimeException("Fout bij genereren groeirapport");
         }
     }
 
@@ -227,10 +227,9 @@ public class ReportService {
         table.setPadding(10);
 
         addInfoRow(table, "Naam:", child.getFirstName() + " " + child.getLastName());
-        addInfoRow(table, "Kind ID:", child.getChildId());
+        addInfoRow(table, "Leerling Id:", child.getChildId());
         addInfoRow(table, "School:", child.getSchool().getName());
-        addInfoRow(table, "Leerjaar:", child.getLeerjaar() != null ? child.getLeerjaar() : "-");
-        addInfoRow(table, "Schooljaar:", child.getSchoolYear() != null ? child.getSchoolYear() : "-");
+        addInfoRow(table, "Leerjaar:", child.getLeerjaar() > 0 ? String.valueOf(child.getLeerjaar()) : "-");        addInfoRow(table, "Schooljaar:", child.getSchoolYear() != null ? child.getSchoolYear() : "-");
         addInfoRow(table, "Geboortedatum:", child.getDateOfBirth() != null ?
                 child.getDateOfBirth().format(DateTimeFormatter.ofPattern("dd/MM/yyyy")) : "-");
 
@@ -264,7 +263,7 @@ public class ReportService {
         Table table = new Table(includeFullText ? 4 : 3);
         table.setWidth(UnitValue.createPercentValue(100));
 
-        table.addHeaderCell(createHeaderCell("Doel ID"));
+        table.addHeaderCell(createHeaderCell("Doel"));
         table.addHeaderCell(createHeaderCell("Domein"));
         table.addHeaderCell(createHeaderCell("Subdomein"));
         if (includeFullText) {
@@ -351,7 +350,7 @@ public class ReportService {
      * Add year-end evaluations (Formeel & Test only)
      */
     private void addYearEndEvaluations(Document document, Child child) {
-        Paragraph sectionTitle = new Paragraph("Evaluaties (Formeel & Test)")
+        Paragraph sectionTitle = new Paragraph("Evaluaties (formeel of test)")
                 .setFontSize(14)
                 .setBold()
                 .setFontColor(PURPLE);
@@ -376,7 +375,7 @@ public class ReportService {
         table.setWidth(UnitValue.createPercentValue(100));
 
         table.addHeaderCell(createHeaderCell("Datum"));
-        table.addHeaderCell(createHeaderCell("Doel ID"));
+        table.addHeaderCell(createHeaderCell("Doel"));
         table.addHeaderCell(createHeaderCell("Niveau"));
 
         for (Evaluation eval : allEvaluations) {
@@ -392,7 +391,7 @@ public class ReportService {
      * Add footer with generation date
      */
     private void addFooter(Document document) {
-        Paragraph footer = new Paragraph("Gegenereerd op: " +
+        Paragraph footer = new Paragraph("Gegenereerd met Includo op: " +
                 LocalDate.now().format(DateTimeFormatter.ofPattern("dd/MM/yyyy")))
                 .setFontSize(8)
                 .setFontColor(GREY)

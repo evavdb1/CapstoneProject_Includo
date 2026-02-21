@@ -159,7 +159,7 @@ public class ChildGoalService {
      * Update child-goal details
      * Frontend: edit form with target date, priority, notes
      */
-    public ChildGoal updateChildGoal(Long childGoalId, LocalDate targetDate, Integer priority,
+    public ChildGoal updateChildGoal(Long childGoalId, GoalStatus status,LocalDate targetDate, Integer priority,
                                      String notes, User currentUser) {
 
         ChildGoal childGoal = childGoalRepository.findById(childGoalId)
@@ -171,6 +171,10 @@ public class ChildGoalService {
 
         if (!currentUser.canModifyData()) {
             throw new BusinessRuleException("No permission to modify");
+        }
+
+        if (status != null) {
+            childGoal.setStatus(status);
         }
 
         childGoal.setTargetDate(targetDate);

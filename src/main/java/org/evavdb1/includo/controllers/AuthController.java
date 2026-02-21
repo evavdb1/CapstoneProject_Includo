@@ -1,5 +1,6 @@
 package org.evavdb1.includo.controllers;
 
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import org.evavdb1.includo.dto.request.LoginRequest;
 import org.evavdb1.includo.dto.response.AuthResponse;
@@ -69,15 +70,28 @@ public class AuthController {
 
     /**
      * Validate token endpoint
-     * POST /api/auth/validate
+     * GET /api/auth/validate
      *
-     * @param token JWT token to validate
      * @return Validation result
      */
-    @PostMapping("/validate")
-    public ResponseEntity<Boolean> validateToken(@RequestBody String token) {
+    @GetMapping("/validate")
+    public ResponseEntity<Boolean> validateToken(HttpServletRequest request) {
+        String token = extractTokenFromHeader(request);
+
+        if (token == null) {
+            return ResponseEntity.ok(false);
+        }
+
         boolean isValid = jwtUtil.validateToken(token);
         return ResponseEntity.ok(isValid);
+    }
+
+    private String extractTokenFromHeader(HttpServletRequest request) {
+        String bearerToken = request.getHeader("Authorization");
+        if (bearerToken != null && bearerToken.startsWith("Bearer ")) {
+            return bearerToken.substring(7);
+        }
+        return null;
     }
 
     /**

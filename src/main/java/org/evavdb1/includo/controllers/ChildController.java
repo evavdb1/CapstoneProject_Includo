@@ -470,7 +470,7 @@ public class ChildController {
         User currentUser = JwtAuthenticationFilter.getCurrentUser();
 
         Child child = childService.getChildById(id, currentUser)
-                .orElseThrow(() -> new ResourceNotFoundException("Kind niet gevonden"));
+                .orElseThrow(() -> new ResourceNotFoundException("Leerling niet gevonden"));
 
         byte[] pdfBytes = reportService.generateProgressReport(
                 id,
@@ -482,7 +482,7 @@ public class ChildController {
 
         ByteArrayResource resource = new ByteArrayResource(pdfBytes);
 
-        String filename = String.format("Voortgangsrapport_%s_%s_%s.pdf",
+        String filename = String.format("GroeiVerslag_%s_%s_%s.pdf",
                 child.getChildId(),
                 child.getFirstName(),
                 child.getLastName());
@@ -512,7 +512,7 @@ public class ChildController {
 
         ByteArrayResource resource = new ByteArrayResource(zipBytes);
 
-        String filename = String.format("Jaarrapporten_School_%d_%s.zip",
+        String filename = String.format("GroeiRapporten_School_%d_%s.zip",
                 schoolId,
                 LocalDate.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd")));
 

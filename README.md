@@ -12,7 +12,7 @@
     * enable frame options (L179)
 
 
-
+- logo scholengroep in groeirapport/-verslag
 
 -------------------------------------------------------------------------------
 Opmerkingen mee te geven aan gebruikers:

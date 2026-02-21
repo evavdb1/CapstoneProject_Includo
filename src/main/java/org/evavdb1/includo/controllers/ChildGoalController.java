@@ -188,6 +188,7 @@ public class ChildGoalController {
 
         ChildGoal childGoal = childGoalService.updateChildGoal(
                 id,
+                request.getStatus(),
                 request.getTargetDate(),
                 request.getPriority(),
                 request.getNotes(),

@@ -2,7 +2,7 @@ v ## Postman aanmaken
 v ## import goals
 ## fix remarks
 ## endpoints responses
-## Check Exceptions in Controllers
+## Check Exceptions in Controllers & services
 ## Frontend changes:
 
 !!
@@ -79,6 +79,11 @@ public class GoalsImportStatusResponse {
 }
 ```
 
+
+
+
+
+RESULT:
 ## Features Implemented
 
 ### Login Page
