@@ -152,21 +152,6 @@ public class EvaluationController {
     }
 
     /**
-     * Get evaluation by ID
-     * GET /api/evaluations/{id}
-     */
-    @GetMapping("/evaluations/{id}")
-    public ResponseEntity<EvaluationResponse> getEvaluation(@PathVariable Long id) {
-        User currentUser = JwtAuthenticationFilter.getCurrentUser();
-
-        Evaluation evaluation = evaluationService.getEvaluationById(id, currentUser)
-                .orElseThrow(() -> new RuntimeException("Evaluation not found"));
-
-        EvaluationResponse response = EvaluationMapper.toResponse(evaluation);
-        return ResponseEntity.ok(response);
-    }
-
-    /**
      * Get my evaluations (current user)
      * GET /api/evaluations/my-evaluations
      */
@@ -218,6 +203,21 @@ public class EvaluationController {
                 .toList();
 
         return ResponseEntity.ok(responses);
+    }
+
+    /**
+     * Get evaluation by ID
+     * GET /api/evaluations/{id}
+     */
+    @GetMapping("/evaluations/{id}")
+    public ResponseEntity<EvaluationResponse> getEvaluation(@PathVariable Long id) {
+        User currentUser = JwtAuthenticationFilter.getCurrentUser();
+
+        Evaluation evaluation = evaluationService.getEvaluationById(id, currentUser)
+                .orElseThrow(() -> new RuntimeException("Evaluation not found"));
+
+        EvaluationResponse response = EvaluationMapper.toResponse(evaluation);
+        return ResponseEntity.ok(response);
     }
 
     /**
