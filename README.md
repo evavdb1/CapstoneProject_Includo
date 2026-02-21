@@ -11,7 +11,9 @@
     * filterChain() requestMatch H2-console disable
     * enable frame options (L179)
 
-
+- logo wordt logo gebruiker
+- includo logo op home en nog ergens?
+- raporten en verslagen in grijstinten printen standaard en spaarstans, geen keuze
 
 
 -------------------------------------------------------------------------------
