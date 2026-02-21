@@ -1,6 +1,6 @@
 - adjust all documentation
 - adjust tree
-- db schema
+- db schema - correcte db (productie)
 
 - Bij de ontw doelen de naam van leerling invoegen vooraan de zin...?
 
