@@ -11,15 +11,19 @@
     * filterChain() requestMatch H2-console disable
     * enable frame options (L179)
 
-
-- logo scholengroep in groeirapport/-verslag
+- logo wordt logo gebruiker
+- includo logo op home en nog ergens?
+- raporten en verslagen in grijstinten printen standaard en spaarstans, geen keuze
+- childId (LL-2026-0001) aanpassen aan nummering eigen aan centrum of scholengroep? of enkel voor app?
 
 -------------------------------------------------------------------------------
 Opmerkingen mee te geven aan gebruikers:
   * officiële doelen beginnen met 'de leerling', de bijkomende doelen beginnen met ww (in enkelvoud)/naam llg
   * bij ontw doelen, T7 bevat de domeinen DO (dovencultuur) en VG (vlaamse gebarentaal). die blijven ook na 2030 behouden!
   * geen optie om username te wijzigen (ivm. logs)
-
+  * GroeiVerslag is tussentijds rapport
+    GroeiRapport is eind-van-het-jaar-rapport
+  *     
 
 --------------------------------------------------------------------------------
 ## FLOW admin
