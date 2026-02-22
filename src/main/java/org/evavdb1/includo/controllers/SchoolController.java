@@ -67,7 +67,8 @@ public class SchoolController {
     @GetMapping("/{id}")
     public ResponseEntity<SchoolResponse> getSchool(@PathVariable Long id) {
         School school = schoolService.getSchoolById(id)
-                .orElseThrow(() -> new RuntimeException("School not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("School", "schoolId", id));
+        ;
 
         SchoolResponse response = SchoolMapper.toResponse(school);
         return ResponseEntity.ok(response);
@@ -181,7 +182,7 @@ public class SchoolController {
         schoolService.reactivateSchool(id, currentUser);
 
         School school = schoolService.getSchoolById(id)
-                .orElseThrow(() -> new RuntimeException("School not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("School not found"));
 
         SchoolResponse response = SchoolMapper.toResponse(school);
         return ResponseEntity.ok(response);

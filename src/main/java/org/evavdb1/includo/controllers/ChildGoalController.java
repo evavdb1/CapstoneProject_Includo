@@ -7,6 +7,7 @@ import org.evavdb1.includo.dto.response.ChildGoalResponse;
 import org.evavdb1.includo.entities.ChildGoal;
 import org.evavdb1.includo.entities.GoalStatus;
 import org.evavdb1.includo.entities.User;
+import org.evavdb1.includo.exceptions.ResourceNotFoundException;
 import org.evavdb1.includo.mappers.ChildGoalMapper;
 import org.evavdb1.includo.security.JwtAuthenticationFilter;
 import org.evavdb1.includo.services.ChildGoalService;
@@ -166,7 +167,7 @@ public class ChildGoalController {
         User currentUser = JwtAuthenticationFilter.getCurrentUser();
 
         ChildGoal childGoal = childGoalService.getChildGoalById(id, currentUser)
-                .orElseThrow(() -> new RuntimeException("Child-goal not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("ChildGoal not found"));
 
         ChildGoalResponse response = childGoalMapper.toResponse(childGoal);
         return ResponseEntity.ok(response);
@@ -276,13 +277,8 @@ public class ChildGoalController {
     public static class BatchAssignGoalsRequest {
         private List<String> goalIds;
 
-        public List<String> getGoalIds() {
-            return goalIds;
-        }
-
-        public void setGoalIds(List<String> goalIds) {
-            this.goalIds = goalIds;
-        }
+        public List<String> getGoalIds() {            return goalIds;        }
+        public void setGoalIds(List<String> goalIds) {            this.goalIds = goalIds;        }
     }
 
     /**
@@ -291,12 +287,8 @@ public class ChildGoalController {
     public static class UpdateStatusRequest {
         private GoalStatus status;
 
-        public GoalStatus getStatus() {
-            return status;
-        }
-
-        public void setStatus(GoalStatus status) {
-            this.status = status;
-        }
+        public GoalStatus getStatus() {            return status;        }
+        public void setStatus(GoalStatus status) {            this.status = status;        }
     }
+
 }

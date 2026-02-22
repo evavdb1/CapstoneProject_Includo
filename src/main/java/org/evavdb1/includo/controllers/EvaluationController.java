@@ -6,6 +6,7 @@ import org.evavdb1.includo.dto.request.UpdateEvaluationRequest;
 import org.evavdb1.includo.dto.response.EvaluationResponse;
 import org.evavdb1.includo.entities.Evaluation;
 import org.evavdb1.includo.entities.User;
+import org.evavdb1.includo.exceptions.ResourceNotFoundException;
 import org.evavdb1.includo.mappers.EvaluationMapper;
 import org.evavdb1.includo.security.JwtAuthenticationFilter;
 import org.evavdb1.includo.services.EvaluationService;
@@ -58,6 +59,28 @@ public class EvaluationController {
     }
 
     /**
+     * Get evaluations by progress level
+     * GET /api/child-goals/{childGoalId}/evaluations/by-level/{level}
+     */
+    @GetMapping("/child-goals/{childGoalId}/evaluations/by-level/{level}")
+    public ResponseEntity<List<EvaluationResponse>> getEvaluationsByProgressLevel(
+            @PathVariable Long childGoalId,
+            @PathVariable Integer level) {
+
+        User currentUser = JwtAuthenticationFilter.getCurrentUser();
+
+        List<Evaluation> evaluations = evaluationService.getEvaluationsByProgressLevel(
+                childGoalId, level, currentUser
+        );
+
+        List<EvaluationResponse> responses = evaluations.stream()
+                .map(EvaluationMapper::toResponse)
+                .toList();
+
+        return ResponseEntity.ok(responses);
+    }
+
+    /**
      * Get all evaluations for a child-goal
      * GET /api/child-goals/{childGoalId}/evaluations
      */
@@ -100,7 +123,7 @@ public class EvaluationController {
         User currentUser = JwtAuthenticationFilter.getCurrentUser();
 
         Evaluation evaluation = evaluationService.getLatestEvaluation(childGoalId, currentUser)
-                .orElseThrow(() -> new RuntimeException("No evaluations found"));
+                .orElseThrow(() -> new ResourceNotFoundException("No evaluations found"));
 
         EvaluationResponse response = EvaluationMapper.toResponse(evaluation);
         return ResponseEntity.ok(response);
@@ -121,45 +144,6 @@ public class EvaluationController {
         List<Evaluation> evaluations = evaluationService.getEvaluationsByDateRange(
                 childGoalId, from, to, currentUser
         );
-
-        List<EvaluationResponse> responses = evaluations.stream()
-                .map(EvaluationMapper::toResponse)
-                .toList();
-
-        return ResponseEntity.ok(responses);
-    }
-
-    /**
-     * Get evaluations by progress level
-     * GET /api/child-goals/{childGoalId}/evaluations/by-level/{level}
-     */
-    @GetMapping("/child-goals/{childGoalId}/evaluations/by-level/{level}")
-    public ResponseEntity<List<EvaluationResponse>> getEvaluationsByProgressLevel(
-            @PathVariable Long childGoalId,
-            @PathVariable Integer level) {
-
-        User currentUser = JwtAuthenticationFilter.getCurrentUser();
-
-        List<Evaluation> evaluations = evaluationService.getEvaluationsByProgressLevel(
-                childGoalId, level, currentUser
-        );
-
-        List<EvaluationResponse> responses = evaluations.stream()
-                .map(EvaluationMapper::toResponse)
-                .toList();
-
-        return ResponseEntity.ok(responses);
-    }
-
-    /**
-     * Get my evaluations (current user)
-     * GET /api/evaluations/my-evaluations
-     */
-    @GetMapping("/evaluations/my-evaluations")
-    public ResponseEntity<List<EvaluationResponse>> getMyEvaluations() {
-        User currentUser = JwtAuthenticationFilter.getCurrentUser();
-
-        List<Evaluation> evaluations = evaluationService.getEvaluationsByUser(currentUser);
 
         List<EvaluationResponse> responses = evaluations.stream()
                 .map(EvaluationMapper::toResponse)
@@ -214,7 +198,7 @@ public class EvaluationController {
         User currentUser = JwtAuthenticationFilter.getCurrentUser();
 
         Evaluation evaluation = evaluationService.getEvaluationById(id, currentUser)
-                .orElseThrow(() -> new RuntimeException("Evaluation not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("Evaluation not found"));
 
         EvaluationResponse response = EvaluationMapper.toResponse(evaluation);
         return ResponseEntity.ok(response);

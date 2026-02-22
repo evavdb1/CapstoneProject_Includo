@@ -204,14 +204,6 @@ public class EvaluationService {
     }
 
     /**
-     * Get evaluations by a specific user
-     * Frontend: "My Evaluations" page
-     */
-    public List<Evaluation> getEvaluationsByUser(User user) {
-        return evaluationRepository.findByEvaluatedBy(user);
-    }
-
-    /**
      * Get evaluations by user in date range
      * Frontend: filter my evaluations by date
      */

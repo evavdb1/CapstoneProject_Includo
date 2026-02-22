@@ -1,0 +1,13 @@
+<header class="app-header">
+  <div class="header-content">
+    <div class="logo-section">
+      <img src="/assets/includo-logo.png" alt="Includo Logo" class="logo-image">
+      <h1 class="app-title">INCLUDO</h1>
+    </div>
+    <div class="user-section" *ngIf="currentUser">
+      <span class="user-name">{{ currentUser.firstName }} {{ currentUser.lastName }}</span>
+      <span class="user-role">{{ currentUser.role }}</span>
+      <button class="logout-button" (click)="logout()">Uitloggen</button>
+    </div>
+  </div>
+</header>

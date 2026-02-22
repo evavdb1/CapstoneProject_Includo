@@ -97,7 +97,7 @@ public class ChildController {
         User currentUser = JwtAuthenticationFilter.getCurrentUser();
 
         Child child = childService.getChildById(id, currentUser)
-                .orElseThrow(() -> new RuntimeException("Child not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("Child not found"));
 
         ChildResponse response = ChildMapper.toResponse(child);
         return ResponseEntity.ok(response);
@@ -114,7 +114,7 @@ public class ChildController {
         User currentUser = JwtAuthenticationFilter.getCurrentUser();
 
         Child child = childService.getChildByChildId(childId, currentUser)
-                .orElseThrow(() -> new RuntimeException("Child not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("Child not found"));
 
         ChildResponse response = ChildMapper.toResponse(child);
         return ResponseEntity.ok(response);
@@ -276,7 +276,7 @@ public class ChildController {
         childService.reactivateChild(id, currentUser);
 
         Child child = childService.getChildById(id, currentUser)
-                .orElseThrow(() -> new RuntimeException("Child not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("Child not found"));
 
         ChildResponse response = ChildMapper.toResponse(child);
         return ResponseEntity.ok(response);

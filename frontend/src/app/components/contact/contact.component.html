@@ -1,0 +1,34 @@
+<app-header></app-header>
+
+<div class="contact-container">
+  <div class="contact-box">
+    <h2>Contact Beheerder</h2>
+    <p class="subtitle">Voor vragen over het systeem of beheer taken</p>
+
+    <div class="contact-info">
+      <div class="info-item">
+        <div class="info-icon">👤</div>
+        <div class="info-content">
+          <label>Naam</label>
+          <p>{{ adminContact.name }}</p>
+        </div>
+      </div>
+
+      <div class="info-item">
+        <div class="info-icon">📧</div>
+        <div class="info-content">
+          <label>Email</label>
+          <p><a href="mailto:{{ adminContact.email }}">{{ adminContact.email }}</a></p>
+        </div>
+      </div>
+
+      <div class="info-item">
+        <div class="info-icon">📞</div>
+        <div class="info-content">
+          <label>Telefoon</label>
+          <p><a href="tel:{{ adminContact.phone }}">{{ adminContact.phone }}</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

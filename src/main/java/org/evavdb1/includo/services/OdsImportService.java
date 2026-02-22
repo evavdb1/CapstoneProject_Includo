@@ -24,7 +24,7 @@ import java.util.List;
  * Uses simple-odf library
  *
  * Expected sheets:
- * - "ontwikkelingsdoelen TB-T1-T2" (Ontwikkelingsdoelen)
+ * - "ontwikkelingsdoelen TB-T7-T2" (Ontwikkelingsdoelen)
  * - "leerdoelen GC & BuO" (Leerdoelen)
  *
  * Column structure (both sheets):

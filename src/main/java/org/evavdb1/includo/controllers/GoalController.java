@@ -7,6 +7,7 @@ import org.evavdb1.includo.dto.response.GoalResponse;
 import org.evavdb1.includo.dto.response.ImportResultResponse;
 import org.evavdb1.includo.entities.Goal;
 import org.evavdb1.includo.entities.User;
+import org.evavdb1.includo.exceptions.ResourceNotFoundException;
 import org.evavdb1.includo.mappers.GoalMapper;
 import org.evavdb1.includo.security.JwtAuthenticationFilter;
 import org.evavdb1.includo.services.AuditService;
@@ -64,7 +65,7 @@ public class GoalController {
     @GetMapping("/{doelId}")
     public ResponseEntity<GoalResponse> getGoal(@PathVariable String doelId) {
         Goal goal = goalService.getGoalById(doelId)
-                .orElseThrow(() -> new RuntimeException("Goal not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("Goal", "doelId", doelId));
 
         GoalResponse response = GoalMapper.toResponse(goal);
         return ResponseEntity.ok(response);
@@ -346,7 +347,7 @@ public class GoalController {
         goalService.reactivateGoal(doelId, currentUser);
 
         Goal goal = goalService.getGoalById(doelId)
-                .orElseThrow(() -> new RuntimeException("Goal not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("Goal", "doelId", doelId));
 
         GoalResponse response = GoalMapper.toResponse(goal);
         return ResponseEntity.ok(response);

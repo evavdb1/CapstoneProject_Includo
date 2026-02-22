@@ -8,6 +8,7 @@ import org.evavdb1.includo.dto.response.UserResponse;
 import org.evavdb1.includo.dto.response.UserSummaryDTO;
 import org.evavdb1.includo.entities.User;
 import org.evavdb1.includo.entities.UserRole;
+import org.evavdb1.includo.exceptions.ResourceNotFoundException;
 import org.evavdb1.includo.mappers.UserMapper;
 import org.evavdb1.includo.security.JwtAuthenticationFilter;
 import org.evavdb1.includo.services.UserService;
@@ -81,7 +82,7 @@ public class UserController {
     @GetMapping("/{id}")
     public ResponseEntity<UserResponse> getUser(@PathVariable Long id) {
         User user = userService.getUserById(id)
-                .orElseThrow(() -> new RuntimeException("User not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("User", "userId", id));
 
         UserResponse response = UserMapper.toResponse(user);
         return ResponseEntity.ok(response);

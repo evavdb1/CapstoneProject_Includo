@@ -1,8 +1,8 @@
 v ## Postman aanmaken
 v ## import goals
-## fix remarks
-## endpoints responses
-## Check Exceptions in Controllers & services
+v ## fix remarks
+v ## endpoints responses
+v ## Check Exceptions in Controllers & services
 ## Frontend changes:
 
 !!
@@ -11,50 +11,6 @@ dashboard.ts - update form handling
 dashboard.html - change input type to number
 
 
-### 1. Copy Logo File
-Copy the logo from backend to frontend assets:
-```bash
-cp Includo/src/main/resources/static/includo-logo.png frontend/src/assets/
-```
-
-### 2. Create Header Component
-```bash
-mkdir -p frontend/src/app/components/header
-cp header.component.ts frontend/src/app/components/header/
-cp header.component.html frontend/src/app/components/header/
-cp header.component.css frontend/src/app/components/header/
-```
-
-### 3. Create Contact Component
-```bash
-mkdir -p frontend/src/app/components/contact
-cp contact.component.ts frontend/src/app/components/contact/
-cp contact.component.html frontend/src/app/components/contact/
-cp contact.component.css frontend/src/app/components/contact/
-```
-
-### 4. Update Login Component
-```bash
-cp login-updated.html frontend/src/app/components/login/login.html
-cp login-updated.css frontend/src/app/components/login/login.css
-```
-
-### 5. Update Dashboard Component
-```bash
-cp dashboard-updated.ts frontend/src/app/components/dashboard/dashboard.ts
-cp dashboard-updated.html frontend/src/app/components/dashboard/dashboard.html
-cp dashboard-updated.css frontend/src/app/components/dashboard/dashboard.css
-```
-
-### 6. Add Goals Import Status Service
-```bash
-cp goals-import-status.service.ts frontend/src/app/services/
-```
-
-### 7. Update Routes
-```bash
-cp app.routes-updated.ts frontend/src/app/app.routes.ts
-```
 
 ## Backend Requirements
 

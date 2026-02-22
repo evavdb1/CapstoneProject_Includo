@@ -18,6 +18,7 @@ public class DomainAbbreviationMapper {
         DOMAIN_ABBREVIATIONS.put("Wiskunde", "WI");
         DOMAIN_ABBREVIATIONS.put("Nederlands", "NL");
         DOMAIN_ABBREVIATIONS.put("Vlaamse Gebarentaal", "VG");
+        DOMAIN_ABBREVIATIONS.put("ICT", "ICT");
     }
 
     /**
