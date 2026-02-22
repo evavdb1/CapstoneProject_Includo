@@ -146,31 +146,47 @@ Includo/
 │   │   ├── app/
 │   │   │   ├── components/
 │   │   │   │   ├── dashboard/
-│   │   │   │   │   ├── dashboard.css
-│   │   │   │   │   ├── dashboard.html
-│   │   │   │   │   └── dashboard.ts
+│   │   │   │   │   ├── dashboard.component.css
+│   │   │   │   │   ├── dashboard.component.html
+│   │   │   │   │   └── dashboard.component.ts
 │   │   │   │   │   
-│   │   │   │   └── login/
-│   │   │   │       ├── login.css
-│   │   │   │       ├── login.html
-│   │   │   │       └── login.ts
+│   │   │   │   ├── login/
+│   │   │   │   │   ├── login.component.css
+│   │   │   │   │   ├── login.component.html
+│   │   │   │   │   └── login.component.ts
+│   │   │   │   │
+│   │   │   │   ├── header/
+│   │   │   │   │   ├── header.component.css
+│   │   │   │   │   ├── header.component.html
+│   │   │   │   │   └── header.component.ts
+│   │   │   │   │
+│   │   │   │   └── contact/
+│   │   │   │       ├── contact.component.css
+│   │   │   │       ├── contact.component.html
+│   │   │   │       └── contact.component.ts
 │   │   │   │    
 │   │   │   ├── guards/
 │   │   │   │   └── auth-guard.ts   
+│   │   │   │
 │   │   │   ├── models/
-│   │   │   │   ├── auth.response.model.ts
+│   │   │   │   ├── auth-response.model.ts
 │   │   │   │   ├── child.model.ts
 │   │   │   │   ├── goal.model.ts
 │   │   │   │   ├── report.model.ts
 │   │   │   │   └── user.model.ts
 │   │   │   │   
 │   │   │   ├── services/
-│   │   │   │   ├── api.ts
-│   │   │   │   └── auth.ts
+│   │   │   │   ├── api.service.ts
+│   │   │   │   ├── goals-import-status.service.ts
+│   │   │   │   └── auth.service.ts
 │   │   │   │
 │   │   │   ├── app.config.ts
 │   │   │   ├── app.routes.ts
 │   │   │   └── app.ts
+│   │   │
+│   │   ├── assets/
+│   │   │   ├── gebruiker-logo.png
+│   │   │   └── includo-logo.png
 │   │   │
 │   │   ├── environments/
 │   │   │   └── environment.ts
@@ -185,6 +201,7 @@ Includo/
 │   ├── package-lock.json
 │   ├── tsconfig.app.json
 │   ├── tsconfig.json
+│   ├── tsconfig.spec.json
 │   └── README.md
 │    
 │                  

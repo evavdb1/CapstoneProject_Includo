@@ -9,6 +9,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Optional;
 
 /**
  * Service for Audit Logging
@@ -67,6 +68,13 @@ public class AuditService {
         log.setActionDate(LocalDateTime.now());
 
         auditLogRepository.save(log);
+    }
+
+    /**
+     * Get last goals import audit log
+     */
+    public Optional<AuditLog> getLastGoalsImport() {
+        return auditLogRepository.findTopByActionTypeOrderByActionDateDesc("IMPORT_GOALS");
     }
 
     /**

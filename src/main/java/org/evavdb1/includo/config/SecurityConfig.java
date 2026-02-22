@@ -136,9 +136,6 @@ public class SecurityConfig {
                         .requestMatchers("/api/public/**").permitAll()
                         .requestMatchers("/error").permitAll()
 
-                        // H2 console (development only - disable in production!)
-                        .requestMatchers("/h2-console/**").permitAll()
-
                         // swagger/OpenAPI
                         .requestMatchers(
                                 "/swagger-ui.html",
@@ -184,9 +181,6 @@ public class SecurityConfig {
                 )
 
                 .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
-
-        // disable frame options for H2 console (development only)
-        http.headers(headers -> headers.frameOptions(frame -> frame.disable()));
 
         return http.build();
     }

@@ -1,0 +1,29 @@
+Key points:
+components: separate each page/element.
+services: API communication (backend JWT, child data).
+models: define User, Child, etc.
+guards: prevent unauthorized access.
+assets: logos/icons/images for display.
+material-theme.scss: your color palette applied globally.
+
+
+
+
+frontend/
+ ├── src/
+ │   ├── app/
+ │   │   ├── components/    # UI pieces (dashboard, login, header, cards)
+ │   │   ├── services/      # HTTP & auth API calls
+ │   │   ├── guards/        # route protection
+ │   │   ├── models/        # TypeScript interfaces/classes
+ │   │   ├── app.routes.ts  # app routing
+ │   │   ├── app.ts          # main module
+ │   │   └── app.config.ts   # app-wide config (optional)
+ │   ├── assets/            # images (logo, icons)
+ │   ├── environments/      # dev/prod configs
+ │   ├── material-theme.scss # theming
+ │   ├── styles.css          # global CSS
+ │   └── main.ts             # bootstrap Angular
+ ├── angular.json            # Angular build config
+ ├── package.json            # dependencies
+ └── tsconfig.json           # TypeScript config

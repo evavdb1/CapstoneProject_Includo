@@ -232,7 +232,7 @@ public class DataInitializer implements CommandLineRunner {
             created++;
         }
 
-        if (!userRepository.existsByUsername("schoolStad")) {
+        if (!userRepository.existsByUsername("stad")) {
             User school = createUser(
                     "stad",
                     "contact@schoolstad.be",
@@ -242,7 +242,7 @@ public class DataInitializer implements CommandLineRunner {
                     schoolStad
             );
             userRepository.save(school);
-            logger.info("Created SCHOOL: schoolStad (School Stad)");
+            logger.info("Created SCHOOL: stad (School Stad)");
             created++;
         }
 

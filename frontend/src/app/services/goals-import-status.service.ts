@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { Observable, of } from 'rxjs';
 import { catchError, map } from 'rxjs/operators';
-import { ApiService } from './api';
+import { ApiService } from './api.service';
 
 @Injectable({
   providedIn: 'root'

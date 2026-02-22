@@ -9,6 +9,7 @@ import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Optional;
 
 /**
  * Repository for AuditLog entity
@@ -23,6 +24,7 @@ public interface AuditLogRepository extends JpaRepository<AuditLog, Long> {
     List<AuditLog> findByActionTypeOrderByActionDateDesc(String actionType);
     List<AuditLog> findByUserAndActionTypeOrderByActionDateDesc(User user, String actionType);
     List<AuditLog> findByChildAndActionTypeOrderByActionDateDesc(Child child, String actionType);
+    Optional<AuditLog> findTopByActionTypeOrderByActionDateDesc(String actionType);
 
     // find audit logs in a date range
     @Query("SELECT a FROM AuditLog a WHERE a.actionDate >= :fromDate AND a.actionDate <= :toDate " +

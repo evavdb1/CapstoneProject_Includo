@@ -1,11 +1,12 @@
 export interface AuthResponse {
   token: string;
-  type: string;
+  type?: string;
   userId: number;
   username: string;
+  email: string;
+  firstName: string;
+  lastName: string;
   role: string;
-  schoolId?: number;
-  schoolName?: string;
 }
 
 export interface LoginRequest {

@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
-import { AuthService } from '../../services/auth';
+import { AuthService } from '../../services/auth.service';
 import { HeaderComponent } from '../header/header.component';
 import { UserRole } from '../../models/user.model';
 
@@ -15,8 +15,8 @@ interface NavCard {
 
 @Component({
   selector: 'app-dashboard',
-  templateUrl: './dashboard-updated.html',
-  styleUrls: ['./dashboard-updated.css'],
+  templateUrl: './dashboard.component.html',
+  styleUrls: ['./dashboard.component.css'],
   standalone: true,
   imports: [CommonModule, HeaderComponent]
 })
@@ -94,7 +94,7 @@ export class DashboardComponent implements OnInit {
       return;
     }
 
-    this.visibleCards = this.navCards.filter(card => 
+    this.visibleCards = this.navCards.filter(card =>
       card.roles.includes(currentUser.role as UserRole)
     );
   }

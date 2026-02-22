@@ -41,7 +41,7 @@ public class Child {
     private LocalDate enrollmentDate;  // registered on includo
 
     @Column(name = "current_grade")
-    private int leerjaar;  // vb. "1ste leerjaar", "2de leerjaar"
+    private int leerjaar;
 
     @Column(name = "school_year")
     private String schoolYear;  // vb. "2024-2025"

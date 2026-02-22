@@ -4,7 +4,9 @@ import jakarta.validation.Valid;
 import org.evavdb1.includo.dto.request.CreateCustomGoalRequest;
 import org.evavdb1.includo.dto.request.UpdateCustomGoalRequest;
 import org.evavdb1.includo.dto.response.GoalResponse;
+import org.evavdb1.includo.dto.response.GoalsImportStatusResponse;
 import org.evavdb1.includo.dto.response.ImportResultResponse;
+import org.evavdb1.includo.entities.AuditLog;
 import org.evavdb1.includo.entities.Goal;
 import org.evavdb1.includo.entities.User;
 import org.evavdb1.includo.exceptions.ResourceNotFoundException;
@@ -22,6 +24,7 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 import java.util.List;
+import java.util.Optional;
 
 /**
  * Goal Controller
@@ -270,6 +273,28 @@ public class GoalController {
         );
 
         return ResponseEntity.ok(result);
+    }
+
+    /**
+     * Get goals import status
+     * GET /api/goals/import-status
+     */
+    @GetMapping("/import-status")
+    public ResponseEntity<GoalsImportStatusResponse> getImportStatus() {
+        Optional<AuditLog> lastImport = auditService.getLastGoalsImport();
+
+        if (lastImport.isEmpty()) {
+            return ResponseEntity.ok(new GoalsImportStatusResponse(false, null, null));
+        }
+
+        AuditLog audit = lastImport.get();
+        GoalsImportStatusResponse response = new GoalsImportStatusResponse(
+                true,
+                audit.getActionDate().toString(),
+                audit.getUsername()
+        );
+
+        return ResponseEntity.ok(response);
     }
 
     /**

@@ -391,22 +391,6 @@ public class UserService {
 
 
     /**
-     * Create initial ADMIN user (called on first startup)
-     */
-    public User createInitialAdmin(String username, String password) {
-        if (userRepository.existsByUsername(username)) {
-            throw new DuplicateResourceException("Admin user already exists");
-        }
-
-        String hashedPassword = passwordEncoder.encode(password);
-        User admin = new User(username, "admin@includo.be", hashedPassword,
-                "Admin", "User", UserRole.ADMIN);
-
-        return userRepository.save(admin);
-    }
-
-
-    /**
      * Generate temporary password for password reset
      */
     private String generateTemporaryPassword() {
