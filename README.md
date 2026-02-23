@@ -1,6 +1,8 @@
 - adjust all documentation
+
 - adjust tree
-- db schema - correcte db (productie)
+
+- db schema in documentatie
 
 - Bij de ontw doelen de naam van leerling invoegen vooraan de zin...?
 
@@ -8,12 +10,12 @@
 
 - SecurityConfig:
     * corsConfigurationSource (adjust frontend origins)
-    * filterChain() requestMatch H2-console disable
     * enable frame options (L179)
 
-- logo wordt logo gebruiker
-- includo logo op home en nog ergens?
+- gebruiker-logo plaatsen waar nodig / includo-logo waar het moet blijven.
+ 
 - raporten en verslagen in grijstinten printen standaard en spaarstand, geen keuze
+
 - childId (LL-2026-0001) aanpassen aan nummering eigen aan centrum of scholengroep? of enkel voor app?
 
 
