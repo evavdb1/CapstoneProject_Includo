@@ -28,6 +28,7 @@ Opmerkingen mee te geven aan gebruikers:
   * GroeiVerslag is tussentijds rapport
     GroeiRapport is eind-van-het-jaar-rapport
   * Evaluaties gekoppeld aan het gekoppelde doel van de leerling, niet aan de leerling en niet aan een doel
+  * Verschil Leerlingen en Zoeken:
 
 --------------------------------------------------------------------------------
 ## FLOW admin
