@@ -8,7 +8,7 @@ export interface Child {
     id: number;
     name: string;
   };
-  currentGrade?: string;
+  leerjaar?: number;
   schoolYear?: string;
   enrollmentDate: string;
   parentGuardianName?: string;
@@ -18,7 +18,6 @@ export interface Child {
   hasIacDocument?: boolean;
   active: boolean;
   notes?: string;
-
 }
 
 export interface ChildRequest {
@@ -26,7 +25,7 @@ export interface ChildRequest {
   lastName: string;
   dateOfBirth: string;
   schoolId: number;
-  currentGrade?: string;
+  leerjaar?: number;
   schoolYear?: string;
   parentGuardianName?: string;
   parentGuardianEmail?: string;

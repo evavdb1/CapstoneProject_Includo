@@ -95,9 +95,17 @@ public class ChildService {
             childId = ChildIdGenerator.generateChildId(year, (int) (count + 1));
         }
 
+
         Child child = new Child(childId, firstName, lastName, dateOfBirth, school, enrollmentDate);
         child.setLeerjaar(leerjaar);
+
+        if (schoolYear == null || schoolYear.trim().isEmpty()) {
+            int currentYear = LocalDate.now().getYear();
+            int nextYear = currentYear + 1;
+            schoolYear = currentYear + "-" + nextYear;
+        }
         child.setSchoolYear(schoolYear);
+
         child.setIacReceivedDate(iacReceivedDate);
         child.setParentGuardianName(parentGuardianName);
         child.setParentGuardianEmail(parentGuardianEmail);

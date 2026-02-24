@@ -9,33 +9,19 @@
       <form (ngSubmit)="onSubmit()" class="login-form">
         <div class="form-group">
           <label for="username">Gebruikersnaam</label>
-          <input
-            type="text"
-            id="username"
-            name="username"
-            [(ngModel)]="username"
-            [disabled]="loading"
-            required
-            autocomplete="username"
-          />
+          <input type="text" id="username" name="username" [(ngModel)]="username" [disabled]="loading" required
+            autocomplete="username" />
         </div>
 
         <div class="form-group">
           <label for="password">Wachtwoord</label>
-          <input
-            type="password"
-            id="password"
-            name="password"
-            [(ngModel)]="password"
-            [disabled]="loading"
-            required
-            autocomplete="current-password"
-          />
+          <input type="password" id="password" name="password" [(ngModel)]="password" [disabled]="loading" required
+            autocomplete="current-password" />
         </div>
 
         <div class="error" *ngIf="error">{{ error }}</div>
 
-        <button type="submit" [disabled]="loading" class="login-button">
+        <button type="submit" [disabled]="loading" class="btn-primary">
           {{ loading ? 'Aanmelden...' : 'Aanmelden' }}
         </button>
       </form>

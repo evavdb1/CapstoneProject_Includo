@@ -73,3 +73,14 @@
   color: #666;
   text-decoration: underline;
 }
+
+.loading-state {
+  text-align: center;
+  padding: 3rem 2rem;
+  color: #666;
+}
+
+.loading-state p {
+  margin: 0;
+  font-size: 1rem;
+}

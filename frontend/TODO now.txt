@@ -1,38 +1,20 @@
-CHECK BASICS APP
+****************
+app uses standalone components + app.config.ts
+remove all
+using custom css!
+****************
 
-1. Authentication
 
-Login / logout
-Wrong password error message
-User management
-School management
-System settings
-initial excel upload (admin)
-Login page
-JWT token storage
-Auto-logout on expiration
-Role-based UI (show/hide based on permissions)
-Overview stats (total children, goals, evaluations)
-Quick actions
-Recent activity
-Role-specific dashboard
+* Advanced Search Component (needed?)
+Multi-filter search interface
+Export to PDF functionality
+Filter by school, leerjaar, IAC status
 
-2. Children
-
-Add new child
-Edit child
-View child details
-Deactivate child
-Upload IAC document
-Download IAC document
-Delete IAC document
-List all children (with search/filter)
-View child details
-Enroll new child
-Edit child info
-Deactivate child
-
-3. Goals
+* Goals management
+Browse government goals
+Search and filter goals
+Assign to child
+Create custom goals
 
 Import ODS file
 Browse goals
@@ -48,20 +30,26 @@ Track progress (status, priority, dates)
 Update goal status
 Discontinue goals
 
-4. Evaluations
+4. Evaluations management
 
 Add evaluation to child goal
 Change evaluation type (Formeel/Informeel/Test/Observatie)
 Update goal status
 Add evaluation to goal
-Progress levels (1-5)
+`Progress levels (1-5)
 Evaluation history
 Filter by date
 
 
+5. Users management (admin function)
+6. Schools management (admin function)
+7. Reports/Search (after data exists)
+8. Audit logs (admin monitoring)
+9. contact: add request to ask admin to create a new user where all info is sent along that request
+ + get info from backend
 
 ----------------------------------------------------------------------
-5. CHECK REPORTS
+CHECK REPORTS
 
 ### 1. Start Beide Servers
 
@@ -224,72 +212,3 @@ C:\Users\eva duh\IdeaProjects\Includo\src\uploaded_iac_documents\
 └── C-2026-0001\
     └── IAC_C-2026-0001_2026-02-15_a1b2c3d4.pdf
 ```
-----------------------------------------------------------------------
-
-
-
-7. ALLE BACKEND FILES CHECK
-
-8. ALLE FRONTEND FILES CHECK
-
-
-
-
-9. *** DOCUMENTATION
-+ architectuur afwerken, nodige file regenereren, toadjust, .gitignore
-
-
-10. *** EXTRA SECURITY
-
-A. Production Security
-	Move JWT secret to environment variables
-	Password reset functionality
-	Account lockout after failed attempts
-	Audit log improvements
-
-B. Data Privacy (GDPR)
-	Data retention policies
-	Export child data (GDPR right)
-	Delete child data (GDPR right to be forgotten)
-	Consent tracking
-
-
-
-*** PRODUCTION configuration
-
-A. Database
-	MySQL production setup
-	Database migrations (Flyway/Liquibase)
-	Backup strategy documentation
-
-B. Docker & Deployment
-	Dockerfile for backend
-	Docker Compose (backend + MySQL)
-	Environment configuration
-	Deployment instructions
-
-
-
-*** EXTRA PRODUCTION
-
-1. Performance & Scalability
-Database indexing optimization
-Caching (Redis optional)
-Load testing
-Query optimization
-
-2. Deployment Package
-Complete documentation
-Installation guide
-Configuration guide
-User manual
-Admin manual
-
-3. Security Hardening
-Security audit
-Penetration testing checklist
-SSL/HTTPS configuration
-Rate limiting
-Input sanitization review
-
-----------------------------------------------------

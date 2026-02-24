@@ -1,9 +1,9 @@
 <app-header></app-header>
 
 <div class="contact-container">
-  <div class="contact-box">
+  <div class="contact-box" *ngIf="!loading">
     <h2>Contact Beheerder</h2>
-    <p class="subtitle">Voor vragen over het systeem of beheer taken</p>
+    <p class="subtitle">Voor vragen over het gebruik of beheer van Includo</p>
 
     <div class="contact-info">
       <div class="info-item">
@@ -15,7 +15,7 @@
       </div>
 
       <div class="info-item">
-        <div class="info-icon">📧</div>
+        <div class="info-icon">🖂</div>
         <div class="info-content">
           <label>Email</label>
           <p><a href="mailto:{{ adminContact.email }}">{{ adminContact.email }}</a></p>
@@ -23,12 +23,16 @@
       </div>
 
       <div class="info-item">
-        <div class="info-icon">📞</div>
+        <div class="info-icon">☏</div>
         <div class="info-content">
           <label>Telefoon</label>
           <p><a href="tel:{{ adminContact.phone }}">{{ adminContact.phone }}</a></p>
         </div>
       </div>
     </div>
+  </div>
+
+  <div class="loading-state" *ngIf="loading">
+    <p>Contact informatie laden...</p>
   </div>
 </div>

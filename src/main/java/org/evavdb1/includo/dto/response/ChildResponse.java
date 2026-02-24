@@ -18,14 +18,14 @@ public class ChildResponse {
     private Integer age;  // Calculated
     private SchoolSummaryDTO school;
     private LocalDate enrollmentDate;
-    private int leerjaar;
+    private Integer leerjaar;
     private String schoolYear;
     private LocalDate iacReceivedDate;
     private String iacDocumentPath;
     private String parentGuardianName;
     private String parentGuardianEmail;
     private String notes;
-    private Boolean active;
+    private boolean active;
     private boolean hasIacDocument;
 
 

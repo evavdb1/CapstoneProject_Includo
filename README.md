@@ -1,22 +1,3 @@
-- adjust all documentation
-
-- adjust tree
-
-- db schema in documentatie
-
-- Bij de ontw doelen de naam van leerling invoegen vooraan de zin...?
-
-- paswoord production (temp passw for user, userService!)
-
-- SecurityConfig:
-    * corsConfigurationSource (adjust frontend origins)
-    * enable frame options (L179)
-
-- gebruiker-logo plaatsen waar nodig / includo-logo waar het moet blijven.
- 
-- raporten en verslagen in grijstinten printen standaard en spaarstand, geen keuze
-
-- childId (LL-2026-0001) aanpassen aan nummering eigen aan centrum of scholengroep? of enkel voor app?
 
 
 

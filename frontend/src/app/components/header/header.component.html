@@ -6,7 +6,7 @@
     <div class="user-section" *ngIf="currentUser">
       <span class="user-name">{{ currentUser.firstName }} {{ currentUser.lastName }}</span>
       <span class="user-role">{{ currentUser.role }}</span>
-      <button mat-raised-button color="primary" (click)="logout()">Uitloggen</button>
+      <button class="btn-primary" (click)="logout()">Uitloggen</button>
     </div>
   </div>
 </header>

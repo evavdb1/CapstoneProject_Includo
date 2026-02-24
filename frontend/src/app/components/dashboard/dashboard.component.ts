@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
 import { HeaderComponent } from '../header/header.component';
+import { FooterComponent } from '../footer/footer.component';
 import { UserRole } from '../../models/user.model';
 
 interface NavCard {
@@ -18,64 +19,65 @@ interface NavCard {
   templateUrl: './dashboard.component.html',
   styleUrls: ['./dashboard.component.css'],
   standalone: true,
-  imports: [CommonModule, HeaderComponent]
+  imports: [CommonModule, HeaderComponent, FooterComponent]
 })
+
 export class DashboardComponent implements OnInit {
   navCards: NavCard[] = [
     {
       title: 'Scholen',
       description: 'Scholen beheren',
       route: '/schools',
-      icon: '🏫',
+      icon: '𖠿',
       roles: [UserRole.ADMIN]
     },
     {
       title: 'Gebruikers',
       description: 'Gebruikers beheren',
       route: '/users',
-      icon: '👥',
+      icon: '𐀪𐀪',
       roles: [UserRole.ADMIN]
     },
     {
-      title: 'Overheidsdoelen',
-      description: 'Doelen importeren',
+      title: 'Doelen',
+      description: 'Leer- en ontwikkelingsdoelen',
       route: '/goals/import',
-      icon: '📋',
+      icon: '𖣠',
       roles: [UserRole.ADMIN]
     },
     {
-      title: 'Kinderen',
-      description: 'Kinderen inschrijven en beheren',
+      title: 'Leerlingen',
+      description: 'Inschrijven en beheren',
       route: '/children',
-      icon: '👶',
+      icon: '𐦂𖨆𐀪𖠋',
       roles: [UserRole.ADMIN, UserRole.LEERONDERSTEUNER, UserRole.ZORGLEERKRACHT, UserRole.LEERKRACHT]
     },
     {
       title: 'Zoeken',
-      description: 'Kinderen zoeken',
+      description: 'Leerlingen opzoeken',
       route: '/children/search',
-      icon: '🔍',
+      icon: '☦',
       roles: [UserRole.ADMIN, UserRole.LEERONDERSTEUNER, UserRole.ZORGLEERKRACHT, UserRole.LEERKRACHT, UserRole.DIRECTEUR, UserRole.CLB, UserRole.SCHOOL]
     },
     {
-      title: 'Rapporten',
-      description: 'Rapporten genereren',
+      title: 'Samenvatting',
+      description: 'Verslagen en Rapporten genereren',
       route: '/reports',
-      icon: '📊',
+      icon: '🖊',
       roles: [UserRole.ADMIN, UserRole.LEERONDERSTEUNER, UserRole.ZORGLEERKRACHT, UserRole.LEERKRACHT, UserRole.DIRECTEUR, UserRole.CLB, UserRole.SCHOOL]
     },
     {
-      title: 'Audit Logs',
-      description: 'Audit logs bekijken',
+      title: 'Audit',
+      description: 'Logs bekijken',
       route: '/audit',
-      icon: '📝',
+      icon: '🗐',
       roles: [UserRole.ADMIN]
     },
     {
       title: 'Contact',
-      description: 'Contactgegevens beheerder',
+      description: 'Contacteer de beheerder',
       route: '/contact',
-      icon: '📞',
+      icon: '📎',
       roles: [UserRole.LEERONDERSTEUNER, UserRole.ZORGLEERKRACHT, UserRole.LEERKRACHT, UserRole.DIRECTEUR, UserRole.CLB, UserRole.SCHOOL]
     }
   ];

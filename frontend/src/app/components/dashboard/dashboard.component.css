@@ -49,6 +49,11 @@
 .card-icon {
   font-size: 3rem;
   margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 4rem;  
+  width: 4rem;   
 }
 
 .card-title {

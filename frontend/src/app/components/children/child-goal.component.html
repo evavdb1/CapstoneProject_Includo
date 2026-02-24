@@ -1,0 +1,111 @@
+<app-header></app-header>
+
+<div class="goals-container">
+  <div class="page-header">
+    <div>
+      <button class="btn-back" (click)="backToChild()">← Terug</button>
+      <h2>Doelen voor {{ childName }}</h2>
+    </div>
+    <button *ngIf="canModify()" class="btn-primary" (click)="assignNewGoal()">
+      + Nieuw Doel Toewijzen
+    </button>
+  </div>
+
+  <div class="filter-section">
+    <label for="statusFilter">Filter op status:</label>
+    <select id="statusFilter" [(ngModel)]="selectedStatus" (ngModelChange)="onFilterChange()">
+      <option *ngFor="let opt of statusOptions" [value]="opt.value">
+        {{ opt.label }}
+      </option>
+    </select>
+  </div>
+
+  <div class="error" *ngIf="error">{{ error }}</div>
+  <div class="loading" *ngIf="loading">Laden...</div>
+
+  <div *ngIf="!loading" class="goals-list">
+    <div *ngIf="filteredGoals.length === 0" class="no-results">
+      <p>Geen doelen gevonden</p>
+      <button *ngIf="canModify()" class="btn-primary" (click)="assignNewGoal()">
+        Wijs eerste doel toe
+      </button>
+    </div>
+
+    <div *ngFor="let goal of filteredGoals" class="goal-card">
+      <div class="goal-header">
+        <div class="goal-info">
+          <h3>{{ goal.goal.doel }}</h3>
+          <div class="goal-meta">
+            <span class="goal-id">{{ goal.goal.doelId }}</span>
+            <span class="goal-domain">{{ goal.goal.domein }}</span>
+            <span *ngIf="goal.goal.subdomein" class="goal-subdomain">{{ goal.goal.subdomein }}</span>
+          </div>
+        </div>
+        <div class="goal-status">
+          <span class="status-badge" [ngClass]="getStatusClass(goal.status)">
+            {{ goal.statusDisplayName }}
+          </span>
+        </div>
+      </div>
+
+      <div class="goal-details">
+        <div class="detail-row">
+          <div class="detail-item">
+            <label>Toegewezen</label>
+            <p>{{ goal.assignedDate }}</p>
+          </div>
+          <div class="detail-item" *ngIf="goal.targetDate">
+            <label>Streefdatum</label>
+            <p>{{ goal.targetDate }}</p>
+          </div>
+          <div class="detail-item" *ngIf="goal.achievedDate">
+            <label>Behaald op</label>
+            <p>{{ goal.achievedDate }}</p>
+          </div>
+          <div class="detail-item" *ngIf="goal.priority">
+            <label>Prioriteit</label>
+            <p>{{ getPriorityLabel(goal.priority) }}</p>
+          </div>
+        </div>
+
+        <div class="detail-item" *ngIf="goal.notes">
+          <label>Notities</label>
+          <p class="notes">{{ goal.notes }}</p>
+        </div>
+
+        <div class="evaluation-info">
+          <span class="eval-count">{{ goal.evaluationCount }} evaluatie(s)</span>
+        </div>
+      </div>
+
+      <div class="goal-actions">
+        <button class="btn-small" (click)="viewEvaluations(goal.id)">
+          Bekijk Evaluaties
+        </button>
+        
+        <div *ngIf="canModify()" class="status-actions">
+          <button 
+            *ngIf="goal.status === 'NOT_STARTED'"
+            class="btn-small btn-status"
+            (click)="updateStatus(goal, 'IN_PROGRESS')">
+            Start
+          </button>
+          <button 
+            *ngIf="goal.status === 'IN_PROGRESS'"
+            class="btn-small btn-status"
+            (click)="updateStatus(goal, 'ACHIEVED')">
+            Markeer als Bereikt
+          </button>
+          <button 
+            *ngIf="goal.status !== 'DISCONTINUED'"
+            class="btn-small btn-danger"
+            (click)="discontinueGoal(goal)">
+            Stop
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<app-footer></app-footer>

@@ -1,0 +1,44 @@
+## SMALL
+- gebruiker-logo plaatsen waar nodig / includo-logo waar het moet blijven.
+- rapporten en verslagen in grijstinten printen standaard en spaarstand, geen keuze
+- symbolen in dashboard (html)
+- alle files overlopen (back & front) --> markeren architecture
+- add button in header to navigate straight back to dashboard (call it Home), before uitloggen button
+- bij batch update schooljaar, alle doelen archiveren. mieuw schooljaar, nieuwe doelen?
+
+## BIG
+- Bij de ontw doelen de naam van leerling invoegen vooraan de zin...?
+- paswoord production (temp passw for user, userService!)
+- SecurityConfig:
+    * corsConfigurationSource (adjust frontend origins)
+    * enable frame options (L179)
+- childId (LL-2026-0001) aanpassen aan nummering eigen aan centrum of scholengroep? of enkel voor app?
+- make contact-info editable and store in database
+
+## END
+- adjust all documentation
+- adjust tree
+- db schema in documentatie
+
+- Database migrations (Flyway/Liquibase)
+- Backup strategy documentation
+
+- Dockerfile for backend
+- Docker Compose (backend + MySQL)
+- Environment configuration
+- Installation guide
+- Configuration guide
+- User manual
+- Admin manual
+
+- EXTRA SECURITY
+  A. Production Security
+  	Move JWT secret to environment variables
+  	Password reset functionality
+  	Account lockout after failed attempts
+  	Audit log improvements
+  B. Data Privacy (GDPR)
+  	Data retention policies
+  	Export child data (GDPR right)
+  	Delete child data (GDPR right to be forgotten)
+  	Consent tracking
