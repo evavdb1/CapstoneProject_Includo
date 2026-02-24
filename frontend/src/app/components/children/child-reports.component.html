@@ -1,0 +1,32 @@
+<div class="reports-container" *ngIf="child">
+
+  <h2>Rapporten & Documenten</h2>
+
+  <div class="report-section">
+
+    <h3>IAC Document</h3>
+
+    <div class="iac-status-row">
+      <span class="iac-label">Status:</span>
+
+      <span class="iac-value" [class.has-iac]="child.hasIacDocument">
+        {{ child.hasIacDocument ? 'Aanwezig' : 'Niet aanwezig' }}
+      </span>
+
+      <button
+        *ngIf="child.hasIacDocument"
+        class="btn-small"
+        (click)="downloadIac()"
+      >
+        Downloaden
+      </button>
+    </div>
+
+  </div>
+
+  <div class="report-section">
+    <h3>Toekomstige Rapporten</h3>
+    <p>Hier kunnen later extra rapporten of documenten verschijnen.</p>
+  </div>
+
+</div>

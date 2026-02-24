@@ -6,6 +6,7 @@
     <div class="user-section" *ngIf="currentUser">
       <span class="user-name">{{ currentUser.firstName }} {{ currentUser.lastName }}</span>
       <span class="user-role">{{ currentUser.role }}</span>
+      <button class="btn-primary" *ngIf="!isDashboard()" (click)="goHome()">Home</button>
       <button class="btn-primary" (click)="logout()">Uitloggen</button>
     </div>
   </div>

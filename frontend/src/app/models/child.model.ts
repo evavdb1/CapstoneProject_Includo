@@ -3,11 +3,15 @@ export interface Child {
   childId: string;
   firstName: string;
   lastName: string;
+  fullName: string;
   dateOfBirth: string;
+  age: number;
   school: {
     id: number;
     name: string;
   };
+  schoolId: number;
+  schoolName: string;
   leerjaar?: number;
   schoolYear?: string;
   enrollmentDate: string;

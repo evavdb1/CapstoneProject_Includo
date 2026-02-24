@@ -1,11 +1,10 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ActivatedRoute, Router } from '@angular/router';
-import { HeaderComponent } from '../header/header.component';
-import { FooterComponent } from '../footer/footer.component';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { ApiService } from '../../services/api.service';
 import { AuthService } from '../../services/auth.service';
-import { FormsModule } from '@angular/forms';
+import { Child } from '../../models/child.model';
 
 interface ChildGoal {
   id: number;
@@ -27,19 +26,21 @@ interface ChildGoal {
 
 @Component({
   selector: 'app-child-goals',
-  templateUrl: './child-goal.component.html',
-  styleUrls: ['./child-goal.component.css'],
   standalone: true,
-  imports: [CommonModule, HeaderComponent, FooterComponent, FormsModule]
+  imports: [CommonModule, FormsModule],
+  templateUrl: './child-goal.component.html',
+  styleUrls: ['./child-goal.component.css']
 })
 export class ChildGoalsComponent implements OnInit {
-  childId: number | null = null;
-  childName = '';
+
+  // ChildDetail passes the loaded child here
+  @Input() child!: Child;
+
   goals: ChildGoal[] = [];
   filteredGoals: ChildGoal[] = [];
   loading = true;
   error = '';
-  
+
   selectedStatus = 'ALL';
   statusOptions = [
     { value: 'ALL', label: 'Alle Statussen' },
@@ -50,56 +51,38 @@ export class ChildGoalsComponent implements OnInit {
   ];
 
   constructor(
-    private apiService: ApiService,
-    private authService: AuthService,
-    private route: ActivatedRoute,
+    private api: ApiService,
+    private auth: AuthService,
     private router: Router
   ) {}
 
   ngOnInit(): void {
-    const id = this.route.snapshot.paramMap.get('id');
-    if (id) {
-      this.childId = parseInt(id, 10);
-      this.loadChildInfo();
+    if (this.child) {
       this.loadGoals();
     }
   }
 
-  loadChildInfo(): void {
-    if (!this.childId) return;
-    
-    this.apiService.get<any>(`/children/${this.childId}`).subscribe({
-      next: (child) => {
-        this.childName = `${child.firstName} ${child.lastName}`;
-      },
-      error: (err) => console.error('Load child info error:', err)
-    });
-  }
-
   loadGoals(): void {
-    if (!this.childId) return;
-    
     this.loading = true;
-    this.apiService.get<ChildGoal[]>(`/children/${this.childId}/goals/with-evaluations`).subscribe({
+
+    this.api.get<ChildGoal[]>(`/children/${this.child.id}/goals/with-evaluations`).subscribe({
       next: (goals) => {
         this.goals = goals;
         this.applyFilter();
         this.loading = false;
       },
-      error: (err) => {
+      error: () => {
         this.error = 'Fout bij het laden van doelen';
         this.loading = false;
-        console.error('Load goals error:', err);
       }
     });
   }
 
   applyFilter(): void {
-    if (this.selectedStatus === 'ALL') {
-      this.filteredGoals = this.goals;
-    } else {
-      this.filteredGoals = this.goals.filter(g => g.status === this.selectedStatus);
-    }
+    this.filteredGoals =
+      this.selectedStatus === 'ALL'
+        ? this.goals
+        : this.goals.filter(g => g.status === this.selectedStatus);
   }
 
   onFilterChange(): void {
@@ -107,58 +90,43 @@ export class ChildGoalsComponent implements OnInit {
   }
 
   viewEvaluations(goalId: number): void {
-    this.router.navigate(['/children', this.childId, 'goals', goalId, 'evaluations']);
+    this.router.navigate(['goals', goalId, 'evaluations'], {
+      relativeTo: this.router.routerState.root.firstChild
+    });
   }
 
   updateStatus(goal: ChildGoal, newStatus: string): void {
-    this.apiService.patch(`/child-goals/${goal.id}/status`, { status: newStatus }).subscribe({
-      next: () => {
-        this.loadGoals();
-      },
-      error: (err) => {
-        this.error = 'Fout bij het wijzigen van status';
-        console.error('Update status error:', err);
-      }
+    this.api.patch(`/child-goals/${goal.id}/status`, { status: newStatus }).subscribe({
+      next: () => this.loadGoals(),
+      error: () => this.error = 'Fout bij het wijzigen van status'
     });
   }
 
   discontinueGoal(goal: ChildGoal): void {
-    if (!confirm(`Weet je zeker dat je dit doel wilt stopzetten?`)) {
-      return;
-    }
-    
-    this.apiService.delete(`/child-goals/${goal.id}`).subscribe({
-      next: () => {
-        this.loadGoals();
-      },
-      error: (err) => {
-        this.error = 'Fout bij het stopzetten van doel';
-        console.error('Discontinue goal error:', err);
-      }
+    if (!confirm('Weet je zeker dat je dit doel wilt stopzetten?')) return;
+
+    this.api.delete(`/child-goals/${goal.id}`).subscribe({
+      next: () => this.loadGoals(),
+      error: () => this.error = 'Fout bij het stopzetten van doel'
     });
   }
 
   assignNewGoal(): void {
-    // TODO: Navigate to goal browser/assignment
-    this.router.navigate(['/goals/assign', this.childId]);
-  }
-
-  backToChild(): void {
-    this.router.navigate(['/children', this.childId]);
+    this.router.navigate(['/goals/assign', this.child.id]);
   }
 
   canModify(): boolean {
-    return this.authService.canModify();
+    return this.auth.canModify();
   }
 
   getStatusClass(status: string): string {
-    const statusMap: { [key: string]: string } = {
-      'NOT_STARTED': 'not-started',
-      'IN_PROGRESS': 'in-progress',
-      'ACHIEVED': 'achieved',
-      'DISCONTINUED': 'discontinued'
+    const map: any = {
+      NOT_STARTED: 'not-started',
+      IN_PROGRESS: 'in-progress',
+      ACHIEVED: 'achieved',
+      DISCONTINUED: 'discontinued'
     };
-    return statusMap[status] || '';
+    return map[status] || '';
   }
 
   getPriorityLabel(priority?: number): string {

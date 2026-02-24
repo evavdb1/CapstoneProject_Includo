@@ -3,8 +3,8 @@ import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
 import { HeaderComponent } from '../header/header.component';
-import { FooterComponent } from '../footer/footer.component';
 import { UserRole } from '../../models/user.model';
+import { FooterComponent } from '../footer/footer.component';
 
 interface NavCard {
   title: string;
@@ -21,63 +21,69 @@ interface NavCard {
   standalone: true,
   imports: [CommonModule, HeaderComponent, FooterComponent]
 })
-
 export class DashboardComponent implements OnInit {
   navCards: NavCard[] = [
     {
       title: 'Scholen',
       description: 'Scholen beheren',
       route: '/schools',
-      icon: '𖠿',
+      icon: '🏫',
       roles: [UserRole.ADMIN]
     },
     {
       title: 'Gebruikers',
       description: 'Gebruikers beheren',
       route: '/users',
-      icon: '𐀪𐀪',
+      icon: '👥',
       roles: [UserRole.ADMIN]
     },
     {
       title: 'Doelen',
-      description: 'Leer- en ontwikkelingsdoelen',
+      description: 'Doelen bladeren en toewijzen',
+      route: '/goals',
+      icon: '🎯',
+      roles: [UserRole.ADMIN, UserRole.LEERONDERSTEUNER, UserRole.ZORGLEERKRACHT, UserRole.LEERKRACHT, UserRole.DIRECTEUR, UserRole.CLB, UserRole.SCHOOL]
+    },
+    {
+      title: 'Doelen Importeren',
+      description: 'Overheidsdoelen importeren',
       route: '/goals/import',
-      icon: '𖣠',
+      icon: '📋',
       roles: [UserRole.ADMIN]
     },
     {
-      title: 'Leerlingen',
-      description: 'Inschrijven en beheren',
+      title: 'Kinderen',
+      description: 'Kinderen inschrijven en beheren',
       route: '/children',
-      icon: '𐦂𖨆𐀪𖠋',
+      icon: '👶',
       roles: [UserRole.ADMIN, UserRole.LEERONDERSTEUNER, UserRole.ZORGLEERKRACHT, UserRole.LEERKRACHT]
     },
     {
       title: 'Zoeken',
-      description: 'Leerlingen opzoeken',
+      description: 'Kinderen zoeken',
       route: '/children/search',
-      icon: '☦',
+      icon: '🔍',
       roles: [UserRole.ADMIN, UserRole.LEERONDERSTEUNER, UserRole.ZORGLEERKRACHT, UserRole.LEERKRACHT, UserRole.DIRECTEUR, UserRole.CLB, UserRole.SCHOOL]
     },
     {
-      title: 'Samenvatting',
-      description: 'Verslagen en Rapporten genereren',
+      title: 'Rapporten',
+      description: 'Rapporten genereren',
       route: '/reports',
-      icon: '🖊',
+      icon: '📊',
       roles: [UserRole.ADMIN, UserRole.LEERONDERSTEUNER, UserRole.ZORGLEERKRACHT, UserRole.LEERKRACHT, UserRole.DIRECTEUR, UserRole.CLB, UserRole.SCHOOL]
     },
     {
-      title: 'Audit',
-      description: 'Logs bekijken',
+      title: 'Audit Logs',
+      description: 'Audit logs bekijken',
       route: '/audit',
-      icon: '🗐',
+      icon: '📝',
       roles: [UserRole.ADMIN]
     },
     {
       title: 'Contact',
-      description: 'Contacteer de beheerder',
+      description: 'Contactgegevens beheerder',
       route: '/contact',
-      icon: '📎',
+      icon: '📞',
       roles: [UserRole.LEERONDERSTEUNER, UserRole.ZORGLEERKRACHT, UserRole.LEERKRACHT, UserRole.DIRECTEUR, UserRole.CLB, UserRole.SCHOOL]
     }
   ];
@@ -96,7 +102,7 @@ export class DashboardComponent implements OnInit {
       return;
     }
 
-    this.visibleCards = this.navCards.filter(card =>
+    this.visibleCards = this.navCards.filter(card => 
       card.roles.includes(currentUser.role as UserRole)
     );
   }

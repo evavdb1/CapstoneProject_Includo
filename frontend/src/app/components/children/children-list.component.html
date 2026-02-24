@@ -2,9 +2,9 @@
 
 <div class="children-container">
   <div class="page-header">
-    <h2>Leerlingen</h2>
+    <h2>Kinderen</h2>
     <button *ngIf="canModify()" class="btn-primary" (click)="createChild()">
-      + Nieuwe leerling
+      + Nieuw Kind
     </button>
   </div>
 
@@ -25,7 +25,7 @@
           [(ngModel)]="showActiveOnly"
           (ngModelChange)="onFilterChange()"
         />
-        Alleen actieve leerlingen
+        Alleen actieve kinderen
       </label>
     </div>
   </div>
@@ -51,7 +51,7 @@
       <tbody>
         <tr *ngFor="let child of filteredChildren">
           <td>{{ child.childId }}</td>
-          <td>{{ child.firstName }} {{ child.lastName }}</td>
+          <td>{{ child.fullName || (child.firstName + ' ' + child.lastName) }}</td>
           <td>{{ child.dateOfBirth }}</td>
           <td>{{ child.school.name }}</td>
           <td>{{ child.leerjaar || '-' }}</td>
@@ -67,14 +67,12 @@
           </td>
           <td class="actions">
             <button class="btn-small" (click)="viewChild(child.id)">Bekijk</button>
-            <button class="btn-small" (click)="viewGoals(child.id)">Doelen</button>
-            <button class="btn-small" (click)="viewEvaluations(child.id)">Evaluaties</button>
             <button *ngIf="canModify()" class="btn-small" (click)="editChild(child.id)">Wijzig</button>
             <button *ngIf="canModify()" class="btn-small btn-danger" (click)="deleteChild(child)">Verwijder</button>
           </td>
         </tr>
         <tr *ngIf="filteredChildren.length === 0">
-          <td colspan="8" class="no-results">Geen leerlingen gevonden</td>
+          <td colspan="8" class="no-results">Geen kinderen gevonden</td>
         </tr>
       </tbody>
     </table>

@@ -1,125 +1,37 @@
 <app-header></app-header>
 
-<div class="detail-container">
-  <div class="detail-header">
-    <button class="btn-back" (click)="backToList()">← Terug naar lijst</button>
-    <button *ngIf="canModify()" class="btn-primary" (click)="editChild()">Wijzig Gegevens</button>
+<div class="container">
+
+  <div *ngIf="loading" class="loading">Laden...</div>
+  <div *ngIf="error" class="error">{{ error }}</div>
+
+  <div *ngIf="child">
+
+    <!-- Page title -->
+    <h2>{{ child.firstName }} {{ child.lastName }}</h2>
+
+    <!-- Action buttons -->
+    <div class="actions">
+      <button class="btn btn-primary" (click)="editChild()" *ngIf="canModify()">Bewerken</button>
+      <button class="btn btn-primary" (click)="viewIacDocument()">IAC Document</button>
+      <button class="btn btn-secondary" (click)="backToList()">Terug naar lijst</button>
+    </div>
+
+    <!-- Tab navigation -->
+    <nav class="tabs">
+      <a routerLink="overview" routerLinkActive="active">Overzicht</a>
+      <a routerLink="goals" routerLinkActive="active">Doelen</a>
+      <a routerLink="evaluations" routerLinkActive="active">Evaluaties</a>
+      <a routerLink="reports" routerLinkActive="active">Rapporten</a>
+    </nav>
+
+    <!-- Child routes render here -->
+    <div class="workspace">
+      <router-outlet [child]="child"></router-outlet>
+    </div>
+
   </div>
 
-  <div class="error" *ngIf="error">{{ error }}</div>
-  <div class="loading" *ngIf="loading">Laden...</div>
-
-  <div *ngIf="!loading && child" class="detail-content">
-    <div class="info-card">
-      <h2>{{ child.firstName }} {{ child.lastName }}</h2>
-      <div class="child-id">{{ child.childId }}</div>
-      
-      <div class="info-grid">
-        <div class="info-item">
-          <label>Geboortedatum</label>
-          <p>{{ child.dateOfBirth }} ({{ calculateAge(child.dateOfBirth) }} jaar)</p>
-        </div>
-
-        <div class="info-item">
-          <label>School</label>
-          <p>{{ child.school.name }}</p>
-        </div>
-
-        <div class="info-item">
-          <label>Leerjaar</label>
-          <p>{{ child.leerjaar || '-' }}</p>
-        </div>
-
-        <div class="info-item">
-          <label>Schooljaar</label>
-          <p>{{ child.schoolYear || '-' }}</p>
-        </div>
-
-        <div class="info-item">
-          <label>Inschrijvingsdatum</label>
-          <p>{{ child.enrollmentDate }}</p>
-        </div>
-
-        <div class="info-item">
-          <label>Status</label>
-          <p>
-            <span class="status-badge" [class.active]="child.active">
-              {{ child.active ? 'Actief' : 'Inactief' }}
-            </span>
-          </p>
-        </div>
-      </div>
-
-      <div class="info-section" *ngIf="child.parentGuardianName || child.parentGuardianEmail">
-        <h3>Ouder/Voogd</h3>
-        <div class="info-grid">
-          <div class="info-item" *ngIf="child.parentGuardianName">
-            <label>Naam</label>
-            <p>{{ child.parentGuardianName }}</p>
-          </div>
-          <div class="info-item" *ngIf="child.parentGuardianEmail">
-            <label>Email</label>
-            <p><a href="mailto:{{ child.parentGuardianEmail }}">{{ child.parentGuardianEmail }}</a></p>
-          </div>
-        </div>
-      </div>
-
-      <div class="info-section">
-        <h3>IAC Document</h3>
-        <div class="iac-status">
-          <span class="iac-badge" [class.has-iac]="child.hasIacDocument">
-            {{ child.hasIacDocument ? '✓' : '✗' }}
-          </span>
-          <span>{{ child.hasIacDocument ? 'IAC document aanwezig' : 'Geen IAC document' }}</span>
-          <button *ngIf="child.hasIacDocument" class="btn-small" (click)="viewIacDocument()">
-            Bekijk Document
-          </button>
-        </div>
-        <div class="info-item" *ngIf="child.iacReceivedDate">
-          <label>Ontvangst Datum</label>
-          <p>{{ child.iacReceivedDate }}</p>
-        </div>
-      </div>
-
-      <div class="info-section" *ngIf="child.notes">
-        <h3>Notities</h3>
-        <p class="notes">{{ child.notes }}</p>
-      </div>
-    </div>
-
-    <div class="stats-card">
-      <h3>Doelen Overzicht</h3>
-      <div class="stats-grid">
-        <div class="stat-item">
-          <div class="stat-number">{{ goalStats.total }}</div>
-          <div class="stat-label">Totaal Doelen</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-number">{{ goalStats.notStarted }}</div>
-          <div class="stat-label">Nog te Starten</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-number">{{ goalStats.inProgress }}</div>
-          <div class="stat-label">Bezig</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-number">{{ goalStats.achieved }}</div>
-          <div class="stat-label">Bereikt</div>
-        </div>
-      </div>
-      <button class="btn-primary btn-full" (click)="viewGoals()">
-        Bekijk Doelen
-      </button>
-    </div>
-
-    <div class="actions-card">
-      <h3>Evaluaties</h3>
-      <p>Bekijk alle evaluaties en groei voor deze leerling</p>
-      <button class="btn-primary btn-full" (click)="viewEvaluations()">
-        Bekijk Evaluaties
-      </button>
-    </div>
-  </div>
 </div>
 
 <app-footer></app-footer>

@@ -23,7 +23,9 @@ public class ChildMapper {
         response.setChildId(child.getChildId());
         response.setFirstName(child.getFirstName());
         response.setLastName(child.getLastName());
+        response.setFullName(child.getFullName());
         response.setDateOfBirth(child.getDateOfBirth());
+        response.setAge(calculateAge(child.getDateOfBirth()));
         response.setEnrollmentDate(child.getEnrollmentDate());
         response.setLeerjaar(child.getLeerjaar());
         response.setSchoolYear(child.getSchoolYear());

@@ -1,0 +1,44 @@
+<div class="overview-container" *ngIf="child">
+
+  <h3>Overzicht</h3>
+
+  <div class="overview-grid">
+
+    <div class="overview-item">
+      <label>Naam</label>
+      <div>{{ child.firstName }} {{ child.lastName }}</div>
+    </div>
+
+    <div class="overview-item">
+      <label>Geboortedatum</label>
+      <div>{{ child.dateOfBirth }} ({{ calculateAge(child.dateOfBirth) }} jaar)</div>
+    </div>
+
+    <div class="overview-item">
+      <label>School</label>
+      <div>{{ child.school?.name }}</div>
+    </div>
+
+    <div class="overview-item">
+      <label>Leerjaar</label>
+      <div>{{ child.leerjaar || '-' }}</div>
+    </div>
+
+    <div class="overview-item">
+      <label>Schooljaar</label>
+      <div>{{ child.schoolYear || '-' }}</div>
+    </div>
+
+    <div class="overview-item">
+      <label>IAC Document</label>
+      <div>{{ child.hasIacDocument ? 'Aanwezig' : 'Niet aanwezig' }}</div>
+    </div>
+
+    <div class="overview-item">
+      <label>Opmerkingen</label>
+      <div>{{ child.notes || '-' }}</div>
+    </div>
+
+  </div>
+
+</div>

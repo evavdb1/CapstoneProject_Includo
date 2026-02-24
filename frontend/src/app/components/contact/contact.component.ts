@@ -18,8 +18,8 @@ interface AdminContact {
 })
 export class ContactComponent implements OnInit {
   adminContact: AdminContact = {
-    name: 'Frontend Contact',
-    email: 'contact@includo.be',
+    name: 'Beheerder',
+    email: 'admin@school.be',
     phone: '+32 123 45 67 89'
   };
   
@@ -33,7 +33,7 @@ export class ContactComponent implements OnInit {
   }
 
   private loadAdminContact(): void {
-    this.apiService.get<AdminContact>('/admin/contact').subscribe({
+    this.apiService.get<AdminContact>('/config/admin-contact').subscribe({
       next: (contact) => {
         this.adminContact = contact;
         this.loading = false;

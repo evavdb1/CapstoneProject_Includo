@@ -3,8 +3,9 @@
 - rapporten en verslagen in grijstinten printen standaard en spaarstand, geen keuze
 - symbolen in dashboard (html)
 - alle files overlopen (back & front) --> markeren architecture
-- add button in header to navigate straight back to dashboard (call it Home), before uitloggen button
-- bij batch update schooljaar, alle doelen archiveren. mieuw schooljaar, nieuwe doelen?
+v add button in header to navigate straight back to dashboard (call it Home), before uitloggen button
+- bij batch update schooljaar, alle doelen archiveren. nieuw schooljaar, nieuwe doelen?
+- ORDER CARDS: LEERLINGEN DOELEN SAMENVATTING ZOEKEN CONTACT USERS SCHOLEN AUDIT
 
 ## BIG
 - Bij de ontw doelen de naam van leerling invoegen vooraan de zin...?

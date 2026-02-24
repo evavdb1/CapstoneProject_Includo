@@ -15,17 +15,19 @@ interface School {
 
 @Component({
   selector: 'app-child-form',
-  templateUrl: './child-form.component.html',
-  styleUrls: ['./child-form.component.css'],
   standalone: true,
-  imports: [CommonModule, FormsModule, HeaderComponent, FooterComponent]
+  imports: [CommonModule, FormsModule, HeaderComponent, FooterComponent],
+  templateUrl: './child-form.component.html',
+  styleUrls: ['./child-form.component.css']
 })
 export class ChildFormComponent implements OnInit {
+
   isEditMode = false;
   childId: number | null = null;
   loading = false;
   error = '';
-  
+
+  // Form model (always fully initialized)
   formData: ChildRequest = {
     firstName: '',
     lastName: '',
@@ -38,121 +40,134 @@ export class ChildFormComponent implements OnInit {
     iacReceivedDate: '',
     notes: ''
   };
-  
+
+  // IAC document state
   hasIacDocument = false;
   iacFile: File | null = null;
   removeIac = false;
-  
+
+  // School selection
   schools: School[] = [];
   userSchoolId: number | null = null;
   canSelectSchool = false;
-  
+
   constructor(
-    private apiService: ApiService,
-    private authService: AuthService,
+    private api: ApiService,
+    private auth: AuthService,
     private route: ActivatedRoute,
     private router: Router
   ) {}
 
   ngOnInit(): void {
-    const currentUser = this.authService.currentUserValue;
+
+    // Determine user permissions
+    const currentUser = this.auth.currentUserValue;
     if (currentUser) {
       this.userSchoolId = currentUser.schoolId || null;
-      this.canSelectSchool = this.authService.hasRole(['ADMIN', 'LEERONDERSTEUNER', 'CLB'] as any);
+      this.canSelectSchool = this.auth.hasRole(['ADMIN', 'LEERONDERSTEUNER', 'CLB'] as any);
     }
-    
 
+    // Determine edit mode
     const id = this.route.snapshot.paramMap.get('id');
     if (id && id !== 'new') {
       this.isEditMode = true;
-      this.childId = parseInt(id, 10);
+      this.childId = Number(id);
       this.loadChild();
     } else {
+      // Default school for non-admins
       if (this.userSchoolId && !this.canSelectSchool) {
         this.formData.schoolId = this.userSchoolId;
       }
     }
-    
+
+    // Load schools if needed
     if (this.canSelectSchool) {
       this.loadSchools();
     }
   }
 
   loadSchools(): void {
-    this.apiService.get<School[]>('/schools').subscribe({
-      next: (schools) => {
-        this.schools = schools;
-      },
-      error: (err) => {
-        console.error('Load schools error:', err);
-      }
+    this.api.get<School[]>('/schools').subscribe({
+      next: (schools) => this.schools = schools,
+      error: () => console.error('Load schools error')
     });
   }
 
+  // -----------------------------
+  // LOAD CHILD FOR EDIT MODE
+  // -----------------------------
   loadChild(): void {
     if (!this.childId) return;
-    
+
     this.loading = true;
-    this.apiService.get<Child>(`/children/${this.childId}`).subscribe({
+
+    this.api.get<Child>(`/children/${this.childId}`).subscribe({
       next: (child) => {
+
+        // Normalize values to avoid nulls in form
         this.formData = {
-          firstName: child.firstName,
-          lastName: child.lastName,
-          dateOfBirth: child.dateOfBirth,
-          schoolId: child.school.id,
-          leerjaar: child.leerjaar,
-          schoolYear: child.schoolYear,
-          parentGuardianName: child.parentGuardianName,
-          parentGuardianEmail: child.parentGuardianEmail,
-          iacReceivedDate: child.iacReceivedDate,
-          notes: child.notes
+          firstName: child.firstName || '',
+          lastName: child.lastName || '',
+          dateOfBirth: child.dateOfBirth || '',
+          schoolId: child.school?.id ?? child.schoolId ?? 0,
+          leerjaar: child.leerjaar ?? undefined,
+          schoolYear: child.schoolYear || '',
+          parentGuardianName: child.parentGuardianName || '',
+          parentGuardianEmail: child.parentGuardianEmail || '',
+          iacReceivedDate: child.iacReceivedDate || '',
+          notes: child.notes || ''
         };
-        this.hasIacDocument = child.hasIacDocument || false;
+
+        this.hasIacDocument = child.hasIacDocument ?? false;
+
         this.loading = false;
       },
-      error: (err) => {
-        this.error = 'Fout bij het laden van leerlinggegevens';
+      error: () => {
+        this.error = 'Fout bij het laden van kind gegevens';
         this.loading = false;
-        console.error('Load child error:', err);
       }
     });
   }
 
+  // -----------------------------
+  // IAC FILE HANDLING
+  // -----------------------------
   onFileSelected(event: any): void {
     const file = event.target.files[0];
-    if (file) {
-      if (file.type !== 'application/pdf') {
-        this.error = 'Alleen PDF bestanden zijn toegestaan';
-        return;
-      }
-      this.iacFile = file;
-      this.removeIac = false;
+    if (!file) return;
+
+    if (file.type !== 'application/pdf') {
+      this.error = 'Alleen PDF bestanden zijn toegestaan';
+      return;
     }
+
+    this.iacFile = file;
+    this.removeIac = false;
   }
 
   onRemoveIac(): void {
-    if (!confirm('Weet je zeker dat je het IAC document wil verwijderen?')) {
-      return;
-    }
+    if (!confirm('Weet je zeker dat je het IAC document wilt verwijderen?')) return;
+
     this.removeIac = true;
     this.iacFile = null;
     this.hasIacDocument = false;
   }
 
   viewIacDocument(): void {
-    if (!this.childId) return;
-    
-    window.open(`/api/children/${this.childId}/download-iac`, '_blank');
+    if (this.childId) {
+      window.open(`/api/children/${this.childId}/download-iac`, '_blank');
+    }
   }
 
+  // -----------------------------
+  // SUBMIT
+  // -----------------------------
   onSubmit(): void {
-    if (!this.validateForm()) {
-      return;
-    }
-    
+    if (!this.validateForm()) return;
+
     this.loading = true;
     this.error = '';
-    
+
     if (this.isEditMode && this.childId) {
       this.updateChild();
     } else {
@@ -161,7 +176,7 @@ export class ChildFormComponent implements OnInit {
   }
 
   createChild(): void {
-    this.apiService.post<Child>('/children', this.formData).subscribe({
+    this.api.post<Child>('/children', this.formData).subscribe({
       next: (child) => {
         if (this.iacFile) {
           this.uploadIacDocument(child.id);
@@ -169,31 +184,35 @@ export class ChildFormComponent implements OnInit {
           this.router.navigate(['/children', child.id]);
         }
       },
-      error: (err) => {
-        this.error = 'Fout bij het aanmaken van leerling';
+      error: () => {
+        this.error = 'Fout bij het aanmaken van kind';
         this.loading = false;
-        console.error('Create child error:', err);
       }
     });
   }
 
   updateChild(): void {
     if (!this.childId) return;
-    
-    this.apiService.put<Child>(`/children/${this.childId}`, this.formData).subscribe({
+
+    this.api.put(`/children/${this.childId}`, this.formData).subscribe({
       next: () => {
+
+        // Handle IAC changes
         if (this.removeIac) {
           this.deleteIacDocument();
-        } else if (this.iacFile) {
-          this.uploadIacDocument(this.childId!);
-        } else {
-          this.router.navigate(['/children', this.childId]);
+          return;
         }
+
+        if (this.iacFile) {
+          this.uploadIacDocument(this.childId!);
+          return;
+        }
+
+        this.router.navigate(['/children', this.childId]);
       },
-      error: (err) => {
-        this.error = 'Fout bij het wijzigen van leerling';
+      error: () => {
+        this.error = 'Fout bij het wijzigen van kind';
         this.loading = false;
-        console.error('Update child error:', err);
       }
     });
   }
@@ -203,58 +222,61 @@ export class ChildFormComponent implements OnInit {
       this.router.navigate(['/children', childId]);
       return;
     }
-    
-    const formData = new FormData();
-    formData.append('file', this.iacFile);
-    
-    this.apiService.post(`/children/${childId}/upload-iac`, formData).subscribe({
+
+    const fd = new FormData();
+    fd.append('file', this.iacFile);
+
+    this.api.post(`/children/${childId}/upload-iac`, fd).subscribe({
       next: () => {
+        this.hasIacDocument = true; // update local state
         this.router.navigate(['/children', childId]);
       },
-      error: (err) => {
-        this.error = 'Leerling aangemaakt, maar fout bij uploaden IAC document';
+      error: () => {
+        this.error = 'Kind gewijzigd, maar fout bij uploaden IAC document';
         this.loading = false;
-        console.error('Upload IAC error:', err);
       }
     });
   }
 
   deleteIacDocument(): void {
     if (!this.childId) return;
-    
-    this.apiService.delete(`/children/${this.childId}/iac-document`).subscribe({
+
+    this.api.delete(`/children/${this.childId}/iac-document`).subscribe({
       next: () => {
+        this.hasIacDocument = false;
         this.router.navigate(['/children', this.childId]);
       },
-      error: (err) => {
-        this.error = 'Leerling gewijzigd, maar fout bij verwijderen IAC document';
+      error: () => {
+        this.error = 'Kind gewijzigd, maar fout bij verwijderen IAC document';
         this.loading = false;
-        console.error('Delete IAC error:', err);
       }
     });
   }
 
+  // -----------------------------
+  // VALIDATION
+  // -----------------------------
   validateForm(): boolean {
     if (!this.formData.firstName || !this.formData.lastName) {
       this.error = 'Voor- en achternaam zijn verplicht';
       return false;
     }
-    
+
     if (!this.formData.dateOfBirth) {
       this.error = 'Geboortedatum is verplicht';
       return false;
     }
-    
+
     if (!this.formData.schoolId) {
       this.error = 'School is verplicht';
       return false;
     }
-    
+
     if (this.formData.leerjaar && (this.formData.leerjaar < 1 || this.formData.leerjaar > 6)) {
       this.error = 'Leerjaar moet tussen 1 en 6 zijn';
       return false;
     }
-    
+
     return true;
   }
 
