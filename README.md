@@ -1,6 +1,4 @@
 
-
-
 -------------------------------------------------------------------------------
 Opmerkingen mee te geven aan gebruikers:
   * officiële doelen beginnen met 'de leerling', de bijkomende doelen beginnen met ww (in enkelvoud)/naam llg
@@ -10,7 +8,7 @@ Opmerkingen mee te geven aan gebruikers:
     GroeiRapport is eind-van-het-jaar-rapport
   * Evaluaties gekoppeld aan het gekoppelde doel van de leerling, niet aan de leerling en niet aan een doel
   * Verschil Leerlingen en Zoeken:
-
+  * Verschillende rollen, flow & permissions per rol 
 --------------------------------------------------------------------------------
 ## FLOW admin
 - doelen aanwezig? importeren
