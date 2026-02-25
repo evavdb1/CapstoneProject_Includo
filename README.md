@@ -8,7 +8,8 @@ Opmerkingen mee te geven aan gebruikers:
     GroeiRapport is eind-van-het-jaar-rapport
   * Evaluaties gekoppeld aan het gekoppelde doel van de leerling, niet aan de leerling en niet aan een doel
   * Verschil Leerlingen en Zoeken:
-  * Verschillende rollen, flow & permissions per rol 
+  * Verschillende rollen, flow & permissions per rol
+  * soft delete ongedaan maken door admin...
 --------------------------------------------------------------------------------
 ## FLOW admin
 - doelen aanwezig? importeren
