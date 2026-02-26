@@ -2,34 +2,29 @@ import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
-import { HeaderComponent } from '../header/header.component';
-import { FooterComponent } from '../footer/footer.component';
 import { ApiService } from '../../services/api.service';
 import { AuthService } from '../../services/auth.service';
-import { Child } from '../../models/child.model';
+import { ChildSummary } from '../../models/child-summary.model';
 
 @Component({
   selector: 'app-children-list',
   templateUrl: './children-list.component.html',
   styleUrls: ['./children-list.component.css'],
   standalone: true,
-  imports: [CommonModule, FormsModule, HeaderComponent, FooterComponent]
+  imports: [CommonModule, FormsModule]
 })
 export class ChildrenListComponent implements OnInit {
-  children: Child[] = [];
-  filteredChildren: Child[] = [];
+  children: ChildSummary[] = [];
+  filteredChildren: ChildSummary[] = [];
   loading = true;
   error = '';
-  
-  // Filters
+
   searchTerm = '';
-  selectedSchoolId: number | null = null;
   showActiveOnly = true;
-  
-  // Current user school (for filtering)
+
   userSchoolId: number | null = null;
   isAdmin = false;
-  
+
   constructor(
     private apiService: ApiService,
     private authService: AuthService,
@@ -49,21 +44,14 @@ export class ChildrenListComponent implements OnInit {
   loadChildren(): void {
     this.loading = true;
     this.error = '';
-    
+
     this.apiService.get<any[]>('/children').subscribe({
       next: (summaries) => {
-        // Backend returns ChildSummaryDTO with fullName and schoolName
-        // Transform to match Child interface expected by template
-        this.children = summaries.map(summary => ({
-          ...summary,
-          firstName: summary.fullName?.split(' ')[0] || '',
-          lastName: summary.fullName?.split(' ').slice(1).join(' ') || '',
-          school: { id: summary.schoolId || 0, name: summary.schoolName || '' },
-          active: true // ChildSummaryDTO doesn't include active status
-        }));
+        this.children = summaries;
+
         this.applyFilters();
         this.loading = false;
-        this.cdr.detectChanges(); // Force Angular to update view
+        this.cdr.detectChanges();
       },
       error: (err) => {
         this.error = 'Fout bij het laden van kinderen';
@@ -76,18 +64,17 @@ export class ChildrenListComponent implements OnInit {
 
   applyFilters(): void {
     this.filteredChildren = this.children.filter(child => {
-      // Search filter
-      const searchMatch = !this.searchTerm || 
-        child.firstName.toLowerCase().includes(this.searchTerm.toLowerCase()) ||
-        child.lastName.toLowerCase().includes(this.searchTerm.toLowerCase()) ||
+      const searchMatch =
+        !this.searchTerm ||
+        child.fullName.toLowerCase().includes(this.searchTerm.toLowerCase()) ||
         (child.childId || '').toLowerCase().includes(this.searchTerm.toLowerCase());
-      
-      // School filter (only if user has school restriction)
-      const schoolMatch = !this.userSchoolId || child.school.id === this.userSchoolId;
-      
-      // Active filter
-      const activeMatch = !this.showActiveOnly || child.active;
-      
+
+      const schoolMatch =
+        !this.userSchoolId || child.schoolId === this.userSchoolId;
+
+      const activeMatch =
+        !this.showActiveOnly || true;
+
       return searchMatch && schoolMatch && activeMatch;
     });
   }
@@ -100,43 +87,8 @@ export class ChildrenListComponent implements OnInit {
     this.applyFilters();
   }
 
+  // ⭐ Clean navigation to detail page
   viewChild(id: number): void {
     this.router.navigate(['/children', id]);
-  }
-
-  viewGoals(id: number): void {
-    this.router.navigate(['/children', id, 'goals']);
-  }
-
-  viewEvaluations(id: number): void {
-    this.router.navigate(['/children', id, 'evaluations']);
-  }
-
-  editChild(id: number): void {
-    this.router.navigate(['/children', id, 'edit']);
-  }
-
-  createChild(): void {
-    this.router.navigate(['/children/new']);
-  }
-
-  deleteChild(child: Child): void {
-    if (!confirm(`Weet je zeker dat je ${child.firstName} ${child.lastName} wilt verwijderen?`)) {
-      return;
-    }
-    
-    this.apiService.delete(`/children/${child.id}`).subscribe({
-      next: () => {
-        this.loadChildren();
-      },
-      error: (err) => {
-        this.error = 'Fout bij het verwijderen';
-        console.error('Delete child error:', err);
-      }
-    });
-  }
-
-  canModify(): boolean {
-    return this.authService.canModify();
   }
 }

@@ -208,6 +208,7 @@ public class ChildService {
         }
     }
 
+
     /**
      * Get children by school (for ADMIN/LEERONDERSTEUNER/CLB)
      */
@@ -324,8 +325,9 @@ public class ChildService {
      */
     public void batchUpdateSchoolYear(List<Long> childIds, String newSchoolYear, User currentUser) {
         if (!currentUser.getRole().name().equals("ADMIN") &&
-                !currentUser.getRole().name().equals("ZORGLEERKRACHT")) {
-            throw new BusinessRuleException("Only admin and zorgleerkracht can batch update");
+                !currentUser.getRole().name().equals("LEERONDERSTEUNER") &&
+                !currentUser.getRole().name().equals("DIRECTEUR")) {
+            throw new BusinessRuleException("No permission to batch update");
         }
 
         for (Long childId : childIds) {
@@ -346,8 +348,9 @@ public class ChildService {
      */
     public void batchUpdateLeerjaar(List<Long> childIds, int newLeerjaar, User currentUser) {
         if (!currentUser.getRole().name().equals("ADMIN") &&
-                !currentUser.getRole().name().equals("ZORGLEERKRACHT")) {
-            throw new BusinessRuleException("Only admin and zorgleerkracht can batch update");
+                !currentUser.getRole().name().equals("LEERONDERSTEUNER") &&
+                !currentUser.getRole().name().equals("DIRECTEUR")) {
+            throw new BusinessRuleException("No permission to batch update");
         }
 
         for (Long childId : childIds) {

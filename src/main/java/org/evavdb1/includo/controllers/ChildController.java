@@ -287,10 +287,10 @@ public class ChildController {
      * PATCH /api/children/batch/school-year
      *
      * Request body: {"childIds": [1,2,3], "schoolYear": "2024-2025"}
-     * Permissions: ADMIN, ZORGLEERKRACHT
+     * Permissions: ('ADMIN', 'LEERONDERSTEUNER', 'DIRECTEUR')
      */
     @PatchMapping("/batch/school-year")
-    @PreAuthorize("hasAnyRole('ADMIN', 'ZORGLEERKRACHT')")
+    @PreAuthorize("hasAnyRole('ADMIN', 'LEERONDERSTEUNER', 'DIRECTEUR')")
     public ResponseEntity<Void> batchUpdateSchoolYear(
             @RequestBody BatchUpdateSchoolYearRequest request) {
 
@@ -310,10 +310,10 @@ public class ChildController {
      * PATCH /api/children/batch/grade
      *
      * Request body: {"childIds": [1,2,3], "grade": "3de leerjaar"}
-     * Permissions: ADMIN, ZORGLEERKRACHT
+     * Permissions: ('ADMIN', 'LEERONDERSTEUNER', 'DIRECTEUR')
      */
     @PatchMapping("/batch/grade")
-    @PreAuthorize("hasAnyRole('ADMIN', 'ZORGLEERKRACHT')")
+    @PreAuthorize("hasAnyRole('ADMIN', 'LEERONDERSTEUNER', 'DIRECTEUR')")
     public ResponseEntity<Void> batchUpdateLeerjaar(
             @RequestBody BatchUpdateGradeRequest request) {
 

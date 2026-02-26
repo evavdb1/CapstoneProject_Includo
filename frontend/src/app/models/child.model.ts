@@ -10,18 +10,15 @@ export interface Child {
     id: number;
     name: string;
   };
-  schoolId: number;
-  schoolName: string;
+  enrollmentDate: string;
   leerjaar?: number;
   schoolYear?: string;
-  enrollmentDate: string;
+  iacReceivedDate?: string;
   parentGuardianName?: string;
   parentGuardianEmail?: string;
-  iacReceivedDate?: string;
-  iacDocumentPath?: string;
-  hasIacDocument?: boolean;
-  active: boolean;
-  notes?: string;
+  notes: string;
+  active: boolean; 
+  hasIacDocument: boolean;
 }
 
 export interface ChildRequest {
@@ -30,9 +27,11 @@ export interface ChildRequest {
   dateOfBirth: string;
   schoolId: number;
   leerjaar?: number;
-  schoolYear?: string;
-  parentGuardianName?: string;
-  parentGuardianEmail?: string;
-  iacReceivedDate?: string;
-  notes?: string; 
+  schoolYear: string;
+  parentGuardianName: string;
+  parentGuardianEmail: string;
+  iacReceivedDate: string;
+  notes: string; 
 }
+
+export type ChildResponse = Child;

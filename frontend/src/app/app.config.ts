@@ -1,29 +1,21 @@
 import { ApplicationConfig, inject } from '@angular/core';
-import { provideRouter } from '@angular/router';
+import { provideRouter, withInMemoryScrolling, withRouterConfig } from '@angular/router';
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
-
 import { routes } from './app.routes';
-import { AuthService } from './services/auth.service';
+import { authInterceptor } from './interceptors/auth.interceptor';
 
 export const appConfig: ApplicationConfig = {
+
   providers: [
-    provideRouter(routes),
+    provideRouter(
+      routes, 
+      withInMemoryScrolling({ scrollPositionRestoration: 'top' }),
+      withRouterConfig({ onSameUrlNavigation: 'reload' })
+      ),
+
     provideHttpClient(
       withInterceptors([
-        (req, next) => {
-          const authService = inject(AuthService);
-          const token = authService.getToken();
-
-          if (token) {
-            req = req.clone({
-              setHeaders: {
-                Authorization: `Bearer ${token}`
-              }
-            });
-          }
-
-          return next(req);
-        }
+        authInterceptor
       ])
     )
   ]

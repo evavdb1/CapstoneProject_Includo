@@ -1,59 +1,50 @@
-<app-header></app-header>
-
 <div class="children-container">
+
+  <!-- Header -->
   <div class="page-header">
     <h2>Kinderen</h2>
-    <button *ngIf="canModify()" class="btn-primary" (click)="createChild()">
-      + Nieuw Kind
-    </button>
   </div>
 
+  <!-- Filters -->
   <div class="filters-section">
     <div class="search-box">
-      <input
-        type="text"
-        placeholder="Zoek op naam of ID..."
-        [(ngModel)]="searchTerm"
-        (ngModelChange)="onSearchChange()"
-      />
+      <input type="text" placeholder="Zoek op naam of ID..." [(ngModel)]="searchTerm"
+        (ngModelChange)="onSearchChange()" />
     </div>
-    
+
     <div class="filter-checkbox">
       <label>
-        <input
-          type="checkbox"
-          [(ngModel)]="showActiveOnly"
-          (ngModelChange)="onFilterChange()"
-        />
+        <input type="checkbox" [(ngModel)]="showActiveOnly" (ngModelChange)="onFilterChange()" />
         Alleen actieve kinderen
       </label>
     </div>
   </div>
 
+  <!-- Error -->
   <div class="error" *ngIf="error">{{ error }}</div>
 
+  <!-- Loading -->
   <div class="loading" *ngIf="loading">Laden...</div>
 
+  <!-- Table -->
   <div class="children-table" *ngIf="!loading">
     <table>
       <thead>
         <tr>
           <th>ID</th>
           <th>Naam</th>
-          <th>Geboortedatum</th>
           <th>School</th>
           <th>Leerjaar</th>
           <th>IAC</th>
           <th>Status</th>
-          <th>Acties</th>
         </tr>
       </thead>
+
       <tbody>
-        <tr *ngFor="let child of filteredChildren">
+        <tr *ngFor="let child of filteredChildren" (click)="viewChild(child.id)" class="clickable-row">
           <td>{{ child.childId }}</td>
-          <td>{{ child.fullName || (child.firstName + ' ' + child.lastName) }}</td>
-          <td>{{ child.dateOfBirth }}</td>
-          <td>{{ child.school.name }}</td>
+          <td>{{ child.fullName }}</td>
+          <td>{{ child.schoolName }}</td>
           <td>{{ child.leerjaar || '-' }}</td>
           <td>
             <span class="iac-badge" [class.has-iac]="child.hasIacDocument">
@@ -61,22 +52,16 @@
             </span>
           </td>
           <td>
-            <span class="status-badge" [class.active]="child.active">
-              {{ child.active ? 'Actief' : 'Inactief' }}
-            </span>
+            <span class="status-badge active">Actief</span>
           </td>
-          <td class="actions">
-            <button class="btn-small" (click)="viewChild(child.id)">Bekijk</button>
-            <button *ngIf="canModify()" class="btn-small" (click)="editChild(child.id)">Wijzig</button>
-            <button *ngIf="canModify()" class="btn-small btn-danger" (click)="deleteChild(child)">Verwijder</button>
-          </td>
+
         </tr>
+
         <tr *ngIf="filteredChildren.length === 0">
-          <td colspan="8" class="no-results">Geen kinderen gevonden</td>
+          <td colspan="6" class="no-results">Geen kinderen gevonden</td>
         </tr>
       </tbody>
     </table>
   </div>
-</div>
 
-<app-footer></app-footer>
+</div>

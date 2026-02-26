@@ -1,6 +1,5 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { HeaderComponent } from '../header/header.component';
 import { ApiService } from '../../services/api.service';
 
 interface AdminContact {
@@ -14,7 +13,7 @@ interface AdminContact {
   templateUrl: './contact.component.html',
   styleUrls: ['./contact.component.css'],
   standalone: true,
-  imports: [CommonModule, HeaderComponent]
+  imports: [CommonModule]
 })
 export class ContactComponent implements OnInit {
   adminContact: AdminContact = {

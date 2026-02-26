@@ -4,6 +4,11 @@ remove all
 using custom css!
 ****************
 
+Loose ends to revisit tomorrow:
+
+"Bekijk Evaluaties" auto-expand the correct goal section (query param was added but not tested fully)
+Error message behavior in evaluations form edge cases
+
 
 * Advanced Search Component (needed?)
 Multi-filter search interface

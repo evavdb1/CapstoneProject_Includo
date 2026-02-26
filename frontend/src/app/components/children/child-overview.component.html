@@ -1,44 +1,56 @@
 <div class="overview-container" *ngIf="child">
 
-  <h3>Overzicht</h3>
-
-  <div class="overview-grid">
-
-    <div class="overview-item">
-      <label>Naam</label>
-      <div>{{ child.firstName }} {{ child.lastName }}</div>
+  <div class="section">
+    <div class="section-title">Identiteit</div>
+    <div class="section-grid">
+      <div class="field"><label>ID</label><span>{{ child.childId }}</span></div>
+      <div class="field"><label>Naam</label><span>{{ child.firstName }} {{ child.lastName }}</span></div>
+      <div class="field"><label>Geboortedatum</label><span>{{ child.dateOfBirth }} ({{ calculateAge(child.dateOfBirth) }} jaar)</span></div>
+      <div class="field">
+        <label>Status</label>
+        <span class="badge" [class.active]="child.active" [class.inactive]="!child.active">
+          {{ child.active ? 'Actief' : 'Inactief' }}
+        </span>
+      </div>
     </div>
+  </div>
 
-    <div class="overview-item">
-      <label>Geboortedatum</label>
-      <div>{{ child.dateOfBirth }} ({{ calculateAge(child.dateOfBirth) }} jaar)</div>
+  <div class="section">
+    <div class="section-title">School</div>
+    <div class="section-grid">
+      <div class="field"><label>School</label><span>{{ child.school.name }}</span></div>
+      <div class="field"><label>Leerjaar</label><span>{{ child.leerjaar || '-' }}</span></div>
+      <div class="field"><label>Schooljaar</label><span>{{ child.schoolYear || '-' }}</span></div>
+      <div class="field"><label>Inschrijvingsdatum</label><span>{{ child.enrollmentDate || '-' }}</span></div>
     </div>
+  </div>
 
-    <div class="overview-item">
-      <label>School</label>
-      <div>{{ child.school?.name }}</div>
+  <div class="section">
+    <div class="section-title">Ouder / Voogd</div>
+    <div class="section-grid">
+      <div class="field"><label>Naam</label><span>{{ child.parentGuardianName || '-' }}</span></div>
+      <div class="field"><label>Email</label><span>{{ child.parentGuardianEmail || '-' }}</span></div>
     </div>
+  </div>
 
-    <div class="overview-item">
-      <label>Leerjaar</label>
-      <div>{{ child.leerjaar || '-' }}</div>
+  <div class="section">
+    <div class="section-title">IAC</div>
+    <div class="section-grid">
+      <div class="field"><label>Ontvangstdatum</label><span>{{ child.iacReceivedDate || '-' }}</span></div>
+      <div class="field">
+        <label>Document</label>
+        <span *ngIf="child.hasIacDocument">
+          Aanwezig &nbsp;
+          <button class="btn-small" (click)="downloadIac()">Download</button>
+        </span>
+        <span *ngIf="!child.hasIacDocument">Niet aanwezig</span>
+      </div>
     </div>
+  </div>
 
-    <div class="overview-item">
-      <label>Schooljaar</label>
-      <div>{{ child.schoolYear || '-' }}</div>
-    </div>
-
-    <div class="overview-item">
-      <label>IAC Document</label>
-      <div>{{ child.hasIacDocument ? 'Aanwezig' : 'Niet aanwezig' }}</div>
-    </div>
-
-    <div class="overview-item">
-      <label>Opmerkingen</label>
-      <div>{{ child.notes || '-' }}</div>
-    </div>
-
+  <div class="section" *ngIf="child.notes">
+    <div class="section-title">Opmerkingen</div>
+    <div class="notes">{{ child.notes }}</div>
   </div>
 
 </div>

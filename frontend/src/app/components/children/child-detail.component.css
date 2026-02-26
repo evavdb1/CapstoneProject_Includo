@@ -237,6 +237,40 @@
   background: #e0e0e0;
 }
 
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.actions button {
+  margin-left: 0.5rem;
+}
+
+.tabs {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.tabs a {
+  text-decoration: none;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  color: #333;
+}
+
+.tabs a.active {
+  background-color: #007bff;
+  color: white;
+}
+
+.workspace {
+  margin-top: 1rem;
+}
+
+
 @media (max-width: 768px) {
   .detail-container {
     padding: 1rem;

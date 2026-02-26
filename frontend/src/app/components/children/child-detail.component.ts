@@ -1,28 +1,20 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ActivatedRoute } from '@angular/router';
-import { ApiService } from '../../services/api.service';
-import { Child } from '../../models/child.model';
-import { ChildReportsComponent } from '../children/child-reports.component';
-import { ChildEvaluationsComponent } from '../children/child-evaluations.component';
-import { ChildGoalsComponent } from '../children/child-goal.component';
-import { ChildOverviewComponent } from '../children/child-overview.component';
-import { HeaderComponent } from '../header/header.component';
-import { FooterComponent } from '../footer/footer.component';
+import { ActivatedRoute, Router } from '@angular/router';
 import { RouterModule } from '@angular/router';
+
+import { Child, ChildResponse } from '../../models/child.model';
+import { ChildService } from '../../services/child.service';
+import { ChildStateService } from '../../services/child-state.service';
+import { ApiService } from '../../services/api.service';
 
 @Component({
   selector: 'app-child-detail',
   standalone: true,
-  imports: [CommonModule, 
-            HeaderComponent, 
-            FooterComponent, 
-            RouterModule, 
-            ChildOverviewComponent, 
-            ChildGoalsComponent, 
-            ChildEvaluationsComponent, 
-            ChildReportsComponent
-          ],
+  imports: [
+    CommonModule,
+    RouterModule
+  ],
   templateUrl: './child-detail.component.html',
   styleUrls: ['./child-detail.component.css']
 })
@@ -31,35 +23,75 @@ export class ChildDetailComponent implements OnInit {
   child: Child | null = null;
   loading = true;
   error = '';
-  childId!: number;
 
   constructor(
     private route: ActivatedRoute,
-    private api: ApiService
-  ) {}
+    private router: Router,
+    private childService: ChildService,
+    private apiService: ApiService,
+    private childState: ChildStateService,
+    private cdr: ChangeDetectorRef
+  ) { }
 
   ngOnInit(): void {
-    this.childId = Number(this.route.snapshot.paramMap.get('id'));
-    this.loadChild();
+    this.route.paramMap.subscribe(params => {
+      const id = Number(params.get('id'));
+
+      if (!id || isNaN(id)) {
+        this.error = 'Ongeldig kind-ID';
+        this.loading = false;
+        return;
+      }
+
+      this.loadChild(id);
+    });
   }
 
-  private loadChild(): void {
+  private loadChild(id: number): void {
     this.loading = true;
+    this.error = '';
 
-    this.api.get<Child>(`/children/${this.childId}`).subscribe({
-      next: (response) => {
-        this.child = {
-          ...response,
-          school: response.school || {
-            id: response.schoolId || 0,
-            name: response.schoolName || ''
-          }
-        };
+    this.childService.getChild(id).subscribe({
+
+      next: (child: ChildResponse) => {
+        console.log('child received:', child);
+        this.child = child;
+        this.childState.child = child;
         this.loading = false;
+        this.cdr.detectChanges();
+        console.log('loading set to false, child:', this.child);
       },
-      error: () => {
-        this.error = 'Fout bij het laden van kind gegevens';
+      error: (err: any) => {
+        console.error('Error loading child', err);
+        this.error = 'Kon kind niet laden';
         this.loading = false;
+        this.cdr.detectChanges();
+      }
+    });
+  }
+
+  editChild(): void {
+    if (!this.child) return;
+    this.router.navigate(['edit'], { relativeTo: this.route });
+  }
+
+  deleteChild(): void {
+    if (!this.child) return;
+
+    const confirmed = confirm(
+      `Weet je zeker dat je ${this.child.firstName} ${this.child.lastName} wilt verwijderen?`
+    );
+
+    if (!confirmed) return;
+
+    // ⭐ Use ApiService for deletion
+    this.apiService.delete(`/children/${this.child.id}`).subscribe({
+      next: () => {
+        this.router.navigate(['/children']);
+      },
+      error: (err: any) => {
+        console.error('Delete failed', err);
+        this.error = 'Kon kind niet verwijderen';
       }
     });
   }

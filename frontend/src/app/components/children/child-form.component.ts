@@ -1,12 +1,11 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
-import { HeaderComponent } from '../header/header.component';
-import { FooterComponent } from '../footer/footer.component';
 import { ApiService } from '../../services/api.service';
 import { AuthService } from '../../services/auth.service';
 import { Child, ChildRequest } from '../../models/child.model';
+import { ChildStateService } from '../../services/child-state.service';
 
 interface School {
   id: number;
@@ -16,7 +15,7 @@ interface School {
 @Component({
   selector: 'app-child-form',
   standalone: true,
-  imports: [CommonModule, FormsModule, HeaderComponent, FooterComponent],
+  imports: [CommonModule, FormsModule],
   templateUrl: './child-form.component.html',
   styleUrls: ['./child-form.component.css']
 })
@@ -33,7 +32,7 @@ export class ChildFormComponent implements OnInit {
     lastName: '',
     dateOfBirth: '',
     schoolId: 0,
-    leerjaar: undefined,
+    leerjaar: 0,
     schoolYear: '',
     parentGuardianName: '',
     parentGuardianEmail: '',
@@ -55,8 +54,10 @@ export class ChildFormComponent implements OnInit {
     private api: ApiService,
     private auth: AuthService,
     private route: ActivatedRoute,
-    private router: Router
-  ) {}
+    private router: Router,
+    private cdr: ChangeDetectorRef,
+    private childState: ChildStateService
+  ) { }
 
   ngOnInit(): void {
 
@@ -68,7 +69,9 @@ export class ChildFormComponent implements OnInit {
     }
 
     // Determine edit mode
-    const id = this.route.snapshot.paramMap.get('id');
+    const id = this.route.snapshot.paramMap.get('id')
+      || this.route.snapshot.parent?.paramMap.get('id');
+
     if (id && id !== 'new') {
       this.isEditMode = true;
       this.childId = Number(id);
@@ -106,11 +109,11 @@ export class ChildFormComponent implements OnInit {
 
         // Normalize values to avoid nulls in form
         this.formData = {
-          firstName: child.firstName || '',
-          lastName: child.lastName || '',
-          dateOfBirth: child.dateOfBirth || '',
-          schoolId: child.school?.id ?? child.schoolId ?? 0,
-          leerjaar: child.leerjaar ?? undefined,
+          firstName: child.firstName,
+          lastName: child.lastName,
+          dateOfBirth: child.dateOfBirth,
+          schoolId: child.school.id,
+          leerjaar: child.leerjaar ?? 0,
           schoolYear: child.schoolYear || '',
           parentGuardianName: child.parentGuardianName || '',
           parentGuardianEmail: child.parentGuardianEmail || '',
@@ -121,6 +124,7 @@ export class ChildFormComponent implements OnInit {
         this.hasIacDocument = child.hasIacDocument ?? false;
 
         this.loading = false;
+        this.cdr.detectChanges();
       },
       error: () => {
         this.error = 'Fout bij het laden van kind gegevens';
@@ -154,9 +158,14 @@ export class ChildFormComponent implements OnInit {
   }
 
   viewIacDocument(): void {
-    if (this.childId) {
-      window.open(`/api/children/${this.childId}/download-iac`, '_blank');
-    }
+    if (!this.childId) return;
+    this.api.getFile(`/children/${this.childId}/download-iac`).subscribe({
+      next: (blob) => {
+        const url = URL.createObjectURL(blob);
+        window.open(url, '_blank');
+      },
+      error: () => this.error = 'Kon IAC document niet laden'
+    });
   }
 
   // -----------------------------
@@ -194,19 +203,12 @@ export class ChildFormComponent implements OnInit {
   updateChild(): void {
     if (!this.childId) return;
 
-    this.api.put(`/children/${this.childId}`, this.formData).subscribe({
-      next: () => {
+    this.api.put<Child>(`/children/${this.childId}`, this.formData).subscribe({
+      next: (updatedChild) => {
+        this.childState.child = updatedChild;  // update state immediately
 
-        // Handle IAC changes
-        if (this.removeIac) {
-          this.deleteIacDocument();
-          return;
-        }
-
-        if (this.iacFile) {
-          this.uploadIacDocument(this.childId!);
-          return;
-        }
+        if (this.removeIac) { this.deleteIacDocument(); return; }
+        if (this.iacFile) { this.uploadIacDocument(this.childId!); return; }
 
         this.router.navigate(['/children', this.childId]);
       },

@@ -1,119 +1,154 @@
 <div class="goals-container">
 
+  <!-- Header -->
   <div class="page-header">
-    <h2>Doelen voor {{ child.firstName }} {{ child.lastName }}</h2>
-
-    <button *ngIf="canModify()" class="btn-primary" (click)="assignNewGoal()">
+    <h2>Doelen</h2>
+    <button *ngIf="canModify()" class="btn-primary" (click)="toggleAssignPanel()">
       + Nieuw Doel Toewijzen
     </button>
   </div>
 
-  <div class="filter-section">
-    <label for="statusFilter">Filter op status:</label>
-    <select id="statusFilter" [(ngModel)]="selectedStatus" (ngModelChange)="onFilterChange()">
-      <option *ngFor="let opt of statusOptions" [value]="opt.value">
-        {{ opt.label }}
-      </option>
-    </select>
+  <!-- Assign panel -->
+  <div class="assign-panel" *ngIf="showAssignPanel">
+    <div class="section-title">Doel Toewijzen</div>
+
+    <div class="assign-filters">
+      <select [(ngModel)]="searchDomain" (ngModelChange)="onDomainChange()">
+        <option value="">-- Domein --</option>
+        <option *ngFor="let d of searchDomains" [value]="d">{{ d }}</option>
+      </select>
+
+      <select [(ngModel)]="searchSubdomain" [disabled]="!searchDomain">
+        <option value="">-- Subdomein --</option>
+        <option *ngFor="let s of searchSubdomains" [value]="s">{{ s }}</option>
+      </select>
+
+      <input type="text" placeholder="Zoek op trefwoord..." [(ngModel)]="searchKeyword" />
+
+      <button class="btn-primary" (click)="searchGoals()">Zoek</button>
+      <button class="btn-small" (click)="toggleAssignPanel()">Annuleer</button>
+    </div>
+
+    <div class="search-count" *ngIf="searchResults.length > 0">{{ searchResults.length }} doelen gevonden</div>
+
+    <div class="search-results" *ngIf="pagedResults.length > 0">
+      <div *ngFor="let goal of pagedResults" class="search-result-item">
+        <div class="result-info">
+          <span class="goal-id">{{ goal.doelId }}</span>
+          <span class="result-text">{{ goal.doel }}</span>
+          <span class="goal-domain">{{ goal.domein }}</span>
+        </div>
+        <button class="btn-small btn-status" (click)="assignGoal(goal)"
+          [disabled]="isAlreadyAssigned(goal.doelId) || assigning">
+          {{ isAlreadyAssigned(goal.doelId) ? 'Al toegewezen' : 'Toewijzen' }}
+        </button>
+      </div>
+    </div>
+
+    <div class="pagination" *ngIf="totalPages > 1">
+      <button class="btn-small" (click)="currentPage = currentPage - 1; updatePage()"
+        [disabled]="currentPage === 0">◀</button>
+      <span>{{ currentPage + 1 }} / {{ totalPages }}</span>
+      <button class="btn-small" (click)="currentPage = currentPage + 1; updatePage()"
+        [disabled]="currentPage >= totalPages - 1">▶</button>
+    </div>
+
+    <div *ngIf="searchResults.length === 0 && (searchKeyword || searchDomain)" class="no-results">
+      <p>Geen doelen gevonden</p>
+    </div>
   </div>
+
+  <!-- Status filter -->
+  <div class="filter-section"></div>
 
   <div class="error" *ngIf="error">{{ error }}</div>
   <div class="loading" *ngIf="loading">Laden...</div>
 
+  <div class="filter-inner">
+    <label>Filter op status:</label>
+    <select [(ngModel)]="selectedStatus" (ngModelChange)="applyFilter()">
+      <option *ngFor="let opt of statusOptions" [value]="opt.value">{{ opt.label }}</option>
+    </select>
+
+    <label> of Type:</label>
+    <select [(ngModel)]="selectedType" (ngModelChange)="applyFilter()">
+      <option value="ALL">Alle Types</option>
+      <option value="Leerdoel">Leerdoelen</option>
+      <option value="Ontwikkelingsdoel">Ontwikkelingsdoelen</option>
+      <option value="Eigen doel">Eigen doelen</option>
+    </select>
+  </div>
+
+  <!-- Goals list -->
   <div *ngIf="!loading" class="goals-list">
 
     <div *ngIf="filteredGoals.length === 0" class="no-results">
       <p>Geen doelen gevonden</p>
-      <button *ngIf="canModify()" class="btn-primary" (click)="assignNewGoal()">
+      <button *ngIf="canModify()" class="btn-primary" (click)="toggleAssignPanel()">
         Wijs eerste doel toe
       </button>
     </div>
 
     <div *ngFor="let goal of filteredGoals" class="goal-card">
 
-      <div class="goal-header">
-        <div class="goal-info">
-          <h3>{{ goal.goal.doel }}</h3>
-
-          <div class="goal-meta">
-            <span class="goal-id">{{ goal.goal.doelId }}</span>
-            <span class="goal-domain">{{ goal.goal.domein }}</span>
-            <span *ngIf="goal.goal.subdomein" class="goal-subdomain">{{ goal.goal.subdomein }}</span>
-          </div>
-        </div>
-
-        <div class="goal-status">
-          <span class="status-badge" [ngClass]="getStatusClass(goal.status)">
-            {{ goal.statusDisplayName }}
-          </span>
-        </div>
+      <!-- Card header: goal description + status badge -->
+      <div class="goal-card-header">
+        <span>{{ goal.goal.doel }}</span>
+        <span class="status-badge" [ngClass]="getStatusClass(goal.status)">
+          {{ goal.statusDisplayName }}
+        </span>
       </div>
 
-      <div class="goal-details">
+      <!-- Card body -->
+      <div class="goal-card-body">
+
+        <div class="goal-meta">
+          <span class="goal-id">{{ goal.goal.doelId }}</span>
+          <span class="type-badge" [ngClass]="getGoalTypeClass(goal.goal)">{{ getGoalType(goal.goal) }}</span>
+          <span class="goal-domain">{{ goal.goal.domein }}</span>
+          <span *ngIf="goal.goal.subdomein" class="goal-subdomain">{{ goal.goal.subdomein }}</span>
+        </div>
 
         <div class="detail-row">
           <div class="detail-item">
             <label>Toegewezen</label>
             <p>{{ goal.assignedDate }}</p>
           </div>
-
           <div class="detail-item" *ngIf="goal.targetDate">
             <label>Streefdatum</label>
             <p>{{ goal.targetDate }}</p>
           </div>
-
           <div class="detail-item" *ngIf="goal.achievedDate">
             <label>Behaald op</label>
             <p>{{ goal.achievedDate }}</p>
           </div>
-
           <div class="detail-item" *ngIf="goal.priority">
             <label>Prioriteit</label>
             <p>{{ getPriorityLabel(goal.priority) }}</p>
           </div>
         </div>
 
-        <div class="detail-item" *ngIf="goal.notes">
-          <label>Notities</label>
-          <p class="notes">{{ goal.notes }}</p>
-        </div>
+        <div *ngIf="goal.notes" class="notes">{{ goal.notes }}</div>
 
-        <div class="evaluation-info">
-          <span class="eval-count">{{ goal.evaluationCount }} evaluatie(s)</span>
-        </div>
+        <div class="evaluation-info">{{ goal.evaluationCount }} evaluatie(s)</div>
+
       </div>
 
+      <!-- Card actions -->
       <div class="goal-actions">
-        <button class="btn-small" (click)="viewEvaluations(goal.id)">
-          Bekijk Evaluaties
-        </button>
+        <button class="btn-small" (click)="viewEvaluations(goal.id)">Bekijk Evaluaties</button>
 
         <div *ngIf="canModify()" class="status-actions">
-
-          <button 
-            *ngIf="goal.status === 'NOT_STARTED'"
-            class="btn-small btn-status"
-            (click)="updateStatus(goal, 'IN_PROGRESS')">
-            Start
-          </button>
-
-          <button 
-            *ngIf="goal.status === 'IN_PROGRESS'"
-            class="btn-small btn-status"
-            (click)="updateStatus(goal, 'ACHIEVED')">
-            Markeer als Bereikt
-          </button>
-
-          <button 
-            *ngIf="goal.status !== 'DISCONTINUED'"
-            class="btn-small btn-danger"
-            (click)="discontinueGoal(goal)">
-            Stop
-          </button>
-
+          <button *ngIf="goal.status === 'NOT_STARTED'" class="btn-small btn-status"
+            (click)="updateStatus(goal, 'IN_PROGRESS')">Start</button>
+          <button *ngIf="goal.status === 'IN_PROGRESS'" class="btn-small btn-status"
+            (click)="updateStatus(goal, 'ACHIEVED')">Bereikt</button>
+          <button *ngIf="goal.status !== 'DISCONTINUED'" class="btn-small btn-danger"
+            (click)="discontinueGoal(goal)">Stop</button>
         </div>
       </div>
 
     </div>
   </div>
+
 </div>

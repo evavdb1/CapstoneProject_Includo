@@ -1,10 +1,12 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { Router } from '@angular/router';
+import { Router, ActivatedRoute } from '@angular/router';
 import { ApiService } from '../../services/api.service';
 import { AuthService } from '../../services/auth.service';
 import { Child } from '../../models/child.model';
+import { ChildStateService } from '../../services/child-state.service';
+import { Goal } from '../../models/goal.model';
 
 interface ChildGoal {
   id: number;
@@ -13,6 +15,8 @@ interface ChildGoal {
     doel: string;
     domein: string;
     subdomein: string;
+    typeDoel?: string;
+    isCustom?: boolean;
   };
   status: string;
   statusDisplayName: string;
@@ -33,9 +37,7 @@ interface ChildGoal {
 })
 export class ChildGoalsComponent implements OnInit {
 
-  // ChildDetail passes the loaded child here
-  @Input() child!: Child;
-
+  child!: Child;
   goals: ChildGoal[] = [];
   filteredGoals: ChildGoal[] = [];
   loading = true;
@@ -49,17 +51,35 @@ export class ChildGoalsComponent implements OnInit {
     { value: 'ACHIEVED', label: 'Bereikt' },
     { value: 'DISCONTINUED', label: 'Stopgezet' }
   ];
+  showAssignPanel = false;
+  searchDomains: string[] = [];
+  searchSubdomains: string[] = [];
+  searchResults: Goal[] = [];
+  searchDomain = '';
+  searchSubdomain = '';
+  searchKeyword = '';
+  assigning = false;
+  selectedType = 'ALL';
+  pageSize = 20;
+  currentPage = 0;
+  pagedResults: Goal[] = [];
 
   constructor(
     private api: ApiService,
     private auth: AuthService,
-    private router: Router
-  ) {}
+    private router: Router,
+    private childState: ChildStateService,
+    private cdr: ChangeDetectorRef,
+    private route: ActivatedRoute
+  ) { }
 
   ngOnInit(): void {
-    if (this.child) {
-      this.loadGoals();
-    }
+    this.childState.child$.subscribe(child => {
+      if (child) {
+        this.child = child;
+        this.loadGoals();
+      }
+    });
   }
 
   loadGoals(): void {
@@ -70,6 +90,7 @@ export class ChildGoalsComponent implements OnInit {
         this.goals = goals;
         this.applyFilter();
         this.loading = false;
+        this.cdr.detectChanges();
       },
       error: () => {
         this.error = 'Fout bij het laden van doelen';
@@ -79,10 +100,11 @@ export class ChildGoalsComponent implements OnInit {
   }
 
   applyFilter(): void {
-    this.filteredGoals =
-      this.selectedStatus === 'ALL'
-        ? this.goals
-        : this.goals.filter(g => g.status === this.selectedStatus);
+    this.filteredGoals = this.goals.filter(g => {
+      const statusMatch = this.selectedStatus === 'ALL' || g.status === this.selectedStatus;
+      const typeMatch = this.selectedType === 'ALL' || this.getGoalType(g.goal) === this.selectedType;
+      return statusMatch && typeMatch;
+    });
   }
 
   onFilterChange(): void {
@@ -90,8 +112,9 @@ export class ChildGoalsComponent implements OnInit {
   }
 
   viewEvaluations(goalId: number): void {
-    this.router.navigate(['goals', goalId, 'evaluations'], {
-      relativeTo: this.router.routerState.root.firstChild
+    this.router.navigate(['../evaluations'], {
+      relativeTo: this.route,
+      queryParams: { goalId: goalId }
     });
   }
 
@@ -133,5 +156,102 @@ export class ChildGoalsComponent implements OnInit {
     if (!priority) return '-';
     const labels = ['Laag', 'Normaal', 'Hoog', 'Urgent'];
     return labels[priority - 1] || String(priority);
+  }
+
+  toggleAssignPanel(): void {
+    this.showAssignPanel = !this.showAssignPanel;
+    if (this.showAssignPanel) {
+      this.searchDomain = '';
+      this.searchSubdomain = '';
+      this.searchKeyword = '';
+      this.searchResults = [];
+      this.searchSubdomains = [];
+      if (this.searchDomains.length === 0) this.loadDomains();
+    }
+  }
+
+  loadDomains(): void {
+    this.api.get<string[]>('/goals/domains').subscribe({
+      next: (domains) => {
+        this.searchDomains = domains;
+        this.cdr.detectChanges();
+      },
+      error: () => this.error = 'Fout bij laden domeinen'
+    });
+  }
+
+  onDomainChange(): void {
+    this.searchSubdomain = '';
+    this.searchSubdomains = [];
+    this.searchResults = [];
+    if (this.searchDomain) {
+      this.api.get<string[]>(`/goals/domains/${this.searchDomain}/subdomains`).subscribe({
+        next: (subs) => {
+          this.searchSubdomains = subs;
+          this.cdr.detectChanges();
+        }
+      });
+    }
+  }
+
+  searchGoals(): void {
+    const params = new URLSearchParams();
+    if (this.searchDomain) params.set('domein', this.searchDomain);
+    if (this.searchSubdomain) params.set('subdomein', this.searchSubdomain);
+    if (this.searchKeyword) params.set('keyword', this.searchKeyword);
+
+    this.api.get<Goal[]>(`/goals/search?${params.toString()}`).subscribe({
+      next: (goals) => {
+        this.searchResults = goals;
+        this.currentPage = 0;
+        this.updatePage();
+        this.cdr.detectChanges();
+      },
+      error: () => this.error = 'Fout bij zoeken'
+    });
+  }
+
+  assignGoal(goal: Goal): void {
+    this.assigning = true;
+    this.api.post(`/children/${this.child.id}/goals`, { goalId: goal.doelId }).subscribe({
+      next: () => {
+        this.assigning = false;
+        this.showAssignPanel = false;
+        this.searchResults = [];
+        this.loadGoals();
+      },
+      error: () => {
+        this.error = 'Fout bij toewijzen van doel';
+        this.assigning = false;
+      }
+    });
+  }
+
+  isAlreadyAssigned(doelId: string): boolean {
+    return this.goals.some(g => g.goal.doelId === doelId);
+  }
+
+  getGoalType(goal: { doelId: string; isCustom?: boolean; typeDoel?: string }): string {
+    if (goal.isCustom) return 'Eigen doel';
+    if (goal.doelId.startsWith('GC')) return 'Leerdoel';
+    if (goal.doelId.startsWith('T')) return 'Ontwikkelingsdoel';
+    return 'Doel';
+  }
+
+  getGoalTypeClass(goal: { doelId: string; isCustom?: boolean }): string {
+    if (goal.isCustom) return 'type-custom';
+    if (goal.doelId.startsWith('GC')) return 'type-leerdoel';
+    if (goal.doelId.startsWith('T')) return 'type-ontwikkeling';
+    return '';
+  }
+
+  get totalPages(): number {
+    return Math.ceil(this.searchResults.length / this.pageSize);
+  }
+
+  updatePage(): void {
+    const start = this.currentPage * this.pageSize;
+    this.pagedResults = this.searchResults.slice(start, start + this.pageSize);
+    document.querySelector('.search-results')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 }

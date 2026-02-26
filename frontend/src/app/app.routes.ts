@@ -30,10 +30,10 @@ export const routes: Routes = [
       { path: 'goals', component: ChildGoalsComponent }, 
       { path: 'evaluations', component: ChildEvaluationsComponent }, 
       { path: 'reports', component: ChildReportsComponent }, 
-      { path: 'edit', component: ChildFormComponent } 
+      { path: 'edit', component: ChildFormComponent }, 
     ] 
   },
-
+/*
   // Placeholder routes for maybe other navigation cards
   { path: 'schools', redirectTo: '/dashboard' }, // TODO: implement SchoolsComponent
   { path: 'users', redirectTo: '/dashboard' }, // TODO: implement UsersComponent
@@ -42,6 +42,6 @@ export const routes: Routes = [
   { path: 'goals/assign/:childId', redirectTo: '/dashboard' }, // TODO: implement GoalAssignComponent
   { path: 'reports', redirectTo: '/dashboard' }, // TODO: implement ReportsComponent
   { path: 'audit', redirectTo: '/dashboard' }, // TODO: implement AuditComponent
-  
+*/  
   { path: '**', redirectTo: '/dashboard' }
 ];

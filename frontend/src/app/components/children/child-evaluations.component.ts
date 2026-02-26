@@ -1,10 +1,11 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { Router } from '@angular/router';
+import { Router, ActivatedRoute } from '@angular/router';
 import { ApiService } from '../../services/api.service';
 import { AuthService } from '../../services/auth.service';
 import { Child } from '../../models/child.model';
+import { ChildStateService } from '../../services/child-state.service';
 
 interface Evaluation {
   id: number;
@@ -38,42 +39,46 @@ interface GoalWithEvaluations {
   templateUrl: './child-evaluations.component.html',
   styleUrls: ['./child-evaluations.component.css']
 })
+
 export class ChildEvaluationsComponent implements OnInit {
 
-  @Input() child!: Child;
-
+  child!: Child;
   goalsWithEvaluations: GoalWithEvaluations[] = [];
   loading = true;
   error = '';
-
-  // Add evaluation form
   showAddForm = false;
   selectedGoalId: number | null = null;
-
   newEvaluation = {
     comment: '',
     evaluationDate: new Date().toISOString().split('T')[0],
     progressLevel: undefined as number | undefined,
     evaluationType: ''
   };
-
   evaluationTypes = [
     'Formele evaluatie',
     'Informele evaluatie',
     'Test',
     'Observatie'
   ];
+  expandedGoals = new Set<number>();
+
 
   constructor(
     private api: ApiService,
     private auth: AuthService,
-    private router: Router
-  ) {}
+    private router: Router,
+    private childState: ChildStateService,
+    private cdr: ChangeDetectorRef,
+    private activatedRoute: ActivatedRoute
+  ) { }
 
   ngOnInit(): void {
-    if (this.child) {
-      this.loadEvaluations();
-    }
+    this.childState.child$.subscribe(child => {
+      if (child) {
+        this.child = child;
+        this.loadEvaluations();
+      }
+    });
   }
 
   loadEvaluations(): void {
@@ -88,13 +93,19 @@ export class ChildEvaluationsComponent implements OnInit {
           statusDisplayName: g.statusDisplayName,
           evaluations: []
         }));
-
+        
         this.loadEvaluationsForGoals();
         this.loading = false;
+        this.cdr.detectChanges;
+
+        const goalId = this.activatedRoute.snapshot.queryParamMap.get('goalId');
+        if (goalId) this.expandedGoals.add(Number(goalId));
       },
+      
       error: () => {
         this.error = 'Fout bij het laden van evaluaties';
         this.loading = false;
+        this.cdr.detectChanges;
       }
     });
   }
@@ -106,6 +117,7 @@ export class ChildEvaluationsComponent implements OnInit {
           goalData.evaluations = evaluations.sort(
             (a, b) => new Date(b.evaluationDate).getTime() - new Date(a.evaluationDate).getTime()
           );
+          this.cdr.detectChanges();
         }
       });
     });
@@ -138,6 +150,13 @@ export class ChildEvaluationsComponent implements OnInit {
       return;
     }
 
+    this.error = ``;
+
+    const payload = {
+      ...this.newEvaluation,
+      progressLevel: this.newEvaluation.progressLevel || null
+    };
+
     this.api.post(`/child-goals/${this.selectedGoalId}/evaluations`, this.newEvaluation).subscribe({
       next: () => {
         this.closeAddForm();
@@ -145,6 +164,7 @@ export class ChildEvaluationsComponent implements OnInit {
       },
       error: () => {
         this.error = 'Fout bij het toevoegen van evaluatie';
+        this.cdr.detectChanges();
       }
     });
   }
@@ -183,5 +203,13 @@ export class ChildEvaluationsComponent implements OnInit {
       DISCONTINUED: 'discontinued'
     };
     return map[status] || '';
+  }
+
+  toggleGoal(id: number): void {
+    this.expandedGoals.has(id) ? this.expandedGoals.delete(id) : this.expandedGoals.add(id);
+  }
+
+  isExpanded(id: number): boolean {
+    return this.expandedGoals.has(id);
   }
 }

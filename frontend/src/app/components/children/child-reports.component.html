@@ -1,32 +1,95 @@
 <div class="reports-container" *ngIf="child">
 
-  <h2>Rapporten & Documenten</h2>
-
-  <div class="report-section">
-
-    <h3>IAC Document</h3>
-
-    <div class="iac-status-row">
-      <span class="iac-label">Status:</span>
-
-      <span class="iac-value" [class.has-iac]="child.hasIacDocument">
-        {{ child.hasIacDocument ? 'Aanwezig' : 'Niet aanwezig' }}
-      </span>
-
-      <button
-        *ngIf="child.hasIacDocument"
-        class="btn-small"
-        (click)="downloadIac()"
-      >
-        Downloaden
-      </button>
-    </div>
-
+  <div class="page-header">
+    <h2>Rapporten</h2>
   </div>
 
-  <div class="report-section">
-    <h3>Toekomstige Rapporten</h3>
-    <p>Hier kunnen later extra rapporten of documenten verschijnen.</p>
+  <div class="error" *ngIf="error">{{ error }}</div>
+  <div class="success" *ngIf="success">{{ success }}</div>
+
+  <div class="loading" *ngIf="loadingEvaluations">Evaluaties laden...</div>
+
+  <div *ngIf="!loadingEvaluations">
+
+    <!-- GROEIVERSLAG -->
+    <div class="section">
+      <div class="section-title">GroeiVerslag (Tussentijds)</div>
+      <div class="section-body">
+
+        <div class="option-row">
+          <label>Van</label>
+          <input type="date" [(ngModel)]="startDate" />
+          <label>Tot</label>
+          <input type="date" [(ngModel)]="endDate" />
+        </div>
+
+        <div class="option-row">
+          <label class="checkbox-label">
+            <input type="checkbox" [(ngModel)]="includeFullGoalText" />
+            Volledige doeltekst opnemen
+          </label>
+        </div>
+
+        <div class="eval-selection" *ngIf="availableEvaluations.length > 0">
+          <div class="eval-selection-header">
+            <span>Evaluaties selecteren</span>
+            <div class="selection-actions">
+              <button class="btn-small" (click)="selectAll()">Alles</button>
+              <button class="btn-small" (click)="selectRecommended()">Aanbevolen</button>
+              <button class="btn-small" (click)="selectNone()">Geen</button>
+            </div>
+          </div>
+
+          <div *ngFor="let eval of availableEvaluations" class="eval-row"
+            [class.recommended]="eval.recommended">
+            <label class="checkbox-label">
+              <input type="checkbox"
+                [checked]="isSelected(eval.id)"
+                (change)="toggleEvaluation(eval.id)" />
+              <span class="eval-goal-id">{{ eval.goalId }}</span>
+              <span class="eval-desc">{{ eval.goalDescription }}</span>
+              <span class="eval-date">{{ eval.evaluationDate }}</span>
+              <span *ngIf="eval.evaluationType" class="eval-type">{{ eval.evaluationType }}</span>
+              <span *ngIf="eval.recommended" class="recommended-badge">★</span>
+            </label>
+          </div>
+        </div>
+
+        <div *ngIf="availableEvaluations.length === 0" class="no-data">
+          Geen evaluaties beschikbaar. Voeg eerst evaluaties toe via de Evaluaties tab.
+        </div>
+
+        <div class="section-actions">
+          <button class="btn-primary"
+            (click)="generateProgressReport()"
+            [disabled]="generating || selectedEvaluationIds.size === 0">
+            {{ generating ? 'Genereren...' : 'Genereer GroeiVerslag' }}
+          </button>
+          <span class="selection-count">{{ selectedEvaluationIds.size }} evaluatie(s) geselecteerd</span>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- JAARRAPPORT -->
+    <div class="section">
+      <div class="section-title">Jaarrapport</div>
+      <div class="section-body">
+        <p class="description">
+          Genereert een volledig rapport voor het huidige schooljaar
+          ({{ startDate }} tot {{ endDate }}) met alle doelen en evaluaties.
+        </p>
+
+        <div class="section-actions">
+          <button class="btn-primary"
+            (click)="generateYearReport()"
+            [disabled]="generating || availableEvaluations.length === 0">
+            {{ generating ? 'Genereren...' : 'Genereer Jaarrapport' }}
+          </button>
+        </div>
+      </div>
+    </div>
+
   </div>
 
 </div>

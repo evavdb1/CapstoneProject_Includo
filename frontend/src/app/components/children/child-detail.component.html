@@ -1,23 +1,25 @@
-<app-header></app-header>
-
 <div class="container">
 
+  <!-- Loading state -->
   <div *ngIf="loading" class="loading">Laden...</div>
+
+  <!-- Error state -->
   <div *ngIf="error" class="error">{{ error }}</div>
 
-  <div *ngIf="child">
+  <!-- Main content -->
+  <div *ngIf="child && !loading">
 
-    <!-- Page title -->
-    <h2>{{ child.firstName }} {{ child.lastName }}</h2>
+    <!-- Header with actions -->
+    <div class="header">
+      <h2>{{ child.firstName }} {{ child.lastName }}</h2>
 
-    <!-- Action buttons -->
-    <div class="actions">
-      <button class="btn btn-primary" (click)="editChild()" *ngIf="canModify()">Bewerken</button>
-      <button class="btn btn-primary" (click)="viewIacDocument()">IAC Document</button>
-      <button class="btn btn-secondary" (click)="backToList()">Terug naar lijst</button>
+      <div class="actions">
+        <button class="btn-small" (click)="editChild()">Wijzig</button>
+        <button class="btn-small btn-danger" (click)="deleteChild()">Verwijder</button>
+      </div>
     </div>
 
-    <!-- Tab navigation -->
+    <!-- Tabs -->
     <nav class="tabs">
       <a routerLink="overview" routerLinkActive="active">Overzicht</a>
       <a routerLink="goals" routerLinkActive="active">Doelen</a>
@@ -25,13 +27,11 @@
       <a routerLink="reports" routerLinkActive="active">Rapporten</a>
     </nav>
 
-    <!-- Child routes render here -->
+    <!-- Child sub-routes -->
     <div class="workspace">
-      <router-outlet [child]="child"></router-outlet>
+      <router-outlet></router-outlet>
     </div>
 
   </div>
 
 </div>
-
-<app-footer></app-footer>
