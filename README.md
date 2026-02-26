@@ -10,6 +10,7 @@ Opmerkingen mee te geven aan gebruikers:
   * Verschil Leerlingen en Zoeken:
   * Verschillende rollen, flow & permissions per rol
   * soft delete ongedaan maken door admin...
+  * batch update door Leerondersteuner, admin en Directuer
 --------------------------------------------------------------------------------
 ## FLOW admin
 - doelen aanwezig? importeren
