@@ -35,6 +35,7 @@ export class ChildReportsComponent implements OnInit {
   includeFullGoalText = true;
   startDate = '';
   endDate = new Date().toISOString().split('T')[0];
+  private dateChangeTimer: any;
 
   // State
   generating = false;
@@ -45,7 +46,7 @@ export class ChildReportsComponent implements OnInit {
     private api: ApiService,
     private childState: ChildStateService,
     private cdr: ChangeDetectorRef
-  ) {}
+  ) { }
 
   ngOnInit(): void {
     this.childState.child$.subscribe(child => {
@@ -70,18 +71,34 @@ export class ChildReportsComponent implements OnInit {
 
     this.api.get<EvaluationForReport[]>(`/children/${this.child.id}/evaluations/for-report`).subscribe({
       next: (evals) => {
-        this.availableEvaluations = evals;
-        // Pre-select recommended evaluations
-        evals.filter(e => e.recommended).forEach(e => this.selectedEvaluationIds.add(e.id));
+        this.availableEvaluations = evals.filter(e => {
+          const date = new Date(e.evaluationDate);
+          const from = this.startDate ? new Date(this.startDate) : null;
+          const to = this.endDate ? new Date(this.endDate) : null;
+          if (from && date < from) return false;
+          if (to && date > to) return false;
+          return true;
+        });
+        this.availableEvaluations.filter(e => e.recommended)
+          .forEach(e => this.selectedEvaluationIds.add(e.id));
         this.loadingEvaluations = false;
         this.cdr.detectChanges();
       },
+
       error: () => {
         this.error = 'Fout bij het laden van evaluaties';
         this.loadingEvaluations = false;
         this.cdr.detectChanges();
       }
     });
+  }
+
+  onDateChange(): void {
+    clearTimeout(this.dateChangeTimer);
+    this.dateChangeTimer = setTimeout(() => {
+      this.selectedEvaluationIds.clear();
+      this.loadEvaluations();
+    }, 500);
   }
 
   toggleEvaluation(id: number): void {

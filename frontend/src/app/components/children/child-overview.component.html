@@ -5,7 +5,8 @@
     <div class="section-grid">
       <div class="field"><label>ID</label><span>{{ child.childId }}</span></div>
       <div class="field"><label>Naam</label><span>{{ child.firstName }} {{ child.lastName }}</span></div>
-      <div class="field"><label>Geboortedatum</label><span>{{ child.dateOfBirth }} ({{ calculateAge(child.dateOfBirth) }} jaar)</span></div>
+      <div class="field"><label>Geboortedatum</label><span>{{ child.dateOfBirth }} ({{ calculateAge(child.dateOfBirth)
+          }} jaar)</span></div>
       <div class="field">
         <label>Status</label>
         <span class="badge" [class.active]="child.active" [class.inactive]="!child.active">
@@ -51,6 +52,21 @@
   <div class="section" *ngIf="child.notes">
     <div class="section-title">Opmerkingen</div>
     <div class="notes">{{ child.notes }}</div>
+  </div>
+
+  <div class="widget">
+    <div class="section-title">Naderende Streefdatums</div>
+    <div class="widget-body">
+      <div *ngIf="upcomingGoals.length === 0" class="widget-empty">
+        Geen naderende streefdatums
+      </div>
+      <div *ngFor="let goal of upcomingGoals" class="widget-row">
+        <span class="widget-date" [class.overdue]="goal.targetDate < today">
+          {{ goal.targetDate }}
+        </span>
+        <span class="widget-text">{{ goal.goal.doel }}</span>
+      </div>
+    </div>
   </div>
 
 </div>

@@ -146,6 +146,9 @@ public class SecurityConfig {
                                 "/webjars/**"
                         ).permitAll()
 
+                        // allow users to change their own password
+                        .requestMatchers(HttpMethod.PUT, "/api/users/*/password").authenticated()
+
                         // admin endpoints
                         .requestMatchers(HttpMethod.POST, "/api/users").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.PUT, "/api/users/**").hasRole("ADMIN")

@@ -1,11 +1,32 @@
+FIRST:
+
+
+
+
+----------------------------------------------------
+1. startup goals import
+
+2. Users management
+
+3. Schools management
+
+4. Audit logs
+
+5. Leerlingen
+leerlingen niet zichtbaar bij dir/lk/zlk ??
+
+6. doelen catalog (iedereen) + aanmaken (beperkt)
+
+7. batch update
+
+8. contact
+
+-------------------------------------------------------
 ## SMALL
 - gebruiker-logo plaatsen waar nodig / includo-logo waar het moet blijven.
-- rapporten en verslagen in grijstinten printen standaard en spaarstand, geen keuze
-- symbolen in dashboard (html)
+- update architecture
 - alle files overlopen (back & front) --> markeren architecture
-v add button in header to navigate straight back to dashboard (call it Home), before uitloggen button
-- bij batch update schooljaar, alle doelen archiveren. nieuw schooljaar, nieuwe doelen?
-- ORDER CARDS: LEERLINGEN DOELEN SAMENVATTING ZOEKEN CONTACT USERS SCHOLEN AUDIT
+- check if there's auto fill date upload IAC.
 
 ## BIG
 - Bij de ontw doelen de naam van leerling invoegen vooraan de zin...?
@@ -14,7 +35,8 @@ v add button in header to navigate straight back to dashboard (call it Home), be
     * corsConfigurationSource (adjust frontend origins)
     * enable frame options (L179)
 - childId (LL-2026-0001) aanpassen aan nummering eigen aan centrum of scholengroep? of enkel voor app?
-- make contact-info editable and store in database
+- impact (optioneel) field 'type' in entity?
+- revive child (undo soft delete)
 
 ## END
 - adjust all documentation

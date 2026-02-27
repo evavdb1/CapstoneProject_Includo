@@ -85,3 +85,53 @@ span {
 .btn-small:hover {
   background: #9b8bb3;
 }
+
+.widget {
+  border: 1px solid #b0a0c8;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.widget-body {
+  padding: 0.5rem 0.75rem;
+  background: white;
+}
+
+.widget-row {
+  display: flex;
+  gap: 0.5rem;
+  align-items: baseline;
+  padding: 0.25rem 0;
+  border-bottom: 1px solid #f0ecf8;
+  font-size: 12px;
+}
+
+.widget-row:last-child {
+  border-bottom: none;
+}
+
+.widget-date {
+  color: #7a6a92;
+  font-size: 11px;
+  min-width: 80px;
+  flex-shrink: 0;
+}
+
+.widget-date.overdue {
+  color: #c33;
+  font-weight: bold;
+}
+
+.widget-text {
+  color: #4a4a4a;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.widget-level {
+  color: #7a6a92;
+  font-size: 11px;
+  flex-shrink: 0;
+}

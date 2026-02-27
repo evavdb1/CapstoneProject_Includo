@@ -25,50 +25,57 @@ export class DashboardComponent implements OnInit {
       title: 'Doelen Importeren',
       description: 'Overheidsdoelen importeren',
       route: '/goals/import',
-      icon: '📋',
+      icon: '⟳',
       roles: [UserRole.ADMIN]
     },
     {
       title: 'Scholen',
       description: 'Scholen beheren',
       route: '/schools',
-      icon: '🏫',
+      icon: '⊕',
       roles: [UserRole.ADMIN]
     },
     {
       title: 'Gebruikers',
       description: 'Gebruikers beheren',
       route: '/users',
-      icon: '👥',
+      icon: '⊛',
       roles: [UserRole.ADMIN]
     },
     {
       title: 'Audit Logs',
       description: 'Audit logs bekijken',
       route: '/audit',
-      icon: '📝',
+      icon: '≡',
       roles: [UserRole.ADMIN]
     },
     {
-      title: 'Kinderen',
-      description: 'Kinderen inschrijven en beheren',
+      title: 'Leerlingen',
+      description: 'inschrijven en beheren',
       route: '/children',
-      icon: '👶',
-      roles: [UserRole.ADMIN, UserRole.LEERONDERSTEUNER, UserRole.ZORGLEERKRACHT, UserRole.LEERKRACHT]
+      icon: '⌘',
+      roles: [UserRole.ADMIN, UserRole.LEERONDERSTEUNER, UserRole.ZORGLEERKRACHT, UserRole.LEERKRACHT, UserRole.DIRECTEUR, UserRole.CLB, UserRole.SCHOOL]
     },
-        {
+    {
       title: 'Doelen',
       description: 'Doelen bladeren en toewijzen',
       route: '/goals',
-      icon: '🎯',
+      icon: '◎',
       roles: [UserRole.ADMIN, UserRole.LEERONDERSTEUNER, UserRole.ZORGLEERKRACHT, UserRole.LEERKRACHT, UserRole.DIRECTEUR, UserRole.CLB, UserRole.SCHOOL]
+    },
+    {
+      title: 'Schooljaar Update',
+      description: 'School- of leerjaar vooruit voor alle leerlingen tegelijk',
+      route: '/batch-update',
+      icon: '⇄',
+      roles: [UserRole.ADMIN, UserRole.LEERONDERSTEUNER, UserRole.DIRECTEUR]
     },
     {
       title: 'Contact',
       description: 'Contactgegevens beheerder',
       route: '/contact',
-      icon: '📞',
-      roles: [UserRole.LEERONDERSTEUNER, UserRole.ZORGLEERKRACHT, UserRole.LEERKRACHT, UserRole.DIRECTEUR, UserRole.CLB, UserRole.SCHOOL]
+      icon: '⤓',
+      roles: [UserRole.ADMIN, UserRole.LEERONDERSTEUNER, UserRole.ZORGLEERKRACHT, UserRole.LEERKRACHT, UserRole.DIRECTEUR, UserRole.CLB, UserRole.SCHOOL]
     }
   ];
 
@@ -77,7 +84,7 @@ export class DashboardComponent implements OnInit {
   constructor(
     public authService: AuthService,
     private router: Router
-  ) {}
+  ) { }
 
   ngOnInit(): void {
     const currentUser = this.authService.currentUserValue;
@@ -86,7 +93,7 @@ export class DashboardComponent implements OnInit {
       return;
     }
 
-    this.visibleCards = this.navCards.filter(card => 
+    this.visibleCards = this.navCards.filter(card =>
       card.roles.includes(currentUser.role as UserRole)
     );
   }

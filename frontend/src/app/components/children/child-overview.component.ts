@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Child } from '../../models/child.model';
 import { ChildStateService } from '../../services/child-state.service';
@@ -15,16 +15,24 @@ export class ChildOverviewComponent {
 
   child!: Child;
 
+  today = new Date().toISOString().split('T')[0];
+  upcomingGoals: any[] = [];
+
   constructor(
     private childState: ChildStateService,
-    private api: ApiService
+    private api: ApiService,
+    private cdr: ChangeDetectorRef,
   ) { }
 
-ngOnInit() {
-  this.childState.child$.subscribe(child => {
-    if (child) this.child = child;
-  });
-}
+  ngOnInit() {
+    this.childState.child$.subscribe(child => {
+      if (child) {
+        this.child = child;
+        this.loadWidgets();
+        this.cdr.detectChanges();
+      }
+    });
+  }
 
   calculateAge(dateOfBirth: string): number {
     const today = new Date();
@@ -47,6 +55,15 @@ ngOnInit() {
         URL.revokeObjectURL(url);
       },
       error: (err) => console.error('Kon IAC document niet laden', err)
+    });
+  }
+
+  loadWidgets(): void {
+    this.api.get<any[]>(`/children/${this.child.id}/goals/upcoming`).subscribe({
+      next: (goals) => {
+        this.upcomingGoals = goals.slice(0, 3);
+        this.cdr.detectChanges();
+      }
     });
   }
 }

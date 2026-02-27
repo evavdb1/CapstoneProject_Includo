@@ -70,14 +70,12 @@ public class IncludoApplication {
         System.out.println("*** INCLUDO Application Started Successfully ***");
         System.out.println();
         System.out.println("Access the application:");
-        System.out.println("  • API: http://localhost:8080/api");
-        System.out.println("  • H2 Console: http://localhost:8080/h2-console");
+        System.out.println("  • API: http://localhost:8080/api @ mvn spring-boot:run");
+        System.out.println("  • UI: http://localhost:4200/ @ rpm start");
         System.out.println();
         System.out.println("Default credentials:");
         System.out.println("  • Username: admin");
         System.out.println("  • Password: admin123");
-        System.out.println();
-        System.out.println("!! Remember to change default password in production");
         System.out.println();
     }
 }

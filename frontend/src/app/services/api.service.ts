@@ -8,7 +8,7 @@ import { Observable } from 'rxjs';
 export class ApiService {
   private apiUrl = '/api';
 
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient) { }
 
   get<T>(endpoint: string): Observable<T> {
     return this.http.get<T>(`${this.apiUrl}${endpoint}`);
@@ -46,5 +46,9 @@ export class ApiService {
     return this.http.post(`${this.apiUrl}${endpoint}`, data, {
       responseType: 'blob'
     });
+  }
+
+  deleteText(endpoint: string): Observable<string> {
+    return this.http.delete(`${this.apiUrl}${endpoint}`, { responseType: 'text' });
   }
 }

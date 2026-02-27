@@ -160,4 +160,8 @@ public class AuditService {
     public List<AuditLog> getLogsByUserRole(String userRole) {
         return auditLogRepository.findByUserRoleOrderByActionDateDesc(userRole);
     }
+
+    public List<AuditLog> getAllLogs() {
+        return auditLogRepository.findAllByOrderByActionDateDesc();
+    }
 }

@@ -24,9 +24,12 @@
       </select>
 
       <input type="text" placeholder="Zoek op trefwoord..." [(ngModel)]="searchKeyword" />
-
+      
       <button class="btn-primary" (click)="searchGoals()">Zoek</button>
       <button class="btn-small" (click)="toggleAssignPanel()">Annuleer</button>
+      <label>streefdatum (optioneel):</label>
+      <input type="date" [(ngModel)]="assignTargetDate" placeholder="Streefdatum (optioneel)" />
+
     </div>
 
     <div class="search-count" *ngIf="searchResults.length > 0">{{ searchResults.length }} doelen gevonden</div>
@@ -55,6 +58,25 @@
 
     <div *ngIf="searchResults.length === 0 && (searchKeyword || searchDomain)" class="no-results">
       <p>Geen doelen gevonden</p>
+    </div>
+
+    <div class="custom-goal-section">
+      <button class="btn-small" (click)="toggleCustomGoalForm()">
+        {{ showCustomGoalForm ? 'Annuleer aanmaak' : ' Eigen doel aanmaken' }}
+      </button>
+
+      <div *ngIf="showCustomGoalForm" class="custom-goal-form">
+        <textarea placeholder="Doelomschrijving" [(ngModel)]="customGoal.doel" rows="3"
+          style="resize: vertical; min-height: 60px;"></textarea>
+        <select [(ngModel)]="customGoal.domein">
+          <option value="">-- Domein --</option>
+          <option *ngFor="let d of searchDomains" [value]="d">{{ d }}</option>
+        </select> <input type="text" placeholder="Subdomein (optioneel)" [(ngModel)]="customGoal.subdomein" />
+        <button class="btn-primary" (click)="createAndAssignCustomGoal()"
+          [disabled]="creatingCustomGoal || !customGoal.doel || !customGoal.domein">
+          {{ creatingCustomGoal ? 'Bezig...' : 'Aanmaken en toewijzen' }}
+        </button>
+      </div>
     </div>
   </div>
 

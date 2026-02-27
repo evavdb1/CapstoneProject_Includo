@@ -18,9 +18,9 @@
 
         <div class="option-row">
           <label>Van</label>
-          <input type="date" [(ngModel)]="startDate" />
+          <input type="date" [(ngModel)]="startDate" (change)="onDateChange()" />
           <label>Tot</label>
-          <input type="date" [(ngModel)]="endDate" />
+          <input type="date" [(ngModel)]="endDate" (change)="onDateChange()" />
         </div>
 
         <div class="option-row">
@@ -40,12 +40,9 @@
             </div>
           </div>
 
-          <div *ngFor="let eval of availableEvaluations" class="eval-row"
-            [class.recommended]="eval.recommended">
+          <div *ngFor="let eval of availableEvaluations" class="eval-row" [class.recommended]="eval.recommended">
             <label class="checkbox-label">
-              <input type="checkbox"
-                [checked]="isSelected(eval.id)"
-                (change)="toggleEvaluation(eval.id)" />
+              <input type="checkbox" [checked]="isSelected(eval.id)" (change)="toggleEvaluation(eval.id)" />
               <span class="eval-goal-id">{{ eval.goalId }}</span>
               <span class="eval-desc">{{ eval.goalDescription }}</span>
               <span class="eval-date">{{ eval.evaluationDate }}</span>
@@ -60,8 +57,7 @@
         </div>
 
         <div class="section-actions">
-          <button class="btn-primary"
-            (click)="generateProgressReport()"
+          <button class="btn-primary" (click)="generateProgressReport()"
             [disabled]="generating || selectedEvaluationIds.size === 0">
             {{ generating ? 'Genereren...' : 'Genereer GroeiVerslag' }}
           </button>
@@ -81,8 +77,7 @@
         </p>
 
         <div class="section-actions">
-          <button class="btn-primary"
-            (click)="generateYearReport()"
+          <button class="btn-primary" (click)="generateYearReport()"
             [disabled]="generating || availableEvaluations.length === 0">
             {{ generating ? 'Genereren...' : 'Genereer Jaarrapport' }}
           </button>

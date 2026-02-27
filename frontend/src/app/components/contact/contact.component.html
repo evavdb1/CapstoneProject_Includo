@@ -1,36 +1,90 @@
-<div class="contact-container">
-  <div class="contact-box" *ngIf="!loading">
-    <h2>Contact Beheerder</h2>
-    <p class="subtitle">Voor vragen over het gebruik of beheer van Includo</p>
+<div class="contact-container" *ngIf="!loading">
 
-    <div class="contact-info">
-      <div class="info-item">
-        <div class="info-icon">👤</div>
-        <div class="info-content">
+  <div class="page-header">
+    <h2>Contact & Instellingen</h2>
+  </div>
+
+  <div class="contact-grid">
+
+    <!-- Admin contact -->
+    <div class="section">
+      <div class="section-title">Contact Beheerder</div>
+      <div class="section-body">
+
+        <p class="description">
+          Voor vragen over het gebruik, nieuwe gebruikers of problemen met de applicatie.
+        </p>
+
+        <div class="info-item">
           <label>Naam</label>
           <p>{{ adminContact.name }}</p>
         </div>
-      </div>
 
-      <div class="info-item">
-        <div class="info-icon">🖂</div>
-        <div class="info-content">
+        <div class="info-item">
           <label>Email</label>
           <p><a href="mailto:{{ adminContact.email }}">{{ adminContact.email }}</a></p>
         </div>
-      </div>
 
-      <div class="info-item">
-        <div class="info-icon">☏</div>
-        <div class="info-content">
+        <div class="info-item">
           <label>Telefoon</label>
           <p><a href="tel:{{ adminContact.phone }}">{{ adminContact.phone }}</a></p>
         </div>
+
+        <div class="info-item">
+          <label>Applicatie</label>
+          <p>Includo - IAC Tracking Systeem</p>
+        </div>
+
+        <div class="info-item">
+          <label>Versie</label>
+          <p>1.0.0</p>
+        </div>
+
       </div>
     </div>
+
+    <!-- Change password -->
+    <div class="section">
+      <div class="section-title">Wachtwoord Wijzigen</div>
+      <div class="section-body">
+
+        <p class="description">
+          Wijzig je eigen wachtwoord. Minimum 8 tekens.
+        </p>
+
+        <div class="error" *ngIf="passwordError">{{ passwordError }}</div>
+        <div class="success" *ngIf="passwordSuccess">{{ passwordSuccess }}</div>
+
+        <div class="form-group">
+          <label>Huidig wachtwoord</label>
+          <input type="password" [(ngModel)]="passwordForm.currentPassword"
+            placeholder="Huidig wachtwoord" />
+        </div>
+
+        <div class="form-group">
+          <label>Nieuw wachtwoord</label>
+          <input type="password" [(ngModel)]="passwordForm.newPassword"
+            placeholder="Minimum 8 tekens" />
+        </div>
+
+        <div class="form-group">
+          <label>Bevestig wachtwoord</label>
+          <input type="password" [(ngModel)]="passwordForm.confirmPassword"
+            placeholder="Herhaal nieuw wachtwoord" />
+        </div>
+
+        <div class="section-actions">
+          <button class="btn-primary" (click)="changePassword()"
+            [disabled]="savingPassword">
+            {{ savingPassword ? 'Bezig...' : 'Wachtwoord Wijzigen' }}
+          </button>
+        </div>
+
+      </div>
+    </div>
+
   </div>
 
-  <div class="loading-state" *ngIf="loading">
-    <p>Contact informatie laden...</p>
-  </div>
 </div>
+
+<div class="loading" *ngIf="loading">Laden...</div>

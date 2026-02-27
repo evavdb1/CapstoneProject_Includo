@@ -1,7 +1,8 @@
 package org.evavdb1.includo.services;
 
-import org.evavdb1.includo.entities.Goal;
+import org.evavdb1.includo.entities.*;
 import org.evavdb1.includo.exceptions.DataImportException;
+import org.evavdb1.includo.repositories.ChildGoalRepository;
 import org.evavdb1.includo.repositories.GoalRepository;
 import org.evavdb1.includo.dto.response.ImportResultResponse;
 import org.odftoolkit.simple.SpreadsheetDocument;
@@ -15,8 +16,11 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
 import java.io.InputStream;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
+import java.util.stream.Collectors;
 
 /**
  * ODS Import Service
@@ -46,6 +50,11 @@ public class OdsImportService {
 
     @Autowired
     private GoalRepository goalRepository;
+
+    @Autowired
+    private ChildGoalRepository childGoalRepository;
+
+    private List<ChildGoalSnapshot> pendingRestore = new ArrayList<>();
 
     /**
      * Import goals from ODS file
@@ -110,6 +119,7 @@ public class OdsImportService {
             }
 
             document.close();
+            restoreChildGoals();
 
         } catch (DataImportException e) {
             throw e;
@@ -138,7 +148,7 @@ public class OdsImportService {
     /**
      * Process a single table
      *
-     * @param table ODS table
+     * @param table    ODS table
      * @param typeDoel "Leerdoel" or "Ontwikkelingsdoel"
      * @return List of goals from table
      */
@@ -169,7 +179,7 @@ public class OdsImportService {
 
     /**
      * Parse a single row into a Goal entity
-     *
+     * <p>
      * Column structure:
      * 0: doel_id
      * 1: Doel
@@ -285,8 +295,80 @@ public class OdsImportService {
      */
     @Transactional
     public void deleteGovernmentGoals() {
-        logger.info("Deleting all government goals");
-        int deleted = goalRepository.deleteByIsCustomFalse();
-        logger.info("Deleted {} government goals", deleted);
+        logger.info("Snapshotting child goals before delete");
+
+        List<ChildGoal> affected = childGoalRepository.findByGoal_IsCustomFalse();
+        pendingRestore = affected.stream()
+                .map(ChildGoalSnapshot::new)
+                .collect(Collectors.toList());
+
+        childGoalRepository.deleteAll(affected);
+        childGoalRepository.flush();
+
+        logger.info("Deleted {} child goals, snapshot saved for {} records",
+                affected.size(), pendingRestore.size());
+
+        goalRepository.deleteByIsCustomFalse();
+        goalRepository.flush();
+
+        logger.info("Government goals deleted, ready for re-import");
+    }
+
+    @Transactional
+    public void restoreChildGoals() {
+        if (pendingRestore.isEmpty()) return;
+
+        logger.info("Restoring {} child goal links after re-import", pendingRestore.size());
+        int restored = 0;
+        int skipped = 0;
+
+        for (ChildGoalSnapshot snapshot : pendingRestore) {
+            Optional<Goal> goal = goalRepository.findByDoelId(snapshot.doelId);
+            if (goal.isPresent()) {
+                ChildGoal cg = new ChildGoal();
+                cg.setChild(snapshot.child);
+                cg.setGoal(goal.get());
+                cg.setStatus(snapshot.status);
+                cg.setAssignedDate(snapshot.assignedDate);
+                cg.setTargetDate(snapshot.targetDate);
+                cg.setNotes(snapshot.notes);
+                cg.setPriority(snapshot.priority);
+                cg.setAssignedBy(snapshot.assignedBy);
+                childGoalRepository.save(cg);
+                restored++;
+            } else {
+                logger.warn("Goal {} not found after re-import, skipping", snapshot.doelId);
+                skipped++;
+            }
+        }
+
+        pendingRestore.clear();
+        logger.info("Restored {} child goals, {} skipped (doelId not found in new import)",
+                restored, skipped);
+    }
+
+
+
+    // inner class for snapshot
+    private static class ChildGoalSnapshot {
+        Child child;
+        String doelId;
+        GoalStatus status;
+        LocalDate assignedDate;
+        LocalDate targetDate;
+        String notes;
+        Integer priority;
+        User assignedBy;
+
+        ChildGoalSnapshot(ChildGoal cg) {
+            this.child = cg.getChild();
+            this.doelId = cg.getGoal().getDoelId();
+            this.status = cg.getStatus();
+            this.assignedDate = cg.getAssignedDate();
+            this.targetDate = cg.getTargetDate();
+            this.notes = cg.getNotes();
+            this.priority = cg.getPriority();
+            this.assignedBy = cg.getAssignedBy();
+        }
     }
 }

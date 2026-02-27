@@ -25,6 +25,7 @@ public interface AuditLogRepository extends JpaRepository<AuditLog, Long> {
     List<AuditLog> findByUserAndActionTypeOrderByActionDateDesc(User user, String actionType);
     List<AuditLog> findByChildAndActionTypeOrderByActionDateDesc(Child child, String actionType);
     Optional<AuditLog> findTopByActionTypeOrderByActionDateDesc(String actionType);
+    List<AuditLog> findAllByOrderByActionDateDesc();
 
     // find audit logs in a date range
     @Query("SELECT a FROM AuditLog a WHERE a.actionDate >= :fromDate AND a.actionDate <= :toDate " +

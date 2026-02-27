@@ -68,4 +68,5 @@ public interface GoalRepository extends JpaRepository<Goal, String> {
     @Modifying
     @Query("DELETE FROM Goal g WHERE g.isCustom = false")
     int deleteByIsCustomFalse();
+
 }

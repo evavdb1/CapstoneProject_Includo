@@ -1,0 +1,162 @@
+<div class="import-container">
+
+  <div class="page-header">
+    <h2>Doelen Importeren</h2>
+  </div>
+
+  <div class="error" *ngIf="error">{{ error }}</div>
+
+  <!-- STEP: loading status -->
+  <div class="loading" *ngIf="loadingStatus">Status laden...</div>
+
+  <!-- STEP: status -->
+  <div *ngIf="!loadingStatus && step === 'status'">
+
+    <div class="section">
+      <div class="section-title">Huidige Status</div>
+      <div class="section-body">
+
+        <div class="status-row" *ngIf="importStatus?.imported">
+          <span class="status-badge imported">✓ Doelen aanwezig</span>
+          <span class="status-detail">Geïmporteerd op {{ importStatus!.importDate }} door {{ importStatus!.importedBy }}</span>
+        </div>
+
+        <div class="status-row" *ngIf="!importStatus?.imported">
+          <span class="status-badge not-imported">✗ Nog geen doelen geïmporteerd</span>
+        </div>
+
+        <div class="warn-box" *ngIf="importStatus?.imported">
+          <span class="warn-icon">⚠</span>
+          <span>Een nieuwe import verwijdert alle bestaande overheidsdoelen. Eigen doelen blijven behouden. Deze actie kan niet ongedaan gemaakt worden.</span>
+        </div>
+
+        <div class="section-actions">
+          <button class="btn-primary" (click)="step = 'select-file'">
+            {{ importStatus?.imported ? 'Opnieuw Importeren' : 'Starten met Importeren' }}
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <!-- STEP: select file -->
+  <div *ngIf="step === 'select-file'">
+
+    <div class="section">
+      <div class="section-title">ODS Bestand Selecteren</div>
+      <div class="section-body">
+
+        <p class="description">
+          Selecteer het ODS bestand met overheidsdoelen. Alleen .ods bestanden zijn toegestaan.
+        </p>
+
+        <div class="file-picker">
+          <input type="file" accept=".ods" (change)="onFileSelected($event)" id="fileInput" />
+          <label for="fileInput" class="file-label">
+            {{ selectedFile ? selectedFile.name : 'Kies bestand...' }}
+          </label>
+        </div>
+
+        <div class="section-actions">
+          <button class="btn-small" (click)="step = 'status'">Annuleer</button>
+          <button class="btn-primary" (click)="proceedToImport()" [disabled]="!selectedFile">
+            Volgende
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <!-- STEP: confirm delete -->
+  <div *ngIf="step === 'confirm-delete'">
+
+    <div class="section">
+      <div class="section-title">Bevestig Verwijdering</div>
+      <div class="section-body">
+
+        <div class="confirm-warning">
+          <span class="warn-icon large">⚠</span>
+          <div>
+            <strong>Waarschuwing - Onomkeerbare actie</strong>
+            <p>Alle bestaande overheidsdoelen (Leerdoelen en Ontwikkelingsdoelen) worden verwijderd voor de nieuwe import.</p>
+            <p>Eigen doelen (BD_) blijven behouden.</p>
+            <p>Gekoppelde doelen aan kinderen kunnen beïnvloed worden.</p>
+            <p class="review-note">☛ Zorg dat je het juiste bestand hebt geselecteerd: <strong>{{ selectedFile?.name }}</strong></p>
+          </div>
+        </div>
+
+        <div class="section-actions">
+          <button class="btn-small" (click)="cancelDelete()">Annuleer</button>
+          <button class="btn-danger-primary" (click)="confirmDeleteAndImport()">
+            Verwijder en Importeer
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <!-- STEP: importing -->
+  <div *ngIf="step === 'importing'">
+    <div class="section">
+      <div class="section-title">Importeren</div>
+      <div class="section-body">
+        <div class="importing-status">
+          <span class="spinner">⟳</span>
+          <span>Bezig met importeren... even geduld.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP: result -->
+  <div *ngIf="step === 'result' && importResult">
+
+    <div class="section">
+      <div class="section-title">Resultaat</div>
+      <div class="section-body">
+
+        <div class="result-success" *ngIf="importResult.success">
+          <span class="result-icon">✓</span>
+          <strong>Import geslaagd</strong>
+        </div>
+
+        <div class="result-error" *ngIf="!importResult.success">
+          <span class="result-icon">✗</span>
+          <strong>Import mislukt</strong>
+        </div>
+
+        <div class="result-grid">
+          <div class="result-item">
+            <label>Totaal geïmporteerd</label>
+            <span>{{ importResult.totalImported }}</span>
+          </div>
+          <div class="result-item">
+            <label>Leerdoelen</label>
+            <span>{{ importResult.leerdoelenCount }}</span>
+          </div>
+          <div class="result-item">
+            <label>Ontwikkelingsdoelen</label>
+            <span>{{ importResult.ontwikkelingsdoelenCount }}</span>
+          </div>
+        </div>
+
+        <div class="result-message" *ngIf="importResult.message">
+          {{ importResult.message }}
+        </div>
+
+        <div class="section-actions">
+          <button class="btn-primary" (click)="startOver()">Terug naar Status</button>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+</div>

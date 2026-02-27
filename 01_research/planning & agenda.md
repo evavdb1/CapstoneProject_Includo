@@ -36,26 +36,29 @@
 ## Feb 2026 W3
 
 - Toevoegen functionaliteiten in back- en frontend
-- Werking en layout app optimaliseren en testen
+- Werking en flow app optimaliseren
+- Frontend .ts, .html, .css
 
 ---
 ## Feb 2026 W4        
 
-opstarten
+- Frontend .ts, .html, .css
 
 ---
 ## Maa 2026 W1
 
-- 
+- svz instructeur MA 02/03
+- testing
+- afwerking en clean up code
+- software klaar voor presentatie
 
 ---
 ## Maa 2026 W2           
-
-- Aanpassingen
-- Afwerking
-- To Do opmaken naar klant toe (deadline mei 2026)
+- ma 09/03 indienen app via gitHub
+- documentatie afwerken
+- presentatie maken
 
 ---
-## 13/03/2026            
+## do 12/03/2026 - 11u20            
 
-Presentatie
+presentatie

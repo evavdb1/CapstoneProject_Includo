@@ -95,4 +95,8 @@ export class ChildDetailComponent implements OnInit {
       }
     });
   }
+
+  goToList(): void {
+    this.router.navigate(['/children']);
+  }
 }

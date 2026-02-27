@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { authGuard } from './guards/auth-guard';
 import { LoginComponent } from './components/login/login.component';
 import { DashboardComponent } from './components/dashboard/dashboard.component';
 import { ContactComponent } from './components/contact/contact.component';
@@ -9,17 +10,26 @@ import { ChildDetailComponent } from './components/children/child-detail.compone
 import { ChildGoalsComponent } from './components/children/child-goal.component';
 import { ChildOverviewComponent } from './components/children/child-overview.component';
 import { ChildEvaluationsComponent } from './components/children/child-evaluations.component';
-import { authGuard } from './guards/auth-guard';
+import { BatchUpdateComponent} from './components/batch/batch-update.component';
+import { GoalsImportComponent } from './components/goals-import/goals-import.component';
+import { GoalsCatalogComponent} from './components/goals-catalog/goals-catalog.component';
+import { AuditComponent } from './components/audit/audit.component';
+import { SchoolsComponent } from './components/schools/schools.component';
+
 
 export const routes: Routes = [
   { path: '', redirectTo: '/dashboard', pathMatch: 'full' },
   { path: 'login', component: LoginComponent },
   { path: 'dashboard', component: DashboardComponent, canActivate: [authGuard] },
-  { path: 'contact', component: ContactComponent, canActivate: [authGuard] },
-  
+  { path: 'goals/import', component: GoalsImportComponent, canActivate: [authGuard] },
+//{ path: 'users',
+  { path: 'schools', component: SchoolsComponent, canActivate: [authGuard] },
+  { path: 'audit', component: AuditComponent, canActivate: [authGuard] },
   { path: 'children', component: ChildrenListComponent, canActivate: [authGuard] }, 
   { path: 'children/new', component: ChildFormComponent, canActivate: [authGuard] }, 
-  
+  { path: 'goals', component: GoalsCatalogComponent, canActivate: [authGuard] },  { path: 'batch-update', component: BatchUpdateComponent, canActivate: [authGuard] },
+  { path: 'contact', component: ContactComponent, canActivate: [authGuard] },
+
   // CHILD DETAIL AS PARENT ROUTE 
   { path: 'children/:id', 
     component: ChildDetailComponent, 
@@ -33,15 +43,6 @@ export const routes: Routes = [
       { path: 'edit', component: ChildFormComponent }, 
     ] 
   },
-/*
-  // Placeholder routes for maybe other navigation cards
-  { path: 'schools', redirectTo: '/dashboard' }, // TODO: implement SchoolsComponent
-  { path: 'users', redirectTo: '/dashboard' }, // TODO: implement UsersComponent
-  { path: 'goals', redirectTo: '/dashboard' }, // TODO: implement GoalsComponent
-  { path: 'goals/import', redirectTo: '/dashboard' }, // TODO: implement GoalsImportComponent
-  { path: 'goals/assign/:childId', redirectTo: '/dashboard' }, // TODO: implement GoalAssignComponent
-  { path: 'reports', redirectTo: '/dashboard' }, // TODO: implement ReportsComponent
-  { path: 'audit', redirectTo: '/dashboard' }, // TODO: implement AuditComponent
-*/  
+
   { path: '**', redirectTo: '/dashboard' }
 ];

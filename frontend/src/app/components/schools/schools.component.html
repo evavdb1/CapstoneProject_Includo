@@ -1,0 +1,107 @@
+<div class="schools-container">
+
+  <div class="page-header">
+    <h2>Scholen</h2>
+    <div class="header-actions">
+      <label class="toggle-label">
+        <input type="checkbox" [(ngModel)]="showInactive" />
+        Toon inactief
+      </label>
+      <button class="btn-primary" (click)="openCreateForm()">+ Nieuwe School</button>
+    </div>
+  </div>
+
+  <div class="error" *ngIf="error">{{ error }}</div>
+  <div class="loading" *ngIf="loading">Laden...</div>
+
+  <div *ngIf="!loading">
+
+    <!-- Create/Edit form -->
+    <div class="section" *ngIf="showForm">
+      <div class="section-title">{{ editingSchool ? 'School Wijzigen' : 'Nieuwe School' }}</div>
+      <div class="section-body">
+
+        <div class="error" *ngIf="formError">{{ formError }}</div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Naam *</label>
+            <input type="text" [(ngModel)]="form.name" placeholder="Schoolnaam" />
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" [(ngModel)]="form.email" placeholder="school@email.be" />
+          </div>
+          <div class="form-group">
+            <label>Adres</label>
+            <input type="text" [(ngModel)]="form.address" placeholder="Straat en nummer, gemeente" />
+          </div>
+          <div class="form-group">
+            <label>Telefoon</label>
+            <input type="text" [(ngModel)]="form.phone" placeholder="+32 ..." />
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button class="btn-small" (click)="cancelForm()">Annuleer</button>
+          <button class="btn-primary" (click)="saveSchool()" [disabled]="saving || !form.name">
+            {{ saving ? 'Bezig...' : (editingSchool ? 'Opslaan' : 'Aanmaken') }}
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Schools list -->
+    <div class="section">
+      <div class="section-title">
+        <span>{{ visibleSchools.length }} {{ showInactive ? 'scholen' : 'actieve scholen' }}</span>
+      </div>
+      <div class="table-wrapper">
+        <table class="schools-table">
+          <thead>
+            <tr>
+              <th>Naam</th>
+              <th>Email</th>
+              <th>Telefoon</th>
+              <th>Adres</th>
+              <th>Status</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let school of visibleSchools" [class.inactive-row]="!school.active">
+              <td class="name-cell">{{ school.name }}</td>
+              <td>
+                <a *ngIf="school.email" href="mailto:{{ school.email }}">{{ school.email }}</a>
+                <span *ngIf="!school.email">-</span>
+              </td>
+              <td>{{ school.phone || '-' }}</td>
+              <td>{{ school.address || '-' }}</td>
+              <td>
+                <span class="status-badge" [class.active]="school.active" [class.inactive-badge]="!school.active">
+                  {{ school.active ? 'Actief' : 'Inactief' }}
+                </span>
+              </td>
+              <td class="actions-cell">
+                <button *ngIf="school.active" class="btn-small" (click)="openEditForm(school)">Wijzig</button>
+                <button *ngIf="school.active" class="btn-small btn-danger"
+                  (click)="deactivateSchool(school)">Deactiveer</button>
+                <button *ngIf="!school.active" class="btn-small" (click)="reactivateSchool(school)">Reactiveer</button>
+                <button *ngIf="school.active" class="btn-small" (click)="downloadBatchReport(school)"
+                  [disabled]="downloadingReportFor === school.id">
+                  {{ downloadingReportFor === school.id ? 'Bezig...' : 'Rapporten ZIP' }}
+                </button>
+              </td>
+            </tr>
+            <tr *ngIf="visibleSchools.length === 0">
+              <td colspan="6" class="no-results">Geen scholen gevonden</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+
+</div>

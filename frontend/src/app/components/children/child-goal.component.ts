@@ -33,7 +33,7 @@ interface ChildGoal {
   standalone: true,
   imports: [CommonModule, FormsModule],
   templateUrl: './child-goal.component.html',
-  styleUrls: ['./child-goal.component.css']
+  styleUrls: ['./child-goal.component.css'],
 })
 export class ChildGoalsComponent implements OnInit {
 
@@ -42,6 +42,7 @@ export class ChildGoalsComponent implements OnInit {
   filteredGoals: ChildGoal[] = [];
   loading = true;
   error = '';
+  assignTargetDate = '';
 
   selectedStatus = 'ALL';
   statusOptions = [
@@ -63,6 +64,10 @@ export class ChildGoalsComponent implements OnInit {
   pageSize = 20;
   currentPage = 0;
   pagedResults: Goal[] = [];
+
+  showCustomGoalForm = false;
+  customGoal = { doel: '', domein: '', subdomein: '' };
+  creatingCustomGoal = false;
 
   constructor(
     private api: ApiService,
@@ -168,6 +173,7 @@ export class ChildGoalsComponent implements OnInit {
       this.searchSubdomains = [];
       if (this.searchDomains.length === 0) this.loadDomains();
     }
+    this.assignTargetDate = '';
   }
 
   loadDomains(): void {
@@ -213,11 +219,15 @@ export class ChildGoalsComponent implements OnInit {
 
   assignGoal(goal: Goal): void {
     this.assigning = true;
-    this.api.post(`/children/${this.child.id}/goals`, { goalId: goal.doelId }).subscribe({
+    const payload: any = { goalId: goal.doelId };
+    if (this.assignTargetDate) payload.targetDate = this.assignTargetDate;
+
+    this.api.post(`/children/${this.child.id}/goals`, payload).subscribe({
       next: () => {
         this.assigning = false;
         this.showAssignPanel = false;
         this.searchResults = [];
+        this.assignTargetDate = '';
         this.loadGoals();
       },
       error: () => {
@@ -253,5 +263,43 @@ export class ChildGoalsComponent implements OnInit {
     const start = this.currentPage * this.pageSize;
     this.pagedResults = this.searchResults.slice(start, start + this.pageSize);
     document.querySelector('.search-results')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  toggleCustomGoalForm(): void {
+    this.showCustomGoalForm = !this.showCustomGoalForm;
+    this.customGoal = { doel: '', domein: '', subdomein: '' };
+  }
+
+  createAndAssignCustomGoal(): void {
+    if (!this.customGoal.doel || !this.customGoal.domein) {
+      this.error = 'Doel en domein zijn verplicht';
+      return;
+    }
+    this.creatingCustomGoal = true;
+
+    this.api.post<Goal>('/goals/custom', this.customGoal).subscribe({
+      next: (goal) => {
+        // immediately assign to child
+        this.api.post(`/children/${this.child.id}/goals`, { goalId: goal.doelId }).subscribe({
+          next: () => {
+            this.creatingCustomGoal = false;
+            this.showCustomGoalForm = false;
+            this.showAssignPanel = false;
+            this.loadGoals();
+            this.cdr.detectChanges();
+          },
+          error: () => {
+            this.error = 'Doel aangemaakt maar toewijzing mislukt';
+            this.creatingCustomGoal = false;
+            this.cdr.detectChanges();
+          }
+        });
+      },
+      error: () => {
+        this.error = 'Fout bij aanmaken eigen doel';
+        this.creatingCustomGoal = false;
+        this.cdr.detectChanges();
+      }
+    });
   }
 }

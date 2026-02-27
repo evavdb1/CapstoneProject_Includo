@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -19,7 +19,8 @@ export class LoginComponent {
 
   constructor(
     private authService: AuthService,
-    private router: Router
+    private router: Router,
+    private cdr: ChangeDetectorRef
   ) {
 
     if (this.authService.isLoggedIn()) {
@@ -44,6 +45,7 @@ export class LoginComponent {
         this.loading = false;
         this.error = 'Ongeldige gebruikersnaam of wachtwoord';
         console.error('Login error:', err);
+        this.cdr.detectChanges();
       }
     });
   }
