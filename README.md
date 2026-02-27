@@ -10,4 +10,5 @@ Opmerkingen mee te geven aan gebruikers:
   * Verschillende rollen, flow & permissions per rol
   * batch update (leerjaar of schooljaar) door Leerondersteuner, admin en Directuer
   * banner en logo gebruiker opslaan in frontend/src/assets/
+  * Log export + track per kind in audit in kader van GDPR
 --------------------------------------------------------------------------------
