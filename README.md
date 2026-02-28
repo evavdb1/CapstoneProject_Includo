@@ -12,4 +12,5 @@ Opmerkingen mee te geven aan gebruikers:
   * banner en logo gebruiker opslaan in frontend/src/assets/
   * Log export + track per kind in audit in kader van GDPR
   * Paswoord vergeten? contacteer admin, die doet in user-nav een 'reset pw'. Geeft code mee met user, die kan er 1 keer mee inloggen en dan bij contact-nav paswoord wijzigen
+  * Alle gegenereerde rapporten en zip's komen terecht in pc's Downloads map. (Of daar waar je hebt ingesteld dat je downloads terecht komen)
 --------------------------------------------------------------------------------
