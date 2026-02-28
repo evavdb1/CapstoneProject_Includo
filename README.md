@@ -11,4 +11,5 @@ Opmerkingen mee te geven aan gebruikers:
   * batch update (leerjaar of schooljaar) door Leerondersteuner, admin en Directuer
   * banner en logo gebruiker opslaan in frontend/src/assets/
   * Log export + track per kind in audit in kader van GDPR
+  * Paswoord vergeten? contacteer admin, die doet in user-nav een 'reset pw'. Geeft code mee met user, die kan er 1 keer mee inloggen en dan bij contact-nav paswoord wijzigen
 --------------------------------------------------------------------------------
