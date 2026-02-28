@@ -3,10 +3,6 @@ package org.evavdb1.includo.entities;
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
 
-/**
- * AuditLog entity - tracks all user actions and data access for GDPR compliance and security
- * Records who did what, when, and on which child's data
- */
 
 @Entity
 @Table(name = "audit_logs", indexes = {

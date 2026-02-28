@@ -13,11 +13,6 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
 import java.util.Optional;
 
-/**
- * Service for Goal management
- * Handles government goals and custom goal creation
- */
-
 @Service
 @Transactional
 public class GoalService {
@@ -31,31 +26,14 @@ public class GoalService {
         this.auditService = auditService;
     }
 
-
-    /**
-     * Get goal by ID
-     */
     public Optional<Goal> getGoalById(String doelId) {
         return goalRepository.findByDoelId(doelId);
     }
 
-    /**
-     * Get all active goals
-     */
     public List<Goal> getAllActiveGoals() {
         return goalRepository.findByActiefTrue();
     }
 
-    /**
-     * Save or update goal (used for import)
-     */
-    public Goal saveGoal(Goal goal) {
-        return goalRepository.save(goal);
-    }
-
-    /**
-     * Deactivate goal (soft delete)
-     */
     public void deactivateGoal(String doelId, User currentUser) {
         Goal goal = goalRepository.findByDoelId(doelId)
                 .orElseThrow(() -> new ResourceNotFoundException("Goal not found: " + doelId));
@@ -67,9 +45,6 @@ public class GoalService {
                 "Deactivated goal: " + doelId, "Goal", goal.getDoelId());
     }
 
-    /**
-     * Reactivate goal
-     */
     public void reactivateGoal(String doelId, User currentUser) {
         Goal goal = goalRepository.findByDoelId(doelId)
                 .orElseThrow(() -> new ResourceNotFoundException("Goal not found: " + doelId));
@@ -80,7 +55,6 @@ public class GoalService {
         auditService.logAction(currentUser, "REACTIVATE_GOAL",
                 "Reactivated goal: " + doelId, "Goal", goal.getDoelId());
     }
-
 
     /**
      * Advanced search with all filters
@@ -98,9 +72,6 @@ public class GoalService {
         return goalRepository.findByAdvancedSearch(domein, subdomein, keyword, typeDoel, isCustom);
     }
 
-    /**
-     * Simple keyword search
-     */
     public List<Goal> searchByKeyword(String keyword) {
         if (keyword == null || keyword.trim().isEmpty()) {
             return getAllActiveGoals();
@@ -108,18 +79,10 @@ public class GoalService {
         return goalRepository.searchByKeyword(keyword);
     }
 
-    /**
-     * Get all unique domains for dropdown
-     * Frontend: populate domain dropdown
-     */
     public List<String> getAllDomains() {
         return goalRepository.findAllUniqueDomains();
     }
 
-    /**
-     * Get subdomains for a domain (cascading dropdown)
-     * Frontend: when domain selected, populate subdomain dropdown
-     */
     public List<String> getSubdomainsForDomain(String domein) {
         if (domein == null || domein.trim().isEmpty()) {
             return List.of();
@@ -127,65 +90,30 @@ public class GoalService {
         return goalRepository.findUniqueSubdomainsByDomain(domein);
     }
 
-
-    /**
-     * Get goals by domain
-     */
     public List<Goal> getGoalsByDomain(String domein) {
         return goalRepository.findByDomeinAndActiefTrue(domein);
     }
 
-    /**
-     * Get goals by domain and subdomain
-     */
     public List<Goal> getGoalsByDomainAndSubdomain(String domein, String subdomein) {
         return goalRepository.findByDomeinAndSubdomeinAndActiefTrue(domein, subdomein);
     }
 
-    /**
-     * Get goals by type (Leerdoel vs Ontwikkelingsdoel)
-     */
     public List<Goal> getGoalsByType(String typeDoel) {
         return goalRepository.findByTypeDoel(typeDoel);
     }
 
-    /**
-     * Get government goals only
-     */
     public List<Goal> getGovernmentGoals() {
         return goalRepository.findByTypeDoel("Leerdoel");
     }
 
-    /**
-     * Get custom goals only
-     */
     public List<Goal> getCustomGoals() {
         return goalRepository.findByIsCustomTrueAndActiefTrue();
     }
 
-    /**
-     * Get custom goals created by a user
-     */
-    public List<Goal> getCustomGoalsByCreator(User creator) {
-        return goalRepository.findByCreatedByAndIsCustomTrue(creator);
-    }
-
-
-    /**
-     * Create a custom ontwikkelingsdoel (BD_XX_001 format)
-     * Frontend: form with domain, subdomain, goal description
-     *
-     * @param doel - Goal description (required)
-     * @param domein - Domain (required)
-     * @param subdomein - Subdomain (optional)
-     * @param currentUser - Who is creating (must be LEERKRACHT/ZORGLEERKRACHT/LEERONDERSTEUNER/ADMIN)
-     * @return Created goal
-     */
     public Goal createCustomGoal(String doel, String domein, String subdomein, User currentUser) {
         if (!currentUser.canCreateCustomGoals()) {
             throw new BusinessRuleException("User does not have permission to create custom goals");
         }
-
         if (doel == null || doel.trim().isEmpty()) {
             throw new ValidationException("Goal", "Goal descriptions is required");
         }
@@ -213,10 +141,6 @@ public class GoalService {
         return savedGoal;
     }
 
-    /**
-     * Update custom goal
-     * Only creator or ADMIN can update
-     */
     public Goal updateCustomGoal(String doelId, String doel, String domein,
                                  String subdomein, User currentUser) {
         Goal goal = goalRepository.findByDoelId(doelId)
@@ -225,12 +149,10 @@ public class GoalService {
         if (!goal.getIsCustom()) {
             throw new BusinessRuleException("Cannot update government goals");
         }
-
         if (!currentUser.getRole().name().equals("ADMIN") &&
                 !goal.getCreatedBy().getId().equals(currentUser.getId())) {
             throw new BusinessRuleException("Only admin can update this goal");
         }
-
         if (doel != null && !doel.trim().isEmpty()) {
             goal.setDoel(doel);
         }
@@ -250,30 +172,14 @@ public class GoalService {
     }
 
 
-    /**
-     * Check if goal exists
-     */
-    public boolean goalExists(String doelId) {
-        return goalRepository.existsByDoelIdAndActiefTrue(doelId);
-    }
-
-    /**
-     * Count total active goals
-     */
     public long countActiveGoals() {
         return goalRepository.findByActiefTrue().size();
     }
 
-    /**
-     * Count custom goals
-     */
     public long countCustomGoals() {
         return goalRepository.findByIsCustomTrueAndActiefTrue().size();
     }
 
-    /**
-     * Count government goals
-     */
     public long countGovernmentGoals() {
         return goalRepository.findByTypeDoel("Leerdoel").size();
     }

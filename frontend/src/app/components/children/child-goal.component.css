@@ -89,15 +89,19 @@
 
 .search-result-item {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 0.5rem 0.75rem;
-  border-bottom: 1px solid #e0d8ec;
-  font-size: 13px;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 0.6rem 0.75rem;
+  border-bottom: 2px solid #e0d8ec;
+  background: white;
 }
 
 .search-result-item:last-child {
   border-bottom: none;
+}
+
+.search-result-item:hover {
+  background: #faf8ff;
 }
 
 .result-info {
@@ -109,7 +113,46 @@
 
 .result-text {
   color: #4a4a4a;
+  font-size: 13px;
 }
+
+.goal-id {
+  font-family: monospace;
+  font-size: 12px;
+  font-weight: bold;
+  color: white;
+  background: #7a6a92;
+  padding: 1px 6px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.result-actions {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.result-actions input[type="date"] {
+  padding: 0.2rem 0.4rem;
+  border: 1px solid #b0a0c8;
+  font-family: inherit;
+  font-size: 12px;
+}
+
+.btn-assign {
+  background: #7a6a92;
+  color: white;
+  border: none;
+  padding: 0.3rem 0.8rem;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.btn-assign:hover { background: #9b8bb3; }
+.btn-assign:disabled { background: #c0b0d8; cursor: not-allowed; }
 
 /* ── Status/error/loading ── */
 .error {
@@ -339,37 +382,52 @@
 }
 
 .type-ontwikkeling {
-  color: #6a1b9a;
-  border-color: #6a1b9a;
-  background: #f3e5f5;
+  color: #9a981b;
+  border-color: #9a981b;
+  background: #f8f8a9;
 }
 
 .type-custom {
-  color: #e65100;
-  border-color: #e65100;
-  background: #fff3e0;
+  color: #3e8638;
+  border-color: #31612c;
+  background: #dffcd4;
 }
 
 .search-count {
   padding: 0.3rem 0.75rem;
-  font-size: 12px;
+  font-size: 14px;
+  font-weight: bold;
   color: #7a6a92;
   background: #faf8ff;
   border-bottom: 1px solid #e0d8ec;
 }
 
 .assign-panel {
-  border: 2px solid #7a6a92;  /* thicker border */
-  background: #f0ecf8;         /* light purple background */
+  border: 2px solid #7a6a92;  
+  background: #f0ecf8;        
 }
 
 .filter-section {
   border: 2px solid #b0a0c8;
-  margin-top: 1.5rem;          /* clear gap above filter */
+  margin-top: 1.5rem;          
 }
 
 .filter-inner {
-  background: white;           /* white vs purple panel */
+  background: white;           
+}
+
+.filter-row {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 0.5rem;
+}
+
+.filter-actions {
+  display: flex;
+  gap: 0.4rem;
+  margin-left: auto;
 }
 
 .pagination {

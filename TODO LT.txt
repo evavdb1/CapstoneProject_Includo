@@ -13,7 +13,6 @@ FIRST:
 4. Audit logs
 
 5. Leerlingen
-leerlingen niet zichtbaar bij dir/lk/zlk ??
 
 6. doelen catalog (iedereen) + aanmaken (beperkt)
 
@@ -23,10 +22,11 @@ leerlingen niet zichtbaar bij dir/lk/zlk ??
 
 -------------------------------------------------------
 ## SMALL
-- gebruiker-logo plaatsen waar nodig / includo-logo waar het moet blijven.
+- gebruiker-logo plaatsen waar nodig
+  includo-logo waar het moet blijven
+  separate logo & icon.
 - update architecture
 - alle files overlopen (back & front) --> markeren architecture
-- check if there's auto fill date upload IAC.
 
 ## BIG
 - Bij de ontw doelen de naam van leerling invoegen vooraan de zin...?
@@ -36,11 +36,9 @@ leerlingen niet zichtbaar bij dir/lk/zlk ??
     * enable frame options (L179)
 - childId (LL-2026-0001) aanpassen aan nummering eigen aan centrum of scholengroep? of enkel voor app?
 - impact (optioneel) field 'type' in entity?
-- revive child (undo soft delete)
 
 ## END
 - adjust all documentation
-- adjust tree
 - db schema in documentatie
 
 - Database migrations (Flyway/Liquibase)

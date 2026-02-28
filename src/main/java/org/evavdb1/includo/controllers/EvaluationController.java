@@ -2,7 +2,6 @@ package org.evavdb1.includo.controllers;
 
 import jakarta.validation.Valid;
 import org.evavdb1.includo.dto.request.AddEvaluationRequest;
-import org.evavdb1.includo.dto.request.UpdateEvaluationRequest;
 import org.evavdb1.includo.dto.response.EvaluationResponse;
 import org.evavdb1.includo.entities.Evaluation;
 import org.evavdb1.includo.entities.User;
@@ -19,11 +18,6 @@ import org.springframework.web.bind.annotation.*;
 import java.time.LocalDate;
 import java.util.List;
 
-/**
- * Evaluation Controller
- * Handles adding and managing evaluations/assessments
- */
-
 @RestController
 @RequestMapping("/api")
 public class EvaluationController {
@@ -34,7 +28,6 @@ public class EvaluationController {
     /**
      * Add evaluation to child-goal
      * POST /api/child-goals/{childGoalId}/evaluations
-     *
      * Permissions: ADMIN, LEERONDERSTEUNER, ZORGLEERKRACHT, LEERKRACHT
      */
     @PostMapping("/child-goals/{childGoalId}/evaluations")
@@ -153,28 +146,6 @@ public class EvaluationController {
     }
 
     /**
-     * Get my evaluations in date range
-     * GET /api/evaluations/my-evaluations/by-date?from={from}&to={to}
-     */
-    @GetMapping("/evaluations/my-evaluations/by-date")
-    public ResponseEntity<List<EvaluationResponse>> getMyEvaluationsByDateRange(
-            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate from,
-            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate to) {
-
-        User currentUser = JwtAuthenticationFilter.getCurrentUser();
-
-        List<Evaluation> evaluations = evaluationService.getEvaluationsByUserAndDateRange(
-                currentUser, from, to
-        );
-
-        List<EvaluationResponse> responses = evaluations.stream()
-                .map(EvaluationMapper::toResponse)
-                .toList();
-
-        return ResponseEntity.ok(responses);
-    }
-
-    /**
      * Get evaluations by type
      * GET /api/evaluations/by-type?type={type}
      */
@@ -190,52 +161,8 @@ public class EvaluationController {
     }
 
     /**
-     * Get evaluation by ID
-     * GET /api/evaluations/{id}
-     */
-    @GetMapping("/evaluations/{id}")
-    public ResponseEntity<EvaluationResponse> getEvaluation(@PathVariable Long id) {
-        User currentUser = JwtAuthenticationFilter.getCurrentUser();
-
-        Evaluation evaluation = evaluationService.getEvaluationById(id, currentUser)
-                .orElseThrow(() -> new ResourceNotFoundException("Evaluation not found"));
-
-        EvaluationResponse response = EvaluationMapper.toResponse(evaluation);
-        return ResponseEntity.ok(response);
-    }
-
-    /**
-     * Update evaluation
-     * PUT /api/evaluations/{id}
-     *
-     * Only creator or ADMIN can update
-     * Permissions: ADMIN, LEERONDERSTEUNER, ZORGLEERKRACHT, LEERKRACHT
-     */
-    @PutMapping("/evaluations/{id}")
-    @PreAuthorize("hasAnyRole('ADMIN', 'LEERONDERSTEUNER', 'ZORGLEERKRACHT', 'LEERKRACHT')")
-    public ResponseEntity<EvaluationResponse> updateEvaluation(
-            @PathVariable Long id,
-            @Valid @RequestBody UpdateEvaluationRequest request) {
-
-        User currentUser = JwtAuthenticationFilter.getCurrentUser();
-
-        Evaluation evaluation = evaluationService.updateEvaluation(
-                id,
-                request.getComment(),
-                request.getEvaluationDate(),
-                request.getProgressLevel(),
-                request.getEvaluationType(),
-                currentUser
-        );
-
-        EvaluationResponse response = EvaluationMapper.toResponse(evaluation);
-        return ResponseEntity.ok(response);
-    }
-
-    /**
      * Delete evaluation
      * DELETE /api/evaluations/{id}
-     *
      * Only creator or ADMIN can delete
      * Permissions: ADMIN, LEERONDERSTEUNER, ZORGLEERKRACHT, LEERKRACHT
      */
@@ -249,16 +176,4 @@ public class EvaluationController {
         return ResponseEntity.noContent().build();
     }
 
-    /**
-     * Count evaluations for a child-goal
-     * GET /api/child-goals/{childGoalId}/evaluations/count
-     */
-    @GetMapping("/child-goals/{childGoalId}/evaluations/count")
-    public ResponseEntity<Long> countEvaluations(@PathVariable Long childGoalId) {
-        User currentUser = JwtAuthenticationFilter.getCurrentUser();
-
-        long count = evaluationService.countEvaluations(childGoalId, currentUser);
-
-        return ResponseEntity.ok(count);
-    }
 }

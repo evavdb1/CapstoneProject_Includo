@@ -29,10 +29,6 @@ import java.util.stream.Collectors;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipOutputStream;
 
-/**
- * Report Service
- * Generates PDF reports for children's progress
- */
 @Service
 public class ReportService {
 
@@ -141,9 +137,6 @@ public class ReportService {
         }
     }
 
-    /**
-     * Generate year-end report for single child
-     */
     private byte[] generateYearEndReport(Child child) {
         try {
             ByteArrayOutputStream baos = new ByteArrayOutputStream();
@@ -167,9 +160,6 @@ public class ReportService {
         }
     }
 
-    /**
-     * Add header with logo and title
-     */
     private void addHeader(Document document, String title) {
         Table headerTable = new Table(2);
         headerTable.setWidth(UnitValue.createPercentValue(100));
@@ -211,9 +201,6 @@ public class ReportService {
         document.add(new Paragraph("\n"));
     }
 
-    /**
-     * Add child information block
-     */
     private void addChildInfo(Document document, Child child) {
         Paragraph sectionTitle = new Paragraph("Leerling")
                 .setFontSize(14)
@@ -237,9 +224,6 @@ public class ReportService {
         document.add(new Paragraph("\n"));
     }
 
-    /**
-     * Add goals summary (1 per subdomain, highest ID)
-     */
     private void addGoalsSummary(Document document, Child child, boolean includeFullText) {
         Paragraph sectionTitle = new Paragraph("Doelen")
                 .setFontSize(14)
@@ -284,9 +268,6 @@ public class ReportService {
         document.add(new Paragraph("\n"));
     }
 
-    /**
-     * Add selected evaluations
-     */
     private void addSelectedEvaluations(Document document, Child child, List<Long> evaluationIds) {
         if (evaluationIds == null || evaluationIds.isEmpty()) {
             return;
@@ -319,9 +300,6 @@ public class ReportService {
         document.add(new Paragraph("\n"));
     }
 
-    /**
-     * Add year-end goals summary (only IDs)
-     */
     private void addYearEndGoalsSummary(Document document, Child child) {
         Paragraph sectionTitle = new Paragraph("Doelen (Overzicht)")
                 .setFontSize(14)
@@ -346,9 +324,6 @@ public class ReportService {
         document.add(new Paragraph("\n"));
     }
 
-    /**
-     * Add year-end evaluations (Formeel & Test only)
-     */
     private void addYearEndEvaluations(Document document, Child child) {
         Paragraph sectionTitle = new Paragraph("Evaluaties (formeel of test)")
                 .setFontSize(14)
@@ -387,9 +362,6 @@ public class ReportService {
         document.add(table);
     }
 
-    /**
-     * Add footer with generation date
-     */
     private void addFooter(Document document) {
         Paragraph footer = new Paragraph("Gegenereerd met Includo op: " +
                 LocalDate.now().format(DateTimeFormatter.ofPattern("dd/MM/yyyy")))
@@ -400,9 +372,6 @@ public class ReportService {
         document.add(footer);
     }
 
-    /**
-     * Helper: Create header cell
-     */
     private Cell createHeaderCell(String text) {
         return new Cell()
                 .add(new Paragraph(text).setBold().setFontSize(10))
@@ -411,9 +380,6 @@ public class ReportService {
                 .setPadding(5);
     }
 
-    /**
-     * Helper: Create data cell
-     */
     private Cell createDataCell(String text) {
         return new Cell()
                 .add(new Paragraph(text != null ? text : "-").setFontSize(9))
@@ -421,9 +387,6 @@ public class ReportService {
                 .setBorder(new SolidBorder(LIGHT_GREY, 1));
     }
 
-    /**
-     * Helper: Add info row to table
-     */
     private void addInfoRow(Table table, String label, String value) {
         table.addCell(new Cell().add(new Paragraph(label).setBold().setFontSize(10))
                 .setBorder(Border.NO_BORDER));

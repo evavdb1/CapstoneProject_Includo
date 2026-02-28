@@ -20,8 +20,8 @@ interface AdminContact {
 export class ContactComponent implements OnInit {
 
   adminContact: AdminContact = {
-    name: 'Beheerder',
-    email: 'admin@school.be',
+    name: 'Admin&Beheer uit .ts',
+    email: 'contact@includo.be',
     phone: '+32 123 45 67 89'
   };
 

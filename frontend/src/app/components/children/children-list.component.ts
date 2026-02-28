@@ -18,19 +18,18 @@ export class ChildrenListComponent implements OnInit {
   filteredChildren: ChildSummary[] = [];
   loading = true;
   error = '';
-
   searchTerm = '';
-  showActiveOnly = true;
-
   userSchoolId: number | null = null;
   isAdmin = false;
+  archiveSearchId = '';
+  archiveError = '';
 
   constructor(
     private apiService: ApiService,
     private authService: AuthService,
     private router: Router,
     private cdr: ChangeDetectorRef
-  ) {}
+  ) { }
 
   ngOnInit(): void {
     const currentUser = this.authService.currentUserValue;
@@ -72,10 +71,7 @@ export class ChildrenListComponent implements OnInit {
       const schoolMatch =
         !this.userSchoolId || child.schoolId === this.userSchoolId;
 
-      const activeMatch =
-        !this.showActiveOnly || true;
-
-      return searchMatch && schoolMatch && activeMatch;
+      return searchMatch && schoolMatch;
     });
   }
 
@@ -90,5 +86,23 @@ export class ChildrenListComponent implements OnInit {
   // ⭐ Clean navigation to detail page
   viewChild(id: number): void {
     this.router.navigate(['/children', id]);
+  }
+
+  searchArchive(): void {
+    if (!this.archiveSearchId) return;
+    this.archiveError = '';
+
+    this.apiService.get<any>(`/children/by-child-id/${this.archiveSearchId}`).subscribe({
+      next: (child) => {
+        if (child.active) {
+          this.archiveError = 'Dit kind is actief en staat in de lijst';
+          return;
+        }
+        this.router.navigate(['/children', child.id]);
+      },
+      error: () => {
+        this.archiveError = 'Kind niet gevonden';
+      }
+    });
   }
 }

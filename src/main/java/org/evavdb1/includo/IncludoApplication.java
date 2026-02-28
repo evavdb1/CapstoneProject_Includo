@@ -9,11 +9,7 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 @SpringBootApplication
 public class IncludoApplication {
 
-    /**
-     * Main entry point
-     *
-     * @param args Command line arguments
-     */
+
     public static void main(String[] args) {
 
         printBanner();
@@ -45,9 +41,7 @@ public class IncludoApplication {
         };
     }
 
-    /**
-     * Print application banner
-     */
+
     private static void printBanner() {
         System.out.println();
         System.out.println("  _____ _   _  _____ _      _    _ _____   ____  ");
@@ -62,9 +56,7 @@ public class IncludoApplication {
         System.out.println();
     }
 
-    /**
-     * Print startup complete message
-     */
+
     private static void printStartupComplete() {
         System.out.println();
         System.out.println("*** INCLUDO Application Started Successfully ***");

@@ -26,7 +26,6 @@ export class ChildFormComponent implements OnInit {
   loading = false;
   error = '';
 
-  // Form model (always fully initialized)
   formData: ChildRequest = {
     firstName: '',
     lastName: '',
@@ -40,12 +39,10 @@ export class ChildFormComponent implements OnInit {
     notes: ''
   };
 
-  // IAC document state
   hasIacDocument = false;
   iacFile: File | null = null;
   removeIac = false;
 
-  // School selection
   schools: School[] = [];
   userSchoolId: number | null = null;
   canSelectSchool = false;
@@ -60,15 +57,13 @@ export class ChildFormComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
-
-    // Determine user permissions
     const currentUser = this.auth.currentUserValue;
+
     if (currentUser) {
       this.userSchoolId = currentUser.schoolId || null;
       this.canSelectSchool = this.auth.hasRole(['ADMIN', 'LEERONDERSTEUNER', 'CLB'] as any);
     }
 
-    // Determine edit mode
     const id = this.route.snapshot.paramMap.get('id')
       || this.route.snapshot.parent?.paramMap.get('id');
 
@@ -77,13 +72,11 @@ export class ChildFormComponent implements OnInit {
       this.childId = Number(id);
       this.loadChild();
     } else {
-      // Default school for non-admins
       if (this.userSchoolId && !this.canSelectSchool) {
         this.formData.schoolId = this.userSchoolId;
       }
     }
 
-    // Load schools if needed
     if (this.canSelectSchool) {
       this.loadSchools();
     }
@@ -96,9 +89,7 @@ export class ChildFormComponent implements OnInit {
     });
   }
 
-  // -----------------------------
   // LOAD CHILD FOR EDIT MODE
-  // -----------------------------
   loadChild(): void {
     if (!this.childId) return;
 
@@ -107,7 +98,6 @@ export class ChildFormComponent implements OnInit {
     this.api.get<Child>(`/children/${this.childId}`).subscribe({
       next: (child) => {
 
-        // Normalize values to avoid nulls in form
         this.formData = {
           firstName: child.firstName,
           lastName: child.lastName,
@@ -133,9 +123,7 @@ export class ChildFormComponent implements OnInit {
     });
   }
 
-  // -----------------------------
   // IAC FILE HANDLING
-  // -----------------------------
   onFileSelected(event: any): void {
     const file = event.target.files[0];
     if (!file) return;
@@ -168,9 +156,7 @@ export class ChildFormComponent implements OnInit {
     });
   }
 
-  // -----------------------------
   // SUBMIT
-  // -----------------------------
   onSubmit(): void {
     if (!this.validateForm()) return;
 
@@ -205,8 +191,7 @@ export class ChildFormComponent implements OnInit {
 
     this.api.put<Child>(`/children/${this.childId}`, this.formData).subscribe({
       next: (updatedChild) => {
-        this.childState.child = updatedChild;  // update state immediately
-
+        this.childState.child = updatedChild;  
         if (this.removeIac) { this.deleteIacDocument(); return; }
         if (this.iacFile) { this.uploadIacDocument(this.childId!); return; }
 
@@ -215,6 +200,7 @@ export class ChildFormComponent implements OnInit {
       error: () => {
         this.error = 'Fout bij het wijzigen van kind';
         this.loading = false;
+        this.cdr.detectChanges();
       }
     });
   }
@@ -230,8 +216,13 @@ export class ChildFormComponent implements OnInit {
 
     this.api.post(`/children/${childId}/upload-iac`, fd).subscribe({
       next: () => {
-        this.hasIacDocument = true; // update local state
-        this.router.navigate(['/children', childId]);
+        this.api.get<any>(`/children/${childId}`).subscribe({
+          next: (child) => {
+            this.childState.child = child;
+            this.router.navigate(['/children', childId]);
+          },
+          error: () => this.router.navigate(['/children', childId])
+        });
       },
       error: () => {
         this.error = 'Kind gewijzigd, maar fout bij uploaden IAC document';
@@ -255,9 +246,7 @@ export class ChildFormComponent implements OnInit {
     });
   }
 
-  // -----------------------------
   // VALIDATION
-  // -----------------------------
   validateForm(): boolean {
     if (!this.formData.firstName || !this.formData.lastName) {
       this.error = 'Voor- en achternaam zijn verplicht';

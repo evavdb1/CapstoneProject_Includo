@@ -32,14 +32,14 @@
           </select>
           <input type="text" placeholder="Zoek op trefwoord..." [(ngModel)]="ldKeyword"
             (ngModelChange)="applyLdFilter()" />
+          <select [(ngModel)]="ldType" (ngModelChange)="applyLdFilter()">
+            <option value="">GC4 & GC6</option>
+            <option value="GC4">GC4 alleen</option>
+            <option value="GC6">GC6 alleen</option>
+          </select>
           <span class="result-count">{{ filteredLeerdoelen.length }} doelen</span>
-        </div>
 
-        <select [(ngModel)]="ldType" (ngModelChange)="applyLdFilter()">
-          <option value="">GC4 & GC6</option>
-          <option value="GC4">GC4 alleen</option>
-          <option value="GC6">GC6 alleen</option>
-        </select>
+        </div>
 
         <div class="loading" *ngIf="loadingLeerdoelen">Laden...</div>
 
@@ -178,7 +178,6 @@
                 <th>Domein</th>
                 <th>Doel</th>
                 <th>Aangemaakt door</th>
-                <th>Status</th>
                 <th *ngIf="canCreate()"></th>
               </tr>
             </thead>
@@ -188,16 +187,9 @@
                 <td>{{ goal.domein }}</td>
                 <td>{{ goal.doel }}</td>
                 <td>{{ goal.createdBy?.username || '-' }}</td>
-                <td>
-                  <span class="status-badge" [class.active]="goal.actief" [class.inactive-badge]="!goal.actief">
-                    {{ goal.actief ? 'Actief' : 'Inactief' }}
-                  </span>
-                </td>
                 <td class="actions-cell" *ngIf="canCreate()">
                   <button *ngIf="canEdit(goal) && goal.actief" class="btn-small"
                     (click)="openEditForm(goal)">Wijzig</button>
-                  <button *ngIf="canDeactivate() && goal.actief" class="btn-small btn-danger"
-                    (click)="deactivateGoal(goal)">Deactiveer</button>
                 </td>
               </tr>
             </tbody>

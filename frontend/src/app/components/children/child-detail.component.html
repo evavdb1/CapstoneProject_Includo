@@ -1,26 +1,21 @@
 <div class="container">
 
-  <!-- Loading state -->
   <div *ngIf="loading" class="loading">Laden...</div>
 
-  <!-- Error state -->
   <div *ngIf="error" class="error">{{ error }}</div>
 
-  <!-- Main content -->
   <div *ngIf="child && !loading">
 
-    <!-- Header with actions -->
     <div class="header">
       <h2>{{ child.firstName }} {{ child.lastName }}</h2>
 
       <div class="actions">
-        <button class="btn-small" (click)="editChild()">Wijzig</button>
-        <button class="btn-small btn-danger" (click)="deleteChild()">Verwijder</button>
+        <button *ngIf="canModify()" class="btn-small btn-danger" (click)="deleteChild()">Deactiveer</button>
+        <button *ngIf="canModify()" class="btn-small" (click)="editChild()">Wijzig</button>
         <button class="btn-small" (click)="goToList()">← Lijst</button>
       </div>
     </div>
 
-    <!-- Tabs -->
     <nav class="tabs">
       <a routerLink="overview" routerLinkActive="active">Overzicht</a>
       <a routerLink="goals" routerLinkActive="active">Doelen</a>
@@ -28,7 +23,6 @@
       <a routerLink="reports" routerLinkActive="active">Rapporten</a>
     </nav>
 
-    <!-- Child sub-routes -->
     <div class="workspace">
       <router-outlet></router-outlet>
     </div>

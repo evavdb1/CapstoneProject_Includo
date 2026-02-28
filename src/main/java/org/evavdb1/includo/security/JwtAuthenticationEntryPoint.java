@@ -12,11 +12,6 @@ import java.time.LocalDateTime;
 import java.util.HashMap;
 import java.util.Map;
 
-/**
- * JWT Authentication Entry Point
- * Handles authentication errors (401 Unauthorized)
- * Returns JSON error response instead of redirect to login page
- */
 
 @Component
 public class JwtAuthenticationEntryPoint implements AuthenticationEntryPoint {

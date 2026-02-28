@@ -13,11 +13,6 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
 import java.util.Optional;
 
-/**
- * Service for School management
- * ADMIN only can manage schools
- */
-
 @Service
 @Transactional
 public class SchoolService {
@@ -31,39 +26,23 @@ public class SchoolService {
         this.auditService = auditService;
     }
 
-    /**
-     * Get school by ID
-     */
+
     public Optional<School> getSchoolById(Long id) {
         return schoolRepository.findById(id);
     }
 
-    /**
-     * Get school by name
-     */
     public Optional<School> getSchoolByName(String name) {
         return schoolRepository.findByName(name);
     }
 
-    /**
-     * Get all active schools
-     * Frontend: populate school dropdown
-     */
     public List<School> getAllActiveSchools() {
         return schoolRepository.findByActiveTrue();
     }
 
-    /**
-     * Get all schools (including inactive)
-     */
     public List<School> getAllSchools() {
         return schoolRepository.findAll();
     }
 
-    /**
-     * Create a new school (ADMIN only)
-     * Frontend: form with name, address, phone, email
-     */
     public School createSchool(String name, String address, String phone,
                                String email, User currentUser) {
         if (!currentUser.getRole().name().equals("ADMIN")) {
@@ -91,9 +70,6 @@ public class SchoolService {
         return savedSchool;
     }
 
-    /**
-     * Update school (ADMIN only)
-     */
     public School updateSchool(Long id, String name, String address, String phone,
                                String email, User currentUser) {
         if (!currentUser.getRole().name().equals("ADMIN")) {
@@ -122,9 +98,6 @@ public class SchoolService {
         return updatedSchool;
     }
 
-    /**
-     * Deactivate school (soft delete - ADMIN only)
-     */
     public void deactivateSchool(Long id, User currentUser) {
         if (!currentUser.getRole().name().equals("ADMIN")) {
             throw new BusinessRuleException("Only admin can deactivate schools");
@@ -140,9 +113,6 @@ public class SchoolService {
                 "Deactivated school: " + school.getName(), "School", school.getId());
     }
 
-    /**
-     * Reactivate school (ADMIN only)
-     */
     public void reactivateSchool(Long id, User currentUser) {
         if (!currentUser.getRole().name().equals("ADMIN")) {
             throw new BusinessRuleException("Only admin can reactivate schools");
@@ -158,11 +128,6 @@ public class SchoolService {
                 "Reactivated school: " + school.getName(), "School", school.getId());
     }
 
-
-    /**
-     * Search schools by name
-     * Frontend: search box for school selection
-     */
     public List<School> searchSchools(String query) {
         if (query == null || query.trim().isEmpty()) {
             return getAllActiveSchools();
@@ -170,30 +135,7 @@ public class SchoolService {
         return schoolRepository.findByNameContainingIgnoreCase(query);
     }
 
-    /**
-     * Check if school exists by name
-     */
     public boolean schoolExists(String name) {
         return schoolRepository.existsByName(name);
     }
-
-
-    /**
-     * Create default schools (called on first startup)
-     * Creates: School Zee, School Stad, School Dorp
-     */
-    public void createDefaultSchools(User adminUser) {
-        String[] defaultSchools = {"School Zee", "School Stad", "School Dorp"};
-
-        for (String name : defaultSchools) {
-            if (!schoolRepository.existsByName(name)) {
-                School school = new School(name);
-                schoolRepository.save(school);
-
-                auditService.logAction(adminUser, "CREATE_DEFAULT_SCHOOL",
-                        "Created default school: " + name, "School", school.getId());
-            }
-        }
-    }
-
 }

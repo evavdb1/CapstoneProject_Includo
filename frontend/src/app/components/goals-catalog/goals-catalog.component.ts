@@ -94,10 +94,10 @@ export class GoalsCatalogComponent implements OnInit {
   loadOntwikkelingsdoelen(): void {
     this.loadingOntwikkeling = true;
     this.api.get<Goal[]>('/goals/by-type/Ontwikkelingsdoel').subscribe({
-        next: (goals) => {
-        this.ontwikkelingsdoelen = goals;
-        this.filteredOntwikkeling = [...goals];
-        this.odDomains = [...new Set(goals.map(g => g.domein))].sort();
+      next: (goals) => {
+        this.ontwikkelingsdoelen = goals.filter(g => g.doelId.startsWith('T'));
+        this.filteredOntwikkeling = [...this.ontwikkelingsdoelen]; 
+        this.odDomains = [...new Set(this.ontwikkelingsdoelen.map(g => g.domein))].sort();
         this.updatePagedOntwikkeling();
         this.loadingOntwikkeling = false;
         this.cdr.detectChanges();
@@ -270,15 +270,6 @@ export class GoalsCatalogComponent implements OnInit {
     });
   }
 
-  deactivateGoal(goal: Goal): void {
-    if (!confirm(`Weet je zeker dat je "${goal.doel}" wilt deactiveren?`)) return;
-
-    this.api.delete(`/goals/${goal.doelId}`).subscribe({
-      next: () => this.loadCustomGoals(),
-      error: () => this.error = 'Fout bij deactiveren doel'
-    });
-  }
-
   canEdit(goal: Goal): boolean {
     const user = this.auth.currentUserValue;
     if (!user) return false;
@@ -289,7 +280,4 @@ export class GoalsCatalogComponent implements OnInit {
     return this.auth.canModify();
   }
 
-  canDeactivate(): boolean {
-    return this.auth.isAdmin();
-  }
 }

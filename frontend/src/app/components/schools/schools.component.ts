@@ -149,7 +149,7 @@ export class SchoolsComponent implements OnInit {
 downloadBatchReport(school: School): void {
   this.downloadingReportFor = school.id;
 
-  this.api.getFile(`/children/report/year-end-batch/${school.id}`).subscribe({
+  this.api.getFile(`/reports/year-end-batch/${school.id}`).subscribe({
     next: (blob) => {
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');

@@ -168,20 +168,6 @@ tbody tr:hover {
   font-style: italic;
 }
 
-@media (max-width: 768px) {
-  .children-container {
-    padding: 1rem;
-  }
-  
-  .filters-section {
-    flex-direction: column;
-    align-items: stretch;
-  }
-  
-  .actions {
-    flex-direction: column;
-  }
-}
 .clickable-row {
   cursor: pointer;
 }
@@ -197,4 +183,58 @@ tbody tr:hover {
 
 .clickable-row:hover {
   background-color: #f5f5f5;
+}
+
+.section-title {
+  background: #7a6a92;
+  color: white;
+  padding: 0.3rem 0.6rem;
+  font-weight: bold;
+  font-size: 13px;
+  letter-spacing: 0.5px;
+}
+
+.archive-section {
+  margin-top: 3rem;
+  border: 1px solid #b0a0c8;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.archive-search {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  background: white;
+}
+
+.archive-search input {
+  flex: 1;
+  padding: 0.3rem 0.5rem;
+  border: 1px solid #b0a0c8;
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.archive-error {
+  padding: 0.3rem 0.75rem 0.75rem;
+  font-size: 12px;
+  color: #c33;
+  background: white;
+}
+
+
+@media (max-width: 768px) {
+  .children-container {
+    padding: 1rem;
+  }
+  
+  .filters-section {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .actions {
+    flex-direction: column;
+  }
 }

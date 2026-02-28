@@ -13,13 +13,6 @@ import org.springframework.boot.CommandLineRunner;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 
-/**
- * Data Initializer
- * Runs on application startup to create default data:
- * - Default schools (School Zee, School Stad, School Dorp)
- * - Admin user
- * - Optional: Sample users for testing
- */
 
 @Component
 public class DataInitializer implements CommandLineRunner {
@@ -61,12 +54,7 @@ public class DataInitializer implements CommandLineRunner {
         logger.info("*** Data Initialization complete ***");
     }
 
-    /**
-     * Create default schools
-     * - School Zee
-     * - School Stad
-     * - School Dorp
-     */
+
     private void createSchools() {
         logger.info("Creating default schools...");
 
@@ -108,13 +96,7 @@ public class DataInitializer implements CommandLineRunner {
         logger.info("Schools: {} created, {} already existed", created, existing);
     }
 
-    /**
-     * Create admin user
-     * Default credentials can be overridden in application.properties:
-     * - app.init.admin.username (default: admin)
-     * - app.init.admin.password (default: admin123)
-     * - app.init.admin.email (default: eva@includo.be)
-     */
+
     private void createAdminUser() {
         logger.info("Creating admin user...");
 
@@ -143,12 +125,7 @@ public class DataInitializer implements CommandLineRunner {
         logger.info("  Email: {}", adminEmail);
     }
 
-    /**
-     * Create sample users for testing
-     * Only runs if app.init.create-sample-data=true in application.properties
-     *
-     * Creates one user per role to test all functionality
-     */
+
     private void createSampleUsers() {
         logger.info("Creating sample users for testing...");
 
@@ -278,9 +255,7 @@ public class DataInitializer implements CommandLineRunner {
         logger.info("Default password for all sample users: password123");
     }
 
-    /**
-     * Helper method to create a user
-     */
+
     private User createUser(String username, String email, String firstName,
                             String lastName, UserRole role, School school) {
         String hashedPassword = passwordEncoder.encode("password123");
@@ -291,15 +266,4 @@ public class DataInitializer implements CommandLineRunner {
         return user;
     }
 
-    /**
-     * Print summary of created data
-     */
-    private void printSummary() {
-        long schoolCount = schoolRepository.count();
-        long userCount = userRepository.count();
-
-        logger.info("*** Database Summary: ***");
-        logger.info("  Schools: {}", schoolCount);
-        logger.info("  Users: {}", userCount);
-    }
 }

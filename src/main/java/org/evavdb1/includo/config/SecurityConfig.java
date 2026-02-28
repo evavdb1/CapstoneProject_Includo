@@ -23,10 +23,6 @@ import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 import java.util.Arrays;
 
-/**
- * Security Configuration
- * Configures JWT authentication, CORS, and endpoint security
- */
 
 @Configuration
 @EnableWebSecurity
@@ -42,17 +38,14 @@ public class SecurityConfig {
     @Autowired
     private JwtAuthenticationFilter jwtAuthenticationFilter;
 
-    /**
-     * Password encoder bean (BCrypt)
-     */
+
+
     @Bean
     public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
     }
 
-    /**
-     * Authentication provider
-     */
+
     @Bean
     public DaoAuthenticationProvider authenticationProvider() {
         DaoAuthenticationProvider authProvider = new DaoAuthenticationProvider();
@@ -61,18 +54,13 @@ public class SecurityConfig {
         return authProvider;
     }
 
-    /**
-     * Authentication manager bean
-     */
+
     @Bean
     public AuthenticationManager authenticationManager(AuthenticationConfiguration authConfig) throws Exception {
         return authConfig.getAuthenticationManager();
     }
 
-    /**
-     * CORS configuration
-     * Allow frontend to make requests from different origin
-     */
+
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration configuration = new CorsConfiguration();
@@ -111,10 +99,7 @@ public class SecurityConfig {
         return source;
     }
 
-    /**
-     * Security filter chain
-     * Configures which endpoints require authentication and which roles can access them
-     */
+
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
         http
@@ -178,6 +163,8 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.POST, "/api/evaluations").hasAnyRole("ADMIN", "LEERONDERSTEUNER", "ZORGLEERKRACHT", "LEERKRACHT")
                         .requestMatchers(HttpMethod.PUT, "/api/evaluations/**").hasAnyRole("ADMIN", "LEERONDERSTEUNER", "ZORGLEERKRACHT", "LEERKRACHT")
                         .requestMatchers(HttpMethod.DELETE, "/api/evaluations/**").hasAnyRole("ADMIN", "LEERONDERSTEUNER", "ZORGLEERKRACHT", "LEERKRACHT")
+
+                        .requestMatchers("/api/reports/**").authenticated()
 
                         // all other requests, require authentication
                         .anyRequest().authenticated()

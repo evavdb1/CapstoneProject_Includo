@@ -15,6 +15,7 @@ import { GoalsImportComponent } from './components/goals-import/goals-import.com
 import { GoalsCatalogComponent} from './components/goals-catalog/goals-catalog.component';
 import { AuditComponent } from './components/audit/audit.component';
 import { SchoolsComponent } from './components/schools/schools.component';
+import { UsersComponent } from './components/users/users.component';
 
 
 export const routes: Routes = [
@@ -22,7 +23,7 @@ export const routes: Routes = [
   { path: 'login', component: LoginComponent },
   { path: 'dashboard', component: DashboardComponent, canActivate: [authGuard] },
   { path: 'goals/import', component: GoalsImportComponent, canActivate: [authGuard] },
-//{ path: 'users',
+  { path: 'users', component: UsersComponent, canActivate: [authGuard] },
   { path: 'schools', component: SchoolsComponent, canActivate: [authGuard] },
   { path: 'audit', component: AuditComponent, canActivate: [authGuard] },
   { path: 'children', component: ChildrenListComponent, canActivate: [authGuard] }, 

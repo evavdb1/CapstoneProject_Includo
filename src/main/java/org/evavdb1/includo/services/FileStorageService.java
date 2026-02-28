@@ -21,11 +21,6 @@ import java.nio.file.StandardCopyOption;
 import java.time.LocalDate;
 import java.util.UUID;
 
-/**
- * File Storage Service
- * Handles uploading, downloading, and deleting IAC documents
- */
-
 @Service
 public class FileStorageService {
 
@@ -48,13 +43,7 @@ public class FileStorageService {
         }
     }
 
-    /**
-     * Store file and return the file path
-     *
-     * @param file Uploaded file
-     * @param childId Child ID for organizing files
-     * @return Stored file path
-     */
+
     public String storeFile(MultipartFile file, String childId) {
         validateFile(file);
 
@@ -86,12 +75,7 @@ public class FileStorageService {
         }
     }
 
-    /**
-     * Load file as Resource
-     *
-     * @param filePath File path (relative)
-     * @return File as Resource
-     */
+
     public Resource loadFileAsResource(String filePath) {
         try {
             Path file = this.fileStorageLocation.resolve(filePath).normalize();
@@ -107,11 +91,7 @@ public class FileStorageService {
         }
     }
 
-    /**
-     * Delete file
-     *
-     * @param filePath File path (relative)
-     */
+
     public void deleteFile(String filePath) {
         try {
             Path file = this.fileStorageLocation.resolve(filePath).normalize();
@@ -132,12 +112,7 @@ public class FileStorageService {
         }
     }
 
-    /**
-     * Check if file exists
-     *
-     * @param filePath File path (relative)
-     * @return true if file exists
-     */
+
     public boolean fileExists(String filePath) {
         try {
             Path file = this.fileStorageLocation.resolve(filePath).normalize();
@@ -147,12 +122,7 @@ public class FileStorageService {
         }
     }
 
-    /**
-     * Get file size
-     *
-     * @param filePath File path (relative)
-     * @return File size in bytes
-     */
+
     public long getFileSize(String filePath) {
         try {
             Path file = this.fileStorageLocation.resolve(filePath).normalize();
@@ -162,9 +132,7 @@ public class FileStorageService {
         }
     }
 
-    /**
-     * Validate uploaded file
-     */
+
     private void validateFile(MultipartFile file) {
         if (file.isEmpty()) {
             throw new FileUploadException("Cannot upload empty file");
@@ -186,18 +154,14 @@ public class FileStorageService {
         }
     }
 
-    /**
-     * Generate unique filename
-     */
+
     private String generateUniqueFilename(String childId, String extension) {
         String date = LocalDate.now().toString();
         String uuid = UUID.randomUUID().toString().substring(0, 8);
         return String.format("IAC_%s_%s_%s%s", childId, date, uuid, extension);
     }
 
-    /**
-     * Get file extension
-     */
+
     private String getFileExtension(String filename) {
         int lastDotIndex = filename.lastIndexOf('.');
         if (lastDotIndex > 0) {
@@ -206,19 +170,11 @@ public class FileStorageService {
         return "";
     }
 
-    /**
-     * Check if directory is empty
-     */
+
     private boolean isDirectoryEmpty(Path directory) throws IOException {
         try (var entries = Files.list(directory)) {
             return !entries.findFirst().isPresent();
         }
     }
 
-    /**
-     * Get file storage location (for testing/debugging)
-     */
-    public Path getFileStorageLocation() {
-        return fileStorageLocation;
-    }
 }

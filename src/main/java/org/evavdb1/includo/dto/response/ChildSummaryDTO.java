@@ -15,9 +15,11 @@ public class ChildSummaryDTO {
     private LocalDate dateOfBirth;
     private Integer age;
     private String schoolName;
+    private Long schoolId;
     private int leerjaar;
     private String schoolYear;
-
+    private boolean hasIacDocument;
+    private boolean active;
 
     public ChildSummaryDTO() {    }
 
@@ -34,8 +36,14 @@ public class ChildSummaryDTO {
     public void setAge(Integer age) {        this.age = age;    }
     public String getSchoolName() {        return schoolName;    }
     public void setSchoolName(String schoolName) {        this.schoolName = schoolName;    }
+    public Long getSchoolId() { return schoolId; }
+    public void setSchoolId(Long schoolId) { this.schoolId = schoolId; }
     public int getLeerjaar() {        return leerjaar;    }
     public void setLeerjaar(int leerjaar) {        this.leerjaar = leerjaar;    }
     public String getSchoolYear() {        return schoolYear;    }
     public void setSchoolYear(String schoolYear) {        this.schoolYear = schoolYear;    }
+    public boolean isHasIacDocument() { return hasIacDocument; }
+    public void setHasIacDocument(boolean hasIacDocument) { this.hasIacDocument = hasIacDocument; }
+    public boolean isActive() {        return active;    }
+    public void setActive(boolean active) {        this.active = active;    }
 }

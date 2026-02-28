@@ -2,7 +2,7 @@
 
   <!-- Header -->
   <div class="page-header">
-    <h2>Kinderen</h2>
+    <h2>Leerlingen</h2>
   </div>
 
   <!-- Filters -->
@@ -10,13 +10,6 @@
     <div class="search-box">
       <input type="text" placeholder="Zoek op naam of ID..." [(ngModel)]="searchTerm"
         (ngModelChange)="onSearchChange()" />
-    </div>
-
-    <div class="filter-checkbox">
-      <label>
-        <input type="checkbox" [(ngModel)]="showActiveOnly" (ngModelChange)="onFilterChange()" />
-        Alleen actieve kinderen
-      </label>
     </div>
   </div>
 
@@ -36,7 +29,6 @@
           <th>School</th>
           <th>Leerjaar</th>
           <th>IAC</th>
-          <th>Status</th>
         </tr>
       </thead>
 
@@ -51,17 +43,24 @@
               {{ child.hasIacDocument ? '✓' : '✗' }}
             </span>
           </td>
-          <td>
-            <span class="status-badge active">Actief</span>
-          </td>
+
 
         </tr>
 
         <tr *ngIf="filteredChildren.length === 0">
-          <td colspan="6" class="no-results">Geen kinderen gevonden</td>
+          <td colspan="6" class="no-results">Geen leerlingen gevonden</td>
         </tr>
       </tbody>
     </table>
+
   </div>
 
-</div>
+  <div class="archive-section">
+      <div class="section-title">Archief</div>
+      <div class="archive-search">
+        <input type="text" [(ngModel)]="archiveSearchId" placeholder="Zoek op Leerling Id (LL-YYYY-000x)" />
+        <button class="btn-small" (click)="searchArchive()">Zoek</button>
+      </div>
+      <div class="archive-error" *ngIf="archiveError">{{ archiveError }}</div>
+    </div>
+  </div>

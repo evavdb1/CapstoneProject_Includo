@@ -20,11 +20,6 @@ import static org.springframework.test.web.servlet.result.MockMvcResultHandlers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 import static org.hamcrest.Matchers.*;
 
-/**
- * Integration tests for AuthController
- * Tests end-to-end authentication flow
- */
-
 @SpringBootTest
 @AutoConfigureMockMvc
 @ActiveProfiles("test")

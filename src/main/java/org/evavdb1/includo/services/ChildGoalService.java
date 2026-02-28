@@ -15,11 +15,6 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 
-/**
- * Service for ChildGoal management
- * Handles assigning goals to children and tracking progress
- */
-
 @Service
 @Transactional
 public class ChildGoalService {
@@ -88,10 +83,6 @@ public class ChildGoalService {
         return savedChildGoal;
     }
 
-    /**
-     * Assign multiple goals to a child at once
-     * Frontend: multi-select goals → assign button
-     */
     public List<ChildGoal> assignMultipleGoals(Long childId, List<String> goalIds, User currentUser) {
         Child child = childRepository.findById(childId)
                 .orElseThrow(() -> new ResourceNotFoundException("Child", "id", childId));
@@ -123,10 +114,6 @@ public class ChildGoalService {
         return assigned;
     }
 
-    /**
-     * Update child-goal status
-     * Frontend: dropdown with statuses
-     */
     public ChildGoal updateStatus(Long childGoalId, GoalStatus newStatus, User currentUser) {
         ChildGoal childGoal = childGoalRepository.findById(childGoalId)
                 .orElseThrow(() -> new ResourceNotFoundException("ChildGoal", "id", childGoalId));
@@ -155,10 +142,6 @@ public class ChildGoalService {
         return updated;
     }
 
-    /**
-     * Update child-goal details
-     * Frontend: edit form with target date, priority, notes
-     */
     public ChildGoal updateChildGoal(Long childGoalId, GoalStatus status,LocalDate targetDate, Integer priority,
                                      String notes, User currentUser) {
 
@@ -189,10 +172,6 @@ public class ChildGoalService {
         return updated;
     }
 
-    /**
-     * Get all goals for a child
-     * Frontend: child's page shows all assigned goals
-     */
     public List<ChildGoal> getGoalsForChild(Long childId, User currentUser) {
         Child child = childRepository.findById(childId)
                 .orElseThrow(() -> new ResourceNotFoundException("Child", "childId", childId));
@@ -207,9 +186,6 @@ public class ChildGoalService {
         return childGoalRepository.findByChildOrderByAssignedDateDesc(child);
     }
 
-    /**
-     * Get goals for a child with evaluations (for reporting)
-     */
     public List<ChildGoal> getGoalsWithEvaluations(Long childId, User currentUser) {
         Child child = childRepository.findById(childId)
                 .orElseThrow(() -> new ResourceNotFoundException("Child", "childId", childId));
@@ -221,10 +197,6 @@ public class ChildGoalService {
         return childGoalRepository.findByChildWithEvaluations(child);
     }
 
-    /**
-     * Get goals by status for a child
-     * Frontend: filter buttons (NOT_STARTED, IN_PROGRESS, ACHIEVED, etc.)
-     */
     public List<ChildGoal> getGoalsByStatus(Long childId, GoalStatus status, User currentUser) {
         Child child = childRepository.findById(childId)
                 .orElseThrow(() -> new ResourceNotFoundException("Child",  "childId", childId));
@@ -236,10 +208,6 @@ public class ChildGoalService {
         return childGoalRepository.findByChildAndStatus(child, status);
     }
 
-    /**
-     * Get upcoming goals (with target dates approaching)
-     * Frontend: "Upcoming Events" section on child's page
-     */
     public List<ChildGoal> getUpcomingGoals(Long childId, User currentUser) {
         Child child = childRepository.findById(childId)
                 .orElseThrow(() -> new ResourceNotFoundException("Child", "childId", childId));
@@ -254,33 +222,10 @@ public class ChildGoalService {
         return childGoalRepository.findUpcomingGoalsByChild(child, today, endOfYear);
     }
 
-    /**
-     * Get goals in a date range
-     */
-    public List<ChildGoal> getGoalsInDateRange(Long childId, LocalDate fromDate, LocalDate toDate,
-                                               User currentUser) {
-        Child child = childRepository.findById(childId)
-                .orElseThrow(() -> new ResourceNotFoundException("Child", "childId", childId));
-
-        if (!canAccessChild(currentUser, child)) {
-            throw new AccessDeniedException("Access denied");
-        }
-
-        return childGoalRepository.findByChildAndAssignedDateBetween(child, fromDate, toDate);
-    }
-
-    /**
-     * Get active child goals for a child
-    * Used by report generation
-    */
     public List<ChildGoal> getActiveChildGoals(Child child) {
         return childGoalRepository.findByChildAndStatusNot(child, GoalStatus.DISCONTINUED);
     }
 
-    /**
-     * Remove/discontinue a goal from a child
-     * Frontend: remove button with confirmation
-     */
     public void removeGoal(Long childGoalId, User currentUser) {
         ChildGoal childGoal = childGoalRepository.findById(childGoalId)
                 .orElseThrow(() -> new ResourceNotFoundException("ChildGoal", "childGoalId", childGoalId));
@@ -301,9 +246,6 @@ public class ChildGoalService {
                         " for " + childGoal.getChild().getFullName());
     }
 
-    /**
-     * Permanently delete a child-goal (rarely used)
-     */
     public void deleteChildGoal(Long childGoalId, User currentUser) {
         if (!currentUser.getRole().name().equals("ADMIN")) {
             throw new BusinessRuleException("Only admin can permanently delete child-goals");
@@ -321,24 +263,6 @@ public class ChildGoalService {
                 "Permanently deleted child-goal: " + goalId);
     }
 
-    /**
-     * Count goals by status for a child
-     * Frontend: dashboard showing progress stats
-     */
-    public long countGoalsByStatus(Long childId, GoalStatus status, User currentUser) {
-        Child child = childRepository.findById(childId)
-                .orElseThrow(() -> new ResourceNotFoundException("Child", "childId", childId));
-
-        if (!canAccessChild(currentUser, child)) {
-            throw new AccessDeniedException("Access denied");
-        }
-
-        return childGoalRepository.countByChildAndStatus(child, status);
-    }
-
-    /**
-     * Get child-goal by ID with access control
-     */
     public Optional<ChildGoal> getChildGoalById(Long childGoalId, User currentUser) {
         Optional<ChildGoal> childGoalOpt = childGoalRepository.findById(childGoalId);
 
@@ -355,9 +279,6 @@ public class ChildGoalService {
         return Optional.of(childGoal);
     }
 
-    /**
-     * Check if user can access a child
-     */
     private boolean canAccessChild(User user, Child child) {
         if (user.canAccessAllSchools()) {
             return true;

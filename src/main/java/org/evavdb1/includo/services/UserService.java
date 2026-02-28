@@ -14,11 +14,6 @@ import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 
-/**
- * Service for User management
- * Handles authentication, user creation, and school assignment
- */
-
 @Service
 @Transactional
 public class UserService {
@@ -37,38 +32,13 @@ public class UserService {
         this.auditService = auditService;
     }
 
-    /**
-     * Find user by username for authentication
-     */
     public Optional<User> findByUsername(String username) {
         return userRepository.findByUsername(username);
     }
 
-    /**
-     * Find active user by username
-     */
-    public Optional<User> findActiveUserByUsername(String username) {
-        return userRepository.findByUsernameAndActiveTrue(username);
-    }
-
-    /**
-     * Validate password
-     */
     public boolean validatePassword(String rawPassword, String encodedPassword) {
         return passwordEncoder.matches(rawPassword, encodedPassword);
     }
-
-    /**
-     * Update last login timestamp
-     */
-    public void updateLastLogin(Long userId) {
-        User user = userRepository.findById(userId).orElse(null);
-        if (user != null) {
-            user.setLastLogin(LocalDateTime.now());
-            userRepository.save(user);
-        }
-    }
-
 
     /**
      * Create a new user
@@ -145,9 +115,6 @@ public class UserService {
     }
 
 
-    /**
-     * Update user information (ADMIN only)
-     */
     public User updateUser(Long userId, String email, String firstName, String lastName,
                            UserRole role, Long schoolId, User currentUser) {
 
@@ -198,10 +165,7 @@ public class UserService {
         return updatedUser;
     }
 
-    /**
-     * Change user's password
-     * Users can change their own password, ADMIN can change anyone's
-     */
+
     public void changePassword(Long userId, String currentPassword, String newPassword, User currentUser) {
         User user = userRepository.findById(userId)
                 .orElseThrow(() -> new ResourceNotFoundException("User", "id", userId));
@@ -231,9 +195,7 @@ public class UserService {
                 "Changed password for user: " + user.getUsername(), "User", user.getId());
     }
 
-    /**
-     * Reset user password (ADMIN only)
-     */
+
     public String resetPassword(Long userId, User currentUser) {
         if (!currentUser.getRole().name().equals("ADMIN")) {
             throw new BusinessRuleException("Only admin can reset passwords");
@@ -254,38 +216,22 @@ public class UserService {
     }
 
 
-    /**
-     * Get user by ID
-     */
     public Optional<User> getUserById(Long id) {
         return userRepository.findById(id);
     }
 
-    /**
-     * Get all active users
-     */
     public List<User> getAllActiveUsers() {
         return userRepository.findByActiveTrue();
     }
 
-    /**
-     * Get all users (including inactive)
-     */
     public List<User> getAllUsers() {
         return userRepository.findAll();
     }
 
-    /**
-     * Get users by role
-     */
     public List<User> getUsersByRole(UserRole role) {
         return userRepository.findByRoleAndActiveTrue(role);
     }
 
-    /**
-     * Get users by school
-     * Frontend: show all staff in a school
-     */
     public List<User> getUsersBySchool(Long schoolId, User currentUser) {
         if (!currentUser.getRole().name().equals("ADMIN")) {
             if (currentUser.getSchool() == null || !currentUser.getSchool().getId().equals(schoolId)) {
@@ -299,19 +245,6 @@ public class UserService {
         return userRepository.findBySchoolAndActiveTrue(school);
     }
 
-    /**
-     * Get users without school assignment
-     */
-    public List<User> getUsersWithoutSchool() {
-        return userRepository.findBySchoolIsNull();
-    }
-
-
-    /**
-     * Validate user credentials for login
-     * Returns user if valid, empty if invalid
-     * Updates lastLogin on successful validation
-     */
     public Optional<User> validateCredentials(String username, String rawPassword) {
         Optional<User> userOpt = userRepository.findByUsernameAndActiveTrue(username);
 
@@ -334,9 +267,6 @@ public class UserService {
     }
 
 
-    /**
-     * Deactivate user (soft delete - ADMIN only)
-     */
     public void deactivateUser(Long userId, User currentUser) {
         if (!currentUser.getRole().name().equals("ADMIN")) {
             throw new BusinessRuleException("Only admin can deactivate users");
@@ -356,9 +286,7 @@ public class UserService {
                 "Deactivated user: " + user.getUsername(), "User", user.getId());
     }
 
-    /**
-     * Reactivate user (ADMIN only)
-     */
+
     public void reactivateUser(Long userId, User currentUser) {
         if (!currentUser.getRole().name().equals("ADMIN")) {
             throw new BusinessRuleException("Only admin can reactivate users");
@@ -375,24 +303,14 @@ public class UserService {
     }
 
 
-    /**
-     * Check if username is available
-     */
     public boolean isUsernameAvailable(String username) {
         return !userRepository.existsByUsername(username);
     }
 
-    /**
-     * Check if email is available
-     */
     public boolean isEmailAvailable(String email) {
         return !userRepository.existsByEmail(email);
     }
 
-
-    /**
-     * Generate temporary password for password reset
-     */
     private String generateTemporaryPassword() {
         // temporary password generator. production needs more secure way
         String chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%";

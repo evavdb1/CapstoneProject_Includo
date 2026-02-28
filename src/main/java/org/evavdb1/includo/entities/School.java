@@ -6,11 +6,6 @@ import java.time.LocalDateTime;
 import java.util.HashSet;
 import java.util.Set;
 
-/**
- * School entity - represents a school
- * Admin manages schools
- * Users are assigned to schools (except LEERONDERSTEUNER and ADMIN)
- */
 
 @Entity
 @Table(name = "schools")

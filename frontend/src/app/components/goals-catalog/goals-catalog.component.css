@@ -108,7 +108,8 @@
 }
 
 .result-count {
-  font-size: 12px;
+  font-size: 14px;
+  font-weight: bold;
   color: #7a6a92;
   margin-left: auto;
 }

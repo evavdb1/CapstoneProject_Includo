@@ -4,53 +4,64 @@ Includo/
 ├── src/ (backend)
 │   ├── main/java/
 │   │           └── org/evavdb/includo/
-│   │               │
-│   │               ├── IncludoApplication.java 
-│   │               │
-│   │               ├── config/                 
-│   │               │   ├── SecurityConfig.java 
-│   │               │   └── DataInitializer.java
-│   │               │
-│   │               ├── entities/
-│   │               │   ├── AuditLog.java                            
-│   │               │   ├── Child.java           
-│   │               │   ├── ChildGoal.java          
-│   │               │   ├── Evaluation.java      
-│   │               │   ├── Goal.java     
-│   │               │   ├── GoalStatus.java (enum)       
-│   │               │   ├── School.java           
-│   │               │   ├── User.java           
-│   │               │   └── UserRole.java (enum)
-│   │               │
-│   │               ├── repositories/             
-│   │               │   ├── GoalRepository.java 
-│   │               │   ├── ChildRepository.java     
-│   │               │   ├── ChildGoalRepository.java 
-│   │               │   ├── EvaluationRepository.java
-│   │               │   ├── SchoolRepository.java   
-│   │               │   ├── UserRepository.java      
-│   │               │   └── AuditLogRepository.java
-│   │               │
-│   │               ├── exceptions/                         
-│   │               │   ├── GlobalExceptionHandler.java 
-│   │               │   ├── AccessDeniedHandler.java       
-│   │               │   ├── BusinessRuleException.java  
-│   │               │   ├── DataImportException.java 
-│   │               │   ├── DuplicateResourceException.java       
-│   │               │   ├── FileUploadException.java    
-│   │               │   ├── ResourceNotFoundException.java 
-│   │               │   ├── UnauthorizedException.java              
-│   │               │   └── ValidationException.java  
-│   │               │  
-│   │               ├── services/                      
-│   │               │   ├── GoalService.java          
-│   │               │   ├── ChildService.java         
-│   │               │   ├── ChildGoalService.java     
-│   │               │   ├── EvaluationService.java    
-│   │               │   ├── SchoolService.java        
-│   │               │   ├── UserService.java          
-│   │               │   └── AuditService.java   
-│   │               │
+│v   │               │
+│v   │               ├── IncludoApplication.java 
+│v   │               │
+│v   │               ├── config/                 
+│v   │               │   ├── SecurityConfig.java 
+│v   │               │   └── DataInitializer.java
+│v   │               │
+│v   │               ├── security/                          
+│v   │               │   ├── CustomUserDetails.java    
+│v   │               │   ├── CustomUserDetailsService.java          
+│v   │               │   ├── JwtAuthenticationEntryPoint.java   
+│v   │               │   ├── JwtAuthenticationFilter.java   
+│v   │               │   └── JwtUtil.java  
+│v   │               │
+│v   │               ├── entities/
+│v   │               │   ├── AuditLog.java                            
+│v   │               │   ├── Child.java           
+│v   │               │   ├── ChildGoal.java          
+│v   │               │   ├── Evaluation.java      
+│v   │               │   ├── Goal.java     
+│v   │               │   ├── GoalStatus.java (enum)       
+│v   │               │   ├── School.java           
+│v   │               │   ├── User.java           
+│v   │               │   └── UserRole.java (enum)
+│v   │               │
+│v   │               ├── repositories/             
+│v   │               │   ├── GoalRepository.java 
+│v   │               │   ├── ChildRepository.java     
+│v   │               │   ├── ChildGoalRepository.java 
+│v   │               │   ├── EvaluationRepository.java
+│v   │               │   ├── SchoolRepository.java   
+│v   │               │   ├── UserRepository.java      
+│v   │               │   └── AuditLogRepository.java 
+│v   │               │  
+│v   │               ├── services/              
+│v   │               │   ├── AuditService.java                  
+│v   │               │   ├── GoalService.java          
+│v   │               │   ├── ChildService.java         
+│v   │               │   ├── ChildGoalService.java     
+│v   │               │   ├── EvaluationService.java    
+│v   │               │   ├── ReportService.java 
+│v   │               │   ├── OdsImportService.java    
+│v   │               │   ├── SchoolService.java        
+│v   │               │   ├── UserService.java          
+│v   │               │   └── FileStorageService.java   
+│v   │               │
+│v   │               ├── controller/                      
+│v   │               │   ├── AuditController.java          
+│v   │               │   ├── AuthController.java           
+│v   │               │   ├── ChildController.java        
+│v   │               │   ├── ChildGoalController.java
+│v   │               │   ├── ConfigController.java        
+│v   │               │   ├── EvaluationController.java          
+│v   │               │   ├── GoalController.java                      
+│v   │               │   ├── ReportController.java       
+│v   │               │   ├── SchoolController.java          
+│v   │               │   └── UserController.java       
+│v   │               │ 
 │   │               ├── dto/                          
 │   │               │   ├── request/              
 │   │               │   │   ├── AddEvaluationRequest.java             
@@ -89,56 +100,53 @@ Includo/
 │   │               │   ├── GoalMapper.java      
 │   │               │   ├── ChildGoalMapper.java          
 │   │               │   ├── EvaluationMapper.java            
-│   │               │   └── AuthMapper.java       
-│   │               │
-│   │               ├── security/                          
-│   │               │   ├── CustomUserDetails.java    
-│   │               │   ├── CustomUserDetailsService.java          
-│   │               │   ├── JwtAuthenticationEntryPoint.java   
-│   │               │   ├── JwtAuthenticationFilter.java   
-│   │               │   └── JwtUtil.java     
-│   │               │
-│   │               ├── controller/                      
-│   │               │   ├── .java          
-│   │               │   ├── .java           
-│   │               │   ├── .java       
-│   │               │   ├── .java      
-│   │               │   ├── .java          
-│   │               │   ├── .java            
-│   │               │   └── .java            
-│   │               │
-│   │               └── util/                                
-│   │                  ├── ChildIdGenerator.java                
-│   │                   └── DomainAbbreviationMapper.java                                
-│   │   
-│   │   
+│   │               │   └── AuthMapper.java          
+│   │               │     
+│   │               ├── exceptions/                         
+│   │               │   ├── GlobalExceptionHandler.java 
+│   │               │   ├── AccessDeniedHandler.java       
+│   │               │   ├── BusinessRuleException.java  
+│   │               │   ├── DataImportException.java 
+│   │               │   ├── DuplicateResourceException.java       
+│   │               │   ├── FileUploadException.java    
+│   │               │   ├── ResourceNotFoundException.java 
+│   │               │   ├── UnauthorizedException.java              
+│   │               │   └── ValidationException.java
+│v   │               │
+│v   │               └── util/                                
+│v   │                   ├── ChildIdGenerator.java                
+│v   │                   └── DomainAbbreviationMapper.java                                
+│v   │   
+│v   │   
 │   ├── main/resources/
-│   │               ├── application.properties                               
+│v   │               ├── application.properties                               
+│v   │               ├── static/
+│v   │               │   └── includo-logo.png                               
 │   │               └── .sql                                    
-│   │                                           
-│   │
-│   ├── test/java/
-│   │       └── org/evavdb1/includo/
-│   │               ├── IncludoApplicationTests 
-│   │               │
-│   │               ├── security/ 
-│   │               │   └── JwtUtilTest.java
-│   │               │
-│   │               ├── services/    
-│   │               │   ├── ChildServiceTest.java
-│   │               │   └── UserServiceTest.java
-│   │               │
-│   │               ├── services/    
-│   │               │   └── ChildIdGeneratorTest.java
-│   │               │
-│   │               └── controllers/ 
-│   │                   └── AuthControllerIntegrationTest.java
-│   │
-│   ├── test/resources/
-│   │               └── application-test.properties                               
-│   │                                  
-│   │
-│   └── uploaded_iac_documents/
+│v   │                                           
+│v   │
+│v   ├── test/java/
+│v   │       └── org/evavdb1/includo/
+│v   │               ├── IncludoApplicationTests 
+│v   │               │
+│v   │               ├── security/ 
+│v   │               │   └── JwtUtilTest.java
+│v   │               │
+│v   │               ├── services/    
+│v   │               │   ├── ChildServiceTest.java
+│v   │               │   └── UserServiceTest.java
+│v   │               │
+│v   │               ├── services/    
+│v   │               │   └── ChildIdGeneratorTest.java
+│v   │               │
+│v   │               └── controllers/ 
+│v   │                   └── AuthControllerIntegrationTest.java
+│v   │
+│v   ├── test/resources/
+│v   │               └── application-test.properties                               
+│v   │                                  
+│v   │
+│v   └── uploaded_iac_documents/
 │      
 │      
 ├── frontend/
@@ -210,41 +218,43 @@ Includo/
 ├── README
 │
 │
-├── 01_administration/
-│   ├── links research.md
+├── 01_research/
+│v   ├── links research.md
 │   ├── planning & agenda.md
-│   ├── vooronderzoek iac.md   
-│   └── voorstel project.md
+│v   ├── vooronderzoek iac.md   
+│v   └── voorstel project.md
 │
-├── 02_Requirements & Analysis/
-│   ├── SRS.md
-│   ├── Functionaliteiten.md
-│   ├── rechten & toegang.md   
-│   ├── Flow_AssignGoal.puml
-│   ├── Flow_FindChild.puml
-│   └── Flow_Login.puml
+├── 02_requirements & Analysis/
+│   ├── Architecture.md
+│v   ├── EntityClassDiagram.puml
+│v   ├── EntityRelationDiagram.puml
+│v   ├── Flow_AssignGoal.puml
+│v   ├── Flow_FindChild.puml
+│v   ├── Flow_Login.puml
+│v   ├── rechten & toegang.md 
+│v   ├── Sequence_AssignGoal.puml
+│v   ├── Sequence_EnrollChild.puml
+│v   ├── Sequence_SchoolAccess.puml
+│v   ├── SoftwareRequirementsSpecifications.md
+│   └── Functionaliteiten.md
 │    
-├── 03_design/
-│   ├── ERD.puml
-│   ├── Sequence_AssignGoal.puml
-│   ├── Sequence_EnrollChild.puml
-│   ├── Sequence_SchoolAccess.puml
-│   └── Architecture.md
-│
-└── 04_domain/
-    ├── EntityClassDiagram.puml
-    ├── database schema
-    ├── project summary.md
-    ├── explained controllers.md
-    ├── explained datainitializer.md
-    ├── explained dto's.md   
-    ├── explained exceptions.md
-    ├── explained goalsimport.md
-    ├── explained mappers.md   
-    ├── explained repositories.md
-    ├── explained security & jwt.md
-    ├── explained services.md   
-    └── explained testing.md     
+├v── 03_backendexplained/
+│v   ├── project summary.md
+│v   ├── explained controllers.md
+│v   ├── explained datainitializer.md
+│v   ├── explained dto's.md   
+│v   ├── explained exceptions.md
+│v   ├── explained goalsimport.md
+│v   ├── explained mappers.md   
+│v   ├── explained repositories.md
+│v   ├── explained security & jwt.md
+│v   ├── explained services.md   
+│v   └── explained testing.md    
+│v
+└v── 04_backend output/
+ v   ├── api-docs.json   
+ v   └── Swagger UI 1.pdf    
+ 
 ```     
 ---
 

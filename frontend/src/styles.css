@@ -2,9 +2,22 @@
   box-sizing: border-box;
 }
 
-body {
+html, body {
   margin: 0;
   padding: 0;
+}
+
+app-root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.app-content {
+  flex: 1;
+}
+
+body {
   font-family: "Lucida Console", "Courier New", monospace;
   font-size: 14px;
   color: #4a4a4a;
@@ -12,16 +25,12 @@ body {
   overflow-x: auto;
 }
 
-html, body {
-  height: 100%;
-}
-
 h1, h2, h3, h4, h5, h6, p {
   margin: 0;
   padding: 0;
 }
 
-input, select, textarea {
+input, select, textarea, button {
   font-family: inherit;
   font-size: inherit;
 }
@@ -32,10 +41,8 @@ button.btn-primary,
   background: #7a6a92;
   color: white;
   padding: 0.5rem 1rem;
-  border-radius: 4px;
   border: none;
   cursor: pointer;
-  transition: background 0.2s;
 }
 
 button.primary:hover,
@@ -47,7 +54,7 @@ button.btn-primary:hover,
 button.primary:disabled,
 button.btn-primary:disabled,
 .btn-primary:disabled {
-  background: #9b8bb3;
+  background: #c0b0d8;
   cursor: not-allowed;
 }
 

@@ -7,10 +7,6 @@ import org.junit.jupiter.api.Test;
 import org.springframework.test.util.ReflectionTestUtils;
 import static org.junit.jupiter.api.Assertions.*;
 
-/**
- * Unit tests for JwtUtil
- * Tests JWT token generation and validation
- */
 
 class JwtUtilTest {
 

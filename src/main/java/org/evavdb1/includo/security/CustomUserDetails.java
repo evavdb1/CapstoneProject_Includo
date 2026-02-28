@@ -7,23 +7,18 @@ import org.springframework.security.core.userdetails.UserDetails;
 import java.util.Collection;
 import java.util.Collections;
 
-/**
- * Custom UserDetails implementation
- * Wraps our User entity for Spring Security
- */
+
 
 public class CustomUserDetails implements UserDetails {
 
     private final User user;
 
+
     public CustomUserDetails(User user) {
         this.user = user;
     }
 
-    /**
-     * Get authorities (roles) for this user
-     * Spring Security uses ROLE_ prefix
-     */
+
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
         return Collections.singletonList(
@@ -61,9 +56,7 @@ public class CustomUserDetails implements UserDetails {
         return user.getActive();
     }
 
-    /**
-     * Get the actual User entity
-     */
+
     public User getUser() {
         return user;
     }

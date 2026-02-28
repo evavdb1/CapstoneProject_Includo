@@ -61,8 +61,11 @@ public class ChildMapper {
         summary.setDateOfBirth(child.getDateOfBirth());
         summary.setAge(calculateAge(child.getDateOfBirth()));
         summary.setSchoolName(child.getSchool() != null ? child.getSchool().getName() : null);
+        summary.setSchoolId(child.getSchool() != null ? child.getSchool().getId() : null);
         summary.setLeerjaar(child.getLeerjaar());
         summary.setSchoolYear(child.getSchoolYear());
+        summary.setHasIacDocument(child.getIacDocumentPath() != null && !child.getIacDocumentPath().isEmpty());
+        summary.setActive(child.getActive());
 
         return summary;
     }

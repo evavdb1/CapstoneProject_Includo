@@ -66,4 +66,14 @@ export class ChildOverviewComponent {
       }
     });
   }
+
+  reactivateChild(): void {
+    this.api.patch(`/children/${this.child.id}/reactivate`, {}).subscribe({
+      next: (child: any) => {
+        this.childState.child = child;
+        this.cdr.detectChanges();
+      },
+      error: () => console.error('Fout bij reactiveren kind')
+    });
+  }
 }

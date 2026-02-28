@@ -9,18 +9,13 @@ import org.springframework.stereotype.Repository;
 import java.util.List;
 import java.util.Optional;
 
-/**
- * Repository for Child entity
- * Handles school-based filtering for access control
- */
-
 @Repository
 public interface ChildRepository extends JpaRepository<Child, Long> {
 
     Optional<Child> findByChildId(String childId);
     List<Child> findByActiveTrue();
     List<Child> findBySchoolAndActiveTrue(School school);
-    List<Child> findBySchool(School school);
+    boolean existsByChildId(String childId);
 
     // count children enrolled in a specific year (for generating Child IDs)
     @Query("SELECT COUNT(c) FROM Child c WHERE YEAR(c.enrollmentDate) = :year")
@@ -43,17 +38,6 @@ public interface ChildRepository extends JpaRepository<Child, Long> {
             "c.active = true")
     List<Child> searchByNameAndSchool(@Param("query") String query, @Param("school") School school);
 
-    // search by child ID
-    @Query("SELECT c FROM Child c WHERE LOWER(c.childId) LIKE LOWER(CONCAT('%', :query, '%')) AND c.active = true")
-    List<Child> searchByChildId(@Param("query") String query);
-
-    // search by child ID within a specific school
-    @Query("SELECT c FROM Child c WHERE " +
-            "LOWER(c.childId) LIKE LOWER(CONCAT('%', :query, '%')) AND " +
-            "c.school = :school AND " +
-            "c.active = true")
-    List<Child> searchByChildIdAndSchool(@Param("query") String query, @Param("school") School school);
-
     // general search
     @Query("SELECT c FROM Child c WHERE " +
             "(LOWER(c.firstName) LIKE LOWER(CONCAT('%', :query, '%')) OR " +
@@ -73,8 +57,4 @@ public interface ChildRepository extends JpaRepository<Child, Long> {
             "c.active = true")
     List<Child> searchGeneralAndSchool(@Param("query") String query, @Param("school") School school);
 
-    List<Child> findByLeerjaarAndActiveTrue(int leerjaar);
-    List<Child> findBySchoolYearAndActiveTrue(String schoolYear);
-    List<Child> findBySchoolYearAndSchoolAndActiveTrue(String schoolYear, School school);
-    boolean existsByChildId(String childId);
 }

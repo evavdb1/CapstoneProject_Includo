@@ -17,11 +17,6 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 
-/**
- * Service for Child management
- * Handles enrollment, search with school-based access control
- */
-
 @Service
 @Transactional
 public class ChildService {
@@ -120,10 +115,6 @@ public class ChildService {
     }
 
 
-    /**
-     * Get child by ID with access control
-     * Checks if user has permission to view this child
-     */
     public Optional<Child> getChildById(Long id, User currentUser) {
         Optional<Child> childOpt = childRepository.findById(id);
 
@@ -143,9 +134,6 @@ public class ChildService {
         return Optional.of(child);
     }
 
-    /**
-     * Get child by child ID (C-YYYY-NNNN) with access control
-     */
     public Optional<Child> getChildByChildId(String childId, User currentUser) {
         Optional<Child> childOpt = childRepository.findByChildId(childId);
 
@@ -165,11 +153,6 @@ public class ChildService {
         return Optional.of(child);
     }
 
-
-    /**
-     * General search (name OR child ID) with school-based access control
-     * Frontend: single search box
-     */
     public List<Child> searchChildren(String query, User currentUser) {
         if (query == null || query.trim().isEmpty()) {
             return getAllAccessibleChildren(currentUser);
@@ -182,9 +165,6 @@ public class ChildService {
         }
     }
 
-    /**
-     * Search by name with access control
-     */
     public List<Child> searchByName(String name, User currentUser) {
         if (name == null || name.trim().isEmpty()) {
             return getAllAccessibleChildren(currentUser);
@@ -197,9 +177,6 @@ public class ChildService {
         }
     }
 
-    /**
-     * Get all children accessible to the current user
-     */
     public List<Child> getAllAccessibleChildren(User currentUser) {
         if (currentUser.isSchoolRestricted()) {
             return childRepository.findBySchoolAndActiveTrue(currentUser.getSchool());
@@ -208,10 +185,6 @@ public class ChildService {
         }
     }
 
-
-    /**
-     * Get children by school (for ADMIN/LEERONDERSTEUNER/CLB)
-     */
     public List<Child> getChildrenBySchool(Long schoolId, User currentUser) {
         if (currentUser.isSchoolRestricted()) {
             if (!currentUser.getSchool().getId().equals(schoolId)) {
@@ -226,10 +199,6 @@ public class ChildService {
     }
 
 
-    /**
-     * Update child information
-     * Frontend: edit form with all fields
-     */
     public Child updateChild(Long id, String firstName, String lastName, LocalDate dateOfBirth,
                              int leerjaar, String schoolYear, LocalDate iacReceivedDate,
                              String parentGuardianName, String parentGuardianEmail,
@@ -270,10 +239,6 @@ public class ChildService {
         return updatedChild;
     }
 
-    /**
-     * Update only IAC document fields
-     * Used by file upload to avoid full entity update
-     */
     @Transactional
     public Child updateIacDocument(Long childId, String iacDocumentPath, LocalDate iacReceivedDate, User currentUser) {
         Child child = getChildById(childId, currentUser)
@@ -295,9 +260,6 @@ public class ChildService {
         return updated;
     }
 
-    /**
-     * Remove IAC document
-    */
     @Transactional
     public Child removeIacDocument(Long childId, User currentUser) {
         Child child = getChildById(childId, currentUser)
@@ -319,10 +281,6 @@ public class ChildService {
     }
 
 
-    /**
-     * Batch update school year for multiple children
-     * Frontend: multi-select + new school year input
-     */
     public void batchUpdateSchoolYear(List<Long> childIds, String newSchoolYear, User currentUser) {
         if (!currentUser.getRole().name().equals("ADMIN") &&
                 !currentUser.getRole().name().equals("LEERONDERSTEUNER") &&
@@ -343,9 +301,6 @@ public class ChildService {
                 "Child", null);
     }
 
-    /**
-     * Batch update current leerjaar
-     */
     public void batchUpdateLeerjaar(List<Long> childIds, int newLeerjaar, User currentUser) {
         if (!currentUser.getRole().name().equals("ADMIN") &&
                 !currentUser.getRole().name().equals("LEERONDERSTEUNER") &&
@@ -367,9 +322,6 @@ public class ChildService {
     }
 
 
-    /**
-     * Deactivate child (when leaving school)
-     */
     public void deactivateChild(Long id, User currentUser) {
         Child child = childRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Child", "id", id));
@@ -389,9 +341,6 @@ public class ChildService {
                 "Deactivated child: " + child.getFullName());
     }
 
-    /**
-     * Reactivate child
-     */
     public void reactivateChild(Long id, User currentUser) {
         Child child = childRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Child", "id", id));
@@ -412,11 +361,6 @@ public class ChildService {
     }
 
 
-    /**
-     * Check if user can access a child
-     * - ADMIN, LEERONDERSTEUNER, CLB can access all children
-     * - Others can only access children in their school
-     */
     public boolean canAccessChild(User user, Child child) {
         if (user.canAccessAllSchools()) {
             return true;
@@ -427,40 +371,5 @@ public class ChildService {
         }
 
         return false;
-    }
-
-
-    /**
-     * Count children accessible to user
-     */
-    public long countAccessibleChildren(User currentUser) {
-        return getAllAccessibleChildren(currentUser).size();
-    }
-
-    /**
-     * Get children by school year (accessible to user)
-     */
-    public List<Child> getChildrenBySchoolYear(String schoolYear, User currentUser) {
-        if (currentUser.isSchoolRestricted()) {
-            return childRepository.findBySchoolYearAndSchoolAndActiveTrue(
-                    schoolYear, currentUser.getSchool());
-        } else {
-            return childRepository.findBySchoolYearAndActiveTrue(schoolYear);
-        }
-    }
-
-    /**
-     * Get children by current leerjaar (accessible to user)
-     */
-    public List<Child> getChildrenByLeerjaar(int leerjaar, User currentUser) {
-        List<Child> allByLJ = childRepository.findByLeerjaarAndActiveTrue(leerjaar);
-
-        if (currentUser.isSchoolRestricted()) {
-            return allByLJ.stream()
-                    .filter(child -> child.getSchool().getId().equals(currentUser.getSchool().getId()))
-                    .toList();
-        }
-
-        return allByLJ;
     }
 }

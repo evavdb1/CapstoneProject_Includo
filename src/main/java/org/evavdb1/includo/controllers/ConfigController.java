@@ -15,7 +15,7 @@ public class ConfigController {
     @GetMapping("/admin-contact")
     public ResponseEntity<AdminContactResponse> getAdminContact() {
         AdminContactResponse contact = new AdminContactResponse(
-                "Admin & Beheer",
+                "Admin & Beheer uit .java",
                 "contact@includo.be",
                 "+32 123 45 67 89"
         );

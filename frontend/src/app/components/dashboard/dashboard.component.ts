@@ -28,6 +28,13 @@ export class DashboardComponent implements OnInit {
       icon: '⟳',
       roles: [UserRole.ADMIN]
     },
+     {
+      title: 'Schooljaar Update',
+      description: 'School- of leerjaar vooruit voor alle leerlingen tegelijk',
+      route: '/batch-update',
+      icon: '⇄',
+      roles: [UserRole.ADMIN]
+    },
     {
       title: 'Scholen',
       description: 'Scholen beheren',
@@ -64,13 +71,6 @@ export class DashboardComponent implements OnInit {
       roles: [UserRole.ADMIN, UserRole.LEERONDERSTEUNER, UserRole.ZORGLEERKRACHT, UserRole.LEERKRACHT, UserRole.DIRECTEUR, UserRole.CLB, UserRole.SCHOOL]
     },
     {
-      title: 'Schooljaar Update',
-      description: 'School- of leerjaar vooruit voor alle leerlingen tegelijk',
-      route: '/batch-update',
-      icon: '⇄',
-      roles: [UserRole.ADMIN, UserRole.LEERONDERSTEUNER, UserRole.DIRECTEUR]
-    },
-    {
       title: 'Contact',
       description: 'Contactgegevens beheerder',
       route: '/contact',
@@ -100,5 +100,9 @@ export class DashboardComponent implements OnInit {
 
   navigateTo(route: string): void {
     this.router.navigate([route]);
+  }
+
+  get currentUser() {
+    return this.authService.currentUserValue;
   }
 }

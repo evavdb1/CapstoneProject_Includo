@@ -26,11 +26,6 @@ import org.springframework.web.multipart.MultipartFile;
 import java.util.List;
 import java.util.Optional;
 
-/**
- * Goal Controller
- * Handles goal search, custom goal creation, and goal management
- */
-
 @RestController
 @RequestMapping("/api/goals")
 public class GoalController {
@@ -209,26 +204,8 @@ public class GoalController {
     }
 
     /**
-     * Get custom goals created by current user
-     * GET /api/goals/custom/my-goals
-     */
-    @GetMapping("/custom/my-goals")
-    public ResponseEntity<List<GoalResponse>> getMyCustomGoals() {
-        User currentUser = JwtAuthenticationFilter.getCurrentUser();
-
-        List<Goal> goals = goalService.getCustomGoalsByCreator(currentUser);
-
-        List<GoalResponse> responses = goals.stream()
-                .map(GoalMapper::toResponse)
-                .toList();
-
-        return ResponseEntity.ok(responses);
-    }
-
-    /**
      * Create custom goal (BD_XX_001)
      * POST /api/goals/custom
-     *
      * Permissions: ADMIN, LEERONDERSTEUNER, ZORGLEERKRACHT, LEERKRACHT
      */
     @PostMapping("/custom")
@@ -300,7 +277,6 @@ public class GoalController {
     /**
      * Delete all government goals (prepare for re-import)
      * DELETE /api/goals/import
-     *
      * Permissions: ADMIN only
      */
     @DeleteMapping("/import")
@@ -318,7 +294,6 @@ public class GoalController {
     /**
      * Update custom goal
      * PUT /api/goals/{doelId}
-     *
      * Can only update custom goals, not government goals
      * Permissions: Creator or ADMIN
      */
@@ -345,7 +320,6 @@ public class GoalController {
     /**
      * Deactivate goal
      * DELETE /api/goals/{doelId}
-     *
      * Permissions: ADMIN only
      */
     @DeleteMapping("/{doelId}")
@@ -361,7 +335,6 @@ public class GoalController {
     /**
      * Reactivate goal
      * PATCH /api/goals/{doelId}/reactivate
-     *
      * Permissions: ADMIN only
      */
     @PatchMapping("/{doelId}/reactivate")

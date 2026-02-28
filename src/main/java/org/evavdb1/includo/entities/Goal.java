@@ -3,10 +3,6 @@ package org.evavdb1.includo.entities;
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
 
-/**
- * Goal entity - represents both Leerdoelen (GC) and Ontwikkelingsdoelen (Type Ba,2,7)
- * Can be imported from government database OR created by teachers (custom ontwikkelingsdoelen)
- */
 
 @Entity
 @Table(name = "goals", indexes = {
@@ -19,7 +15,7 @@ public class Goal {
 
     @Id
     @Column(name = "doel_id", nullable = false, unique = true)
-    private String doelId;  // format: "T2_CT_001" or "GC4_4.1.1" or "BD_XX_001"
+    private String doelId;  // format: "T2_CT_0001" or "GC4_4.1.1" or "BD_XX_001"
 
     @Column(name = "titel", length = 500)
     private String titel;
@@ -75,7 +71,7 @@ public class Goal {
         this.type = type;
         this.bron = bron;
         this.actief = actief;
-        this.isCustom = false;  // Default for government goals
+        this.isCustom = false;
     }
 
     public Goal(String doelId, String doel, String domein, String subdomein, User createdBy) {
@@ -83,7 +79,7 @@ public class Goal {
         this.doel = doel;
         this.domein = domein;
         this.subdomein = subdomein;
-        this.typeDoel = "Ontwikkelingsdoel";
+        this.typeDoel = "Bijkomend Doel";
         this.type = "Custom";
         this.actief = true;
         this.isCustom = true;

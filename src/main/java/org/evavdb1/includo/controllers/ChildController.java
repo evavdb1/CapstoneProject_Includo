@@ -6,8 +6,6 @@ import org.evavdb1.includo.dto.request.UpdateChildRequest;
 import org.evavdb1.includo.dto.response.ChildResponse;
 import org.evavdb1.includo.dto.response.ChildSummaryDTO;
 import org.evavdb1.includo.entities.Child;
-import org.evavdb1.includo.entities.ChildGoal;
-import org.evavdb1.includo.entities.Evaluation;
 import org.evavdb1.includo.entities.User;
 import org.evavdb1.includo.exceptions.ResourceNotFoundException;
 import org.evavdb1.includo.mappers.ChildMapper;
@@ -16,7 +14,6 @@ import org.evavdb1.includo.services.*;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.core.io.ByteArrayResource;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -26,14 +23,7 @@ import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.web.multipart.MultipartFile;
 import java.time.LocalDate;
-import java.time.format.DateTimeFormatter;
-import java.util.ArrayList;
 import java.util.List;
-
-/**
- * Child Controller
- * Handles child enrollment, search, and management
- */
 
 @RestController
 @RequestMapping("/api/children")
@@ -45,22 +35,12 @@ public class ChildController {
     private ChildService childService;
 
     @Autowired
-    private ReportService reportService;
-
-    @Autowired
     private FileStorageService fileStorageService;
-
-    @Autowired
-    private EvaluationService evaluationService;
-
-    @Autowired
-    private ChildGoalService childGoalService;
 
 
     /**
      * Enroll a new child
      * POST /api/children
-     *
      * Permissions: ADMIN, LEERONDERSTEUNER, ZORGLEERKRACHT, LEERKRACHT
      */
     @PostMapping
@@ -89,7 +69,6 @@ public class ChildController {
     /**
      * Get child by ID
      * GET /api/children/{id}
-     *
      * Permissions: All authenticated users (school access control in service)
      */
     @GetMapping("/{id}")
@@ -104,9 +83,8 @@ public class ChildController {
     }
 
     /**
-     * Get child by child ID (C-YYYY-NNNN)
+     * Get child by child ID (LL-YYYY-NNNN)
      * GET /api/children/by-child-id/{childId}
-     *
      * Permissions: All authenticated users
      */
     @GetMapping("/by-child-id/{childId}")
@@ -123,7 +101,6 @@ public class ChildController {
     /**
      * Search children
      * GET /api/children/search?q={query}
-     *
      * Searches by name or child ID
      * School-based filtering applied automatically
      */
@@ -143,7 +120,6 @@ public class ChildController {
     /**
      * Get all accessible children
      * GET /api/children
-     *
      * Returns all children accessible to current user (school-filtered)
      */
     @GetMapping
@@ -162,7 +138,6 @@ public class ChildController {
     /**
      * Get children by school
      * GET /api/children/school/{schoolId}
-     *
      * Permissions: ADMIN, LEERONDERSTEUNER, CLB (all schools)
      *              Others can only see their own school
      */
@@ -180,43 +155,8 @@ public class ChildController {
     }
 
     /**
-     * Get children by school year
-     * GET /api/children/school-year/{schoolYear}
-     */
-    @GetMapping("/school-year/{schoolYear}")
-    public ResponseEntity<List<ChildSummaryDTO>> getChildrenBySchoolYear(@PathVariable String schoolYear) {
-        User currentUser = JwtAuthenticationFilter.getCurrentUser();
-
-        List<Child> children = childService.getChildrenBySchoolYear(schoolYear, currentUser);
-
-        List<ChildSummaryDTO> summaries = children.stream()
-                .map(ChildMapper::toSummary)
-                .toList();
-
-        return ResponseEntity.ok(summaries);
-    }
-
-    /**
-     * Get children by grade
-     * GET /api/children/grade/{grade}
-     */
-    @GetMapping("/grade/{grade}")
-    public ResponseEntity<List<ChildSummaryDTO>> getChildrenByLeerjaar(@PathVariable int leerjaar) {
-        User currentUser = JwtAuthenticationFilter.getCurrentUser();
-
-        List<Child> children = childService.getChildrenByLeerjaar(leerjaar, currentUser);
-
-        List<ChildSummaryDTO> summaries = children.stream()
-                .map(ChildMapper::toSummary)
-                .toList();
-
-        return ResponseEntity.ok(summaries);
-    }
-
-    /**
      * Update child
      * PUT /api/children/{id}
-     *
      * Permissions: ADMIN, LEERONDERSTEUNER, ZORGLEERKRACHT, LEERKRACHT
      */
     @PutMapping("/{id}")
@@ -248,7 +188,6 @@ public class ChildController {
     /**
      * Deactivate child
      * DELETE /api/children/{id}
-     *
      * Soft delete - sets active = false
      * Permissions: ADMIN, LEERONDERSTEUNER, ZORGLEERKRACHT, LEERKRACHT
      */
@@ -265,7 +204,6 @@ public class ChildController {
     /**
      * Reactivate child
      * PATCH /api/children/{id}/reactivate
-     *
      * Permissions: ADMIN, LEERONDERSTEUNER, ZORGLEERKRACHT, LEERKRACHT
      */
     @PatchMapping("/{id}/reactivate")
@@ -285,7 +223,6 @@ public class ChildController {
     /**
      * Batch update school year
      * PATCH /api/children/batch/school-year
-     *
      * Request body: {"childIds": [1,2,3], "schoolYear": "2024-2025"}
      * Permissions: ('ADMIN', 'LEERONDERSTEUNER', 'DIRECTEUR')
      */
@@ -306,10 +243,8 @@ public class ChildController {
     }
 
     /**
-     * Batch update grade
+     * Batch update leerjaar
      * PATCH /api/children/batch/grade
-     *
-     * Request body: {"childIds": [1,2,3], "grade": "3de leerjaar"}
      * Permissions: ('ADMIN', 'LEERONDERSTEUNER', 'DIRECTEUR')
      */
     @PatchMapping("/batch/grade")
@@ -329,22 +264,8 @@ public class ChildController {
     }
 
     /**
-     * Count accessible children
-     * GET /api/children/count
-     */
-    @GetMapping("/count")
-    public ResponseEntity<Long> countChildren() {
-        User currentUser = JwtAuthenticationFilter.getCurrentUser();
-
-        long count = childService.countAccessibleChildren(currentUser);
-
-        return ResponseEntity.ok(count);
-    }
-
-    /**
      * Upload IAC document for a child
      * POST /api/children/{id}/upload-iac
-     *
      * Permissions: ADMIN, LEERONDERSTEUNER, ZORGLEERKRACHT, LEERKRACHT
      */
     @PostMapping("/{id}/upload-iac")
@@ -379,7 +300,6 @@ public class ChildController {
     /**
      * Download IAC document for a child
      * GET /api/children/{id}/download-iac
-     *
      * Permissions: All authenticated users (with school access control)
      */
     @GetMapping("/{id}/download-iac")
@@ -414,7 +334,6 @@ public class ChildController {
     /**
      * Delete IAC document for a child
      * DELETE /api/children/{id}/iac-document
-     *
      * Permissions: ADMIN, LEERONDERSTEUNER, ZORGLEERKRACHT, LEERKRACHT
      */
     @DeleteMapping("/{id}/iac-document")
@@ -438,175 +357,6 @@ public class ChildController {
         return ResponseEntity.noContent().build();
     }
 
-    /**
-     * Check if IAC document exists for a child
-     * GET /api/children/{id}/has-iac-document
-     */
-    @GetMapping("/{id}/has-iac-document")
-    public ResponseEntity<Boolean> hasIacDocument(@PathVariable Long id) {
-        User currentUser = JwtAuthenticationFilter.getCurrentUser();
-
-        Child child = childService.getChildById(id, currentUser)
-                .orElseThrow(() -> new ResourceNotFoundException("Child not found"));
-
-        boolean hasDocument = child.getIacDocumentPath() != null
-                && !child.getIacDocumentPath().isEmpty()
-                && fileStorageService.fileExists(child.getIacDocumentPath());
-
-        return ResponseEntity.ok(hasDocument);
-    }
-
-    /**
-     * Generate progress report for a child
-     * POST /api/children/{id}/report/progress
-     *
-     * Permissions: All authenticated users (with school access control)
-     */
-    @PostMapping("/{id}/report/progress")
-    public ResponseEntity<Resource> generateProgressReport(
-            @PathVariable Long id,
-            @RequestBody ProgressReportRequest request) {
-
-        User currentUser = JwtAuthenticationFilter.getCurrentUser();
-
-        Child child = childService.getChildById(id, currentUser)
-                .orElseThrow(() -> new ResourceNotFoundException("Leerling niet gevonden"));
-
-        byte[] pdfBytes = reportService.generateProgressReport(
-                id,
-                request.isIncludeFullGoalText(),
-                request.getEvaluationIds(),
-                request.getStartDate(),
-                request.getEndDate()
-        );
-
-        ByteArrayResource resource = new ByteArrayResource(pdfBytes);
-
-        String filename = String.format("GroeiVerslag_%s_%s_%s.pdf",
-                child.getChildId(),
-                child.getFirstName(),
-                child.getLastName());
-
-        logger.info("Progress report generated for child {} by user {}",
-                child.getChildId(), currentUser.getUsername());
-
-        return ResponseEntity.ok()
-                .contentType(MediaType.APPLICATION_PDF)
-                .header(HttpHeaders.CONTENT_DISPOSITION,
-                        "attachment; filename=\"" + filename + "\"")
-                .body(resource);
-    }
-
-    /**
-     * Generate year-end batch report for a school (ZIP)
-     * GET /api/children/report/year-end-batch/{schoolId}
-     *
-     * Permissions: ADMIN, DIRECTEUR, LEERONDERSTEUNER
-     */
-    @GetMapping("/report/year-end-batch/{schoolId}")
-    @PreAuthorize("hasAnyRole('ADMIN', 'DIRECTEUR', 'LEERONDERSTEUNER')")
-    public ResponseEntity<Resource> generateYearEndBatchReport(@PathVariable Long schoolId) {
-        User currentUser = JwtAuthenticationFilter.getCurrentUser();
-
-        byte[] zipBytes = reportService.generateYearEndBatchReport(schoolId);
-
-        ByteArrayResource resource = new ByteArrayResource(zipBytes);
-
-        String filename = String.format("GroeiRapporten_School_%d_%s.zip",
-                schoolId,
-                LocalDate.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd")));
-
-        logger.info("Year-end batch report generated for school {} by user {}",
-                schoolId, currentUser.getUsername());
-
-        return ResponseEntity.ok()
-                .contentType(MediaType.APPLICATION_OCTET_STREAM)
-                .header(HttpHeaders.CONTENT_DISPOSITION,
-                        "attachment; filename=\"" + filename + "\"")
-                .body(resource);
-    }
-
-    /**
-     * Get available evaluations for report selection
-     * GET /api/children/{id}/evaluations/for-report
-     */
-    @GetMapping("/{id}/evaluations/for-report")
-    public ResponseEntity<List<EvaluationForReportDTO>> getEvaluationsForReport(@PathVariable Long id) {
-        User currentUser = JwtAuthenticationFilter.getCurrentUser();
-
-        Child child = childService.getChildById(id, currentUser)
-                .orElseThrow(() -> new ResourceNotFoundException("Leerling niet gevonden"));
-
-        List<ChildGoal> childGoals = childGoalService.getActiveChildGoals(child);
-        List<EvaluationForReportDTO> evaluations = new ArrayList<>();
-
-        for (ChildGoal cg : childGoals) {
-            List<Evaluation> evals = evaluationService.getEvaluationsForChildGoal(cg.getId(), currentUser);
-
-            for (Evaluation eval : evals) {
-                EvaluationForReportDTO dto = new EvaluationForReportDTO();
-                dto.setId(eval.getId());
-                dto.setEvaluationDate(eval.getEvaluationDate());
-                dto.setEvaluationType(eval.getEvaluationType());
-                dto.setProgressLevel(eval.getProgressLevel());
-                dto.setGoalId(cg.getGoal().getDoelId());
-                dto.setGoalDescription(cg.getGoal().getDoel());
-                dto.setRecommended("Formeel".equals(eval.getEvaluationType()) ||
-                        "Test".equals(eval.getEvaluationType()));
-                evaluations.add(dto);
-            }
-        }
-
-        return ResponseEntity.ok(evaluations);
-    }
-
-
-    /**
-     * Request DTO for progress report generation
-     */
-    public static class ProgressReportRequest {
-        private boolean includeFullGoalText;
-        private List<Long> evaluationIds;
-        private LocalDate startDate;
-        private LocalDate endDate;
-
-        public boolean isIncludeFullGoalText() {            return includeFullGoalText;        }
-        public void setIncludeFullGoalText(boolean includeFullGoalText) {            this.includeFullGoalText = includeFullGoalText;        }
-        public List<Long> getEvaluationIds() {            return evaluationIds;        }
-        public void setEvaluationIds(List<Long> evaluationIds) {            this.evaluationIds = evaluationIds;        }
-        public LocalDate getStartDate() {            return startDate;        }
-        public void setStartDate(LocalDate startDate) {            this.startDate = startDate;        }
-        public LocalDate getEndDate() {            return endDate;        }
-        public void setEndDate(LocalDate endDate) {            this.endDate = endDate;        }
-    }
-
-    /**
-     * DTO for evaluation selection in reports
-     */
-    public static class EvaluationForReportDTO {
-        private Long id;
-        private LocalDate evaluationDate;
-        private String evaluationType;
-        private Integer progressLevel;
-        private String goalId;
-        private String goalDescription;
-        private boolean recommended;
-
-        public Long getId() {            return id;        }
-        public void setId(Long id) {            this.id = id;        }
-        public LocalDate getEvaluationDate() {            return evaluationDate;        }
-        public void setEvaluationDate(LocalDate evaluationDate) {            this.evaluationDate = evaluationDate;        }
-        public String getEvaluationType() {            return evaluationType;        }
-        public void setEvaluationType(String evaluationType) {            this.evaluationType = evaluationType;        }
-        public Integer getProgressLevel() {            return progressLevel;        }
-        public void setProgressLevel(Integer progressLevel) {            this.progressLevel = progressLevel;        }
-        public String getGoalId() {            return goalId;        }
-        public void setGoalId(String goalId) {            this.goalId = goalId;        }
-        public String getGoalDescription() {            return goalDescription;        }
-        public void setGoalDescription(String goalDescription) {            this.goalDescription = goalDescription;        }
-        public boolean isRecommended() {            return recommended;        }
-        public void setRecommended(boolean recommended) {            this.recommended = recommended;        }
-    }
 
     /**
      * Request DTO for batch school year update

@@ -18,11 +18,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
-
-/**
- * User Controller
- * Handles user management (ADMIN only)
- */
+import java.util.Map;
 
 @RestController
 @RequestMapping("/api/users")
@@ -34,7 +30,6 @@ public class UserController {
     /**
      * Create user
      * POST /api/users
-     *
      * Permissions: ADMIN only
      */
     @PostMapping
@@ -60,7 +55,6 @@ public class UserController {
     /**
      * Get all active users
      * GET /api/users
-     *
      * Permissions: ADMIN only
      */
     @GetMapping
@@ -89,21 +83,8 @@ public class UserController {
     }
 
     /**
-     * Get current user
-     * GET /api/users/me
-     */
-    @GetMapping("/me")
-    public ResponseEntity<UserResponse> getCurrentUser() {
-        User currentUser = JwtAuthenticationFilter.getCurrentUser();
-
-        UserResponse response = UserMapper.toResponse(currentUser);
-        return ResponseEntity.ok(response);
-    }
-
-    /**
      * Get users by role
      * GET /api/users/role/{role}
-     *
      * Permissions: ADMIN only
      */
     @GetMapping("/role/{role}")
@@ -134,28 +115,16 @@ public class UserController {
         return ResponseEntity.ok(summaries);
     }
 
-    /**
-     * Get users without school assignment
-     * GET /api/users/no-school
-     *
-     * Permissions: ADMIN only
-     */
-    @GetMapping("/no-school")
+    @GetMapping("/all")
     @PreAuthorize("hasRole('ADMIN')")
-    public ResponseEntity<List<UserResponse>> getUsersWithoutSchool() {
-        List<User> users = userService.getUsersWithoutSchool();
-
-        List<UserResponse> responses = users.stream()
-                .map(UserMapper::toResponse)
-                .toList();
-
-        return ResponseEntity.ok(responses);
+    public ResponseEntity<List<UserResponse>> getAllUsersIncludingInactive() {
+        List<User> users = userService.getAllUsers();
+        return ResponseEntity.ok(users.stream().map(UserMapper::toResponse).toList());
     }
 
     /**
      * Update user
      * PUT /api/users/{id}
-     *
      * Permissions: ADMIN only
      */
     @PutMapping("/{id}")
@@ -183,7 +152,6 @@ public class UserController {
     /**
      * Change password
      * PUT /api/users/{id}/password
-     *
      * Users can change their own password, ADMIN can change anyone's
      */
     @PutMapping("/{id}/password")
@@ -206,7 +174,6 @@ public class UserController {
     /**
      * Deactivate user
      * DELETE /api/users/{id}
-     *
      * Permissions: ADMIN only
      */
     @DeleteMapping("/{id}")
@@ -222,7 +189,6 @@ public class UserController {
     /**
      * Reactivate user
      * PATCH /api/users/{id}/reactivate
-     *
      * Permissions: ADMIN only
      */
     @PatchMapping("/{id}/reactivate")
@@ -257,5 +223,17 @@ public class UserController {
     public ResponseEntity<Boolean> checkEmail(@RequestParam String email) {
         boolean available = userService.isEmailAvailable(email);
         return ResponseEntity.ok(available);
+    }
+
+    /**
+     * Reset user password (ADMIN only)
+     * PATCH /api/users/{id}/reset-password
+     */
+    @PatchMapping("/{id}/reset-password")
+    @PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<Map<String, String>> resetPassword(@PathVariable Long id) {
+        User currentUser = JwtAuthenticationFilter.getCurrentUser();
+        String tempPassword = userService.resetPassword(id, currentUser);
+        return ResponseEntity.ok(Map.of("temporaryPassword", tempPassword));
     }
 }

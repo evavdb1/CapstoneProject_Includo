@@ -18,11 +18,6 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
-/**
- * School Controller
- * Handles school management (ADMIN only for mutations)
- */
-
 @RestController
 @RequestMapping("/api/schools")
 public class SchoolController {
@@ -31,12 +26,12 @@ public class SchoolController {
     private SchoolService schoolService;
 
     /**
-     * Get all active schools
+     * Get all schools
      * GET /api/schools
      */
     @GetMapping
     public ResponseEntity<List<SchoolResponse>> getAllSchools() {
-        List<School> schools = schoolService.getAllActiveSchools();
+        List<School> schools = schoolService.getAllSchools();
 
         List<SchoolResponse> responses = schools.stream()
                 .map(SchoolMapper::toResponse)
@@ -105,7 +100,6 @@ public class SchoolController {
     /**
      * Create school
      * POST /api/schools
-     *
      * Permissions: ADMIN only
      */
     @PostMapping
@@ -128,7 +122,6 @@ public class SchoolController {
     /**
      * Update school
      * PUT /api/schools/{id}
-     *
      * Permissions: ADMIN only
      */
     @PutMapping("/{id}")
@@ -155,7 +148,6 @@ public class SchoolController {
     /**
      * Deactivate school
      * DELETE /api/schools/{id}
-     *
      * Permissions: ADMIN only
      */
     @DeleteMapping("/{id}")
@@ -171,7 +163,6 @@ public class SchoolController {
     /**
      * Reactivate school
      * PATCH /api/schools/{id}/reactivate
-     *
      * Permissions: ADMIN only
      */
     @PatchMapping("/{id}/reactivate")

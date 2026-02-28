@@ -16,11 +16,6 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 
-/**
- * Service for Evaluation management
- * Handles adding and viewing evaluations/assessments
- */
-
 @Service
 @Transactional
 public class EvaluationService {
@@ -88,54 +83,6 @@ public class EvaluationService {
     }
 
 
-    /**
-     * Update an existing evaluation
-     * Frontend: edit evaluation form
-     */
-    public Evaluation updateEvaluation(Long evaluationId, String comment, LocalDate evaluationDate,
-                                       Integer progressLevel, String evaluationType, User currentUser) {
-
-        Evaluation evaluation = evaluationRepository.findById(evaluationId)
-                .orElseThrow(() -> new ResourceNotFoundException("Evaluation", "id",  evaluationId));
-
-        if (!canAccessChild(currentUser, evaluation.getChildGoal())) {
-            throw new AccessDeniedException("Access denied");
-        }
-
-        if (!currentUser.getRole().name().equals("ADMIN") &&
-                !evaluation.getEvaluatedBy().getId().equals(currentUser.getId())) {
-            throw new BusinessRuleException("Only the creator or admin can edit this evaluation");
-        }
-
-        if (comment != null && comment.trim().isEmpty()) {
-            throw new ValidationException("comment","Comment cannot be empty");
-        }
-        if (progressLevel != null && (progressLevel < 1 || progressLevel > 5)) {
-            throw new ValidationException("progressLevel","Progress level must be between 1 and 5");
-        }
-
-        if (comment != null) {
-            evaluation.setComment(comment);
-        }
-        if (evaluationDate != null) {
-            evaluation.setEvaluationDate(evaluationDate);
-        }
-        evaluation.setProgressLevel(progressLevel);
-        evaluation.setEvaluationType(evaluationType);
-
-        Evaluation updated = evaluationRepository.save(evaluation);
-
-        auditService.logChildAction(currentUser, evaluation.getChildGoal().getChild(), "UPDATE_EVALUATION",
-                "Updated evaluation for goal: " + evaluation.getChildGoal().getGoal().getDoelId());
-
-        return updated;
-    }
-
-
-    /**
-     * Delete an evaluation
-     * Frontend: delete button with confirmation
-     */
     public void deleteEvaluation(Long evaluationId, User currentUser) {
         Evaluation evaluation = evaluationRepository.findById(evaluationId)
                 .orElseThrow(() -> new ResourceNotFoundException("Evaluation", "id", evaluationId));
@@ -157,10 +104,6 @@ public class EvaluationService {
     }
 
 
-    /**
-     * Get all evaluations for a child-goal
-     * Frontend: evaluation history for a specific goal
-     */
     public List<Evaluation> getEvaluationsForChildGoal(Long childGoalId, User currentUser) {
         ChildGoal childGoal = childGoalRepository.findById(childGoalId)
                 .orElseThrow(() -> new ResourceNotFoundException("ChildGoal", "id", childGoalId));
@@ -172,10 +115,7 @@ public class EvaluationService {
         return evaluationRepository.findByChildGoalOrderByEvaluationDateDesc(childGoal);
     }
 
-    /**
-     * Get recent evaluations for a child-goal (last 5)
-     * Frontend: quick view of recent progress
-     */
+
     public List<Evaluation> getRecentEvaluations(Long childGoalId, User currentUser) {
         ChildGoal childGoal = childGoalRepository.findById(childGoalId)
                 .orElseThrow(() -> new ResourceNotFoundException("ChildGoal", "id", childGoalId));
@@ -187,10 +127,7 @@ public class EvaluationService {
         return evaluationRepository.findTop5ByChildGoalOrderByEvaluationDateDesc(childGoal);
     }
 
-    /**
-     * Get evaluations in a date range for a child-goal
-     * Frontend: filter evaluations by date range
-     */
+
     public List<Evaluation> getEvaluationsByDateRange(Long childGoalId, LocalDate fromDate,
                                                       LocalDate toDate, User currentUser) {
         ChildGoal childGoal = childGoalRepository.findById(childGoalId)
@@ -203,27 +140,12 @@ public class EvaluationService {
         return evaluationRepository.findByChildGoalAndDateBetween(childGoal, fromDate, toDate);
     }
 
-    /**
-     * Get evaluations by user in date range
-     * Frontend: filter my evaluations by date
-     */
-    public List<Evaluation> getEvaluationsByUserAndDateRange(User user, LocalDate fromDate,
-                                                             LocalDate toDate) {
-        return evaluationRepository.findByUserAndDateBetween(user, fromDate, toDate);
-    }
 
-    /**
-     * Get evaluations by type
-     * Frontend: filter by evaluation type
-     */
     public List<Evaluation> getEvaluationsByType(String evaluationType) {
         return evaluationRepository.findByEvaluationType(evaluationType);
     }
 
-    /**
-     * Get evaluations by progress level for a child-goal
-     * Frontend: filter evaluations showing specific progress level
-     */
+
     public List<Evaluation> getEvaluationsByProgressLevel(Long childGoalId, Integer progressLevel,
                                                           User currentUser) {
         ChildGoal childGoal = childGoalRepository.findById(childGoalId)
@@ -236,10 +158,7 @@ public class EvaluationService {
         return evaluationRepository.findByChildGoalAndProgressLevel(childGoal, progressLevel);
     }
 
-    /**
-     * Get latest evaluation for a child-goal
-     * Frontend: show most recent evaluation on goal card
-     */
+
     public Optional<Evaluation> getLatestEvaluation(Long childGoalId, User currentUser) {
         ChildGoal childGoal = childGoalRepository.findById(childGoalId)
                 .orElseThrow(() -> new ResourceNotFoundException("ChildGoal", "id", childGoalId));
@@ -253,44 +172,6 @@ public class EvaluationService {
     }
 
 
-    /**
-     * Count evaluations for a child-goal
-     * Frontend: show "X evaluations" on goal card
-     */
-    public long countEvaluations(Long childGoalId, User currentUser) {
-        ChildGoal childGoal = childGoalRepository.findById(childGoalId)
-                .orElseThrow(() -> new ResourceNotFoundException("ChildGoal", "id", childGoalId));
-
-        if (!canAccessChild(currentUser, childGoal)) {
-            throw new AccessDeniedException("Access denied");
-        }
-
-        return evaluationRepository.countByChildGoal(childGoal);
-    }
-
-    /**
-     * Get evaluation by ID with access control
-     */
-    public Optional<Evaluation> getEvaluationById(Long evaluationId, User currentUser) {
-        Optional<Evaluation> evaluationOpt = evaluationRepository.findById(evaluationId);
-
-        if (evaluationOpt.isEmpty()) {
-            return Optional.empty();
-        }
-
-        Evaluation evaluation = evaluationOpt.get();
-
-        if (!canAccessChild(currentUser, evaluation.getChildGoal())) {
-            throw new AccessDeniedException("Access denied");
-        }
-
-        return Optional.of(evaluation);
-    }
-
-
-    /**
-     * Check if user can access a child-goal
-     */
     private boolean canAccessChild(User user, ChildGoal childGoal) {
         if (user.canAccessAllSchools()) {
             return true;

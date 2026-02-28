@@ -5,10 +5,6 @@ import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import java.time.LocalDateTime;
 
-/**
- * User entity - represents users of the Includo system
- * (Zorgleerkracht, Leerkracht, Zorgondersteuner, Directeur, CLB, Admin)
- */
 
 @Entity
 @Table(name = "users")
@@ -100,12 +96,6 @@ public class User {
                 role == UserRole.LEERONDERSTEUNER ||
                 role == UserRole.ZORGLEERKRACHT ||
                 role == UserRole.LEERKRACHT;
-    }
-
-    public boolean isViewOnly() {
-        return role == UserRole.DIRECTEUR ||
-                role == UserRole.CLB ||
-                role == UserRole.SCHOOL;
     }
 
     public boolean canCreateCustomGoals() {

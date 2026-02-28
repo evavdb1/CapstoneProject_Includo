@@ -3,11 +3,6 @@ package org.evavdb1.includo.util;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
-/**
- * Unit tests for ChildIdGenerator
- * Tests child ID generation (LL-YYYY-NNNN)
- */
-
 class ChildIdGeneratorTest {
 
     @Test

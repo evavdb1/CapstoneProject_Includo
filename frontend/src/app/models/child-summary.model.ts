@@ -6,4 +6,5 @@ export interface ChildSummary {
   schoolName: string;
   leerjaar: number;
   hasIacDocument: boolean;
+  active: boolean;
 }

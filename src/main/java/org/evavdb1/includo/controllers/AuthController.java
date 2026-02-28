@@ -14,11 +14,6 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import java.util.Optional;
 
-/**
- * Authentication Controller
- * Handles login, logout, and token validation
- */
-
 @RestController
 @RequestMapping("/api/auth")
 public class AuthController {
@@ -32,7 +27,6 @@ public class AuthController {
     /**
      * Login endpoint
      * POST /api/auth/login
-     *
      * @param loginRequest Username and password
      * @return JWT token and user information
      */
@@ -59,9 +53,6 @@ public class AuthController {
     /**
      * Logout endpoint
      * POST /api/auth/logout
-     *
-     * Note: JWT is stateless, so logout is client-side (delete token)
-     * This endpoint is for audit logging purposes
      */
     @PostMapping("/logout")
     public ResponseEntity<String> logout() {
@@ -71,7 +62,6 @@ public class AuthController {
     /**
      * Validate token endpoint
      * GET /api/auth/validate
-     *
      * @return Validation result
      */
     @GetMapping("/validate")

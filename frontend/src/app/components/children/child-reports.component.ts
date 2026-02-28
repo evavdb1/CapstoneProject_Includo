@@ -69,7 +69,7 @@ export class ChildReportsComponent implements OnInit {
   loadEvaluations(): void {
     this.loadingEvaluations = true;
 
-    this.api.get<EvaluationForReport[]>(`/children/${this.child.id}/evaluations/for-report`).subscribe({
+    this.api.get<EvaluationForReport[]>(`/reports/${this.child.id}/evaluations`).subscribe({
       next: (evals) => {
         this.availableEvaluations = evals.filter(e => {
           const date = new Date(e.evaluationDate);
@@ -136,7 +136,7 @@ export class ChildReportsComponent implements OnInit {
       endDate: this.endDate || null
     };
 
-    this.api.postReport(`/children/${this.child.id}/report/progress`, payload).subscribe({
+    this.api.postReport(`/reports/${this.child.id}/progress`, payload).subscribe({
       next: (blob) => {
         this.downloadBlob(blob, `GroeiVerslag_${this.child.childId}.pdf`);
         this.success = 'Rapport gegenereerd';
@@ -163,7 +163,7 @@ export class ChildReportsComponent implements OnInit {
       endDate: this.endDate
     };
 
-    this.api.postReport(`/children/${this.child.id}/report/progress`, payload).subscribe({
+    this.api.postReport(`/reports/${this.child.id}/progress`, payload).subscribe({
       next: (blob) => {
         this.downloadBlob(blob, `Jaarrapport_${this.child.childId}.pdf`);
         this.success = 'Jaarrapport gegenereerd';

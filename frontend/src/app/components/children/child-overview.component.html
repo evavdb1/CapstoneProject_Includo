@@ -1,5 +1,10 @@
 <div class="overview-container" *ngIf="child">
 
+  <div class="inactive-banner" *ngIf="child && !child.active">
+    <span>Dit kind is inactief.</span>
+    <button class="btn-small" (click)="reactivateChild()">Reactiveer</button>
+  </div>
+
   <div class="section">
     <div class="section-title">Identiteit</div>
     <div class="section-grid">
@@ -64,7 +69,10 @@
         <span class="widget-date" [class.overdue]="goal.targetDate < today">
           {{ goal.targetDate }}
         </span>
-        <span class="widget-text">{{ goal.goal.doel }}</span>
+        <span class="widget-text">{{ goal.goal.doelId }}</span>
+        <span class="widget-badge status-{{ goal.status | lowercase }}">
+          {{ goal.statusDisplayName }}
+        </span>
       </div>
     </div>
   </div>

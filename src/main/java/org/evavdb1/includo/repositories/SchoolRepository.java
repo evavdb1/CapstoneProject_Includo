@@ -6,11 +6,6 @@ import org.springframework.stereotype.Repository;
 import java.util.List;
 import java.util.Optional;
 
-/**
- * Repository for School entity
- * Manages schools in the system
- */
-
 @Repository
 public interface SchoolRepository extends JpaRepository<School, Long> {
 
@@ -18,4 +13,6 @@ public interface SchoolRepository extends JpaRepository<School, Long> {
     List<School> findByActiveTrue();
     boolean existsByName(String name);
     List<School> findByNameContainingIgnoreCase(String name);
-}
+    List<School> findAll();
+
+ }

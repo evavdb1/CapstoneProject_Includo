@@ -19,10 +19,6 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.*;
 import static org.mockito.Mockito.*;
 
-/**
- * Unit tests for UserService
- * Tests critical business logic for user management
- */
 
 @ExtendWith(MockitoExtension.class)
 class UserServiceTest {

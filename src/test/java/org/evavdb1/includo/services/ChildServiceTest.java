@@ -20,11 +20,6 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.*;
 import static org.mockito.Mockito.*;
 
-/**
- * Unit tests for ChildService
- * Tests school-based access control and child management
- */
-
 @ExtendWith(MockitoExtension.class)
 class ChildServiceTest {
 

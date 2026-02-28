@@ -7,9 +7,6 @@ import java.time.LocalDateTime;
 import java.util.HashSet;
 import java.util.Set;
 
-/**
- * Child entity - represents a student (leerling) with IAC
- */
 
 @Entity
 @Table(name = "children")
@@ -20,7 +17,7 @@ public class Child {
     private Long id;
 
     @Column(name = "child_id", unique = true, nullable = false)
-    private String childId;  // format: LL-YYYY-NNNN
+    private String childId;  // format: LL-YYYY-000x
 
     @NotBlank
     @Column(name = "first_name", nullable = false)

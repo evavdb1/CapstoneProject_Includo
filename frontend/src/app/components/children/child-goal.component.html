@@ -13,23 +13,28 @@
     <div class="section-title">Doel Toewijzen</div>
 
     <div class="assign-filters">
-      <select [(ngModel)]="searchDomain" (ngModelChange)="onDomainChange()">
-        <option value="">-- Domein --</option>
-        <option *ngFor="let d of searchDomains" [value]="d">{{ d }}</option>
-      </select>
 
-      <select [(ngModel)]="searchSubdomain" [disabled]="!searchDomain">
-        <option value="">-- Subdomein --</option>
-        <option *ngFor="let s of searchSubdomains" [value]="s">{{ s }}</option>
-      </select>
+      <div class="filter-row">
+        <select [(ngModel)]="searchDomain" (ngModelChange)="onDomainChange()">
+          <option value="">-- Domein --</option>
+          <option *ngFor="let d of searchDomains" [value]="d">{{ d }}</option>
+        </select>
 
-      <input type="text" placeholder="Zoek op trefwoord..." [(ngModel)]="searchKeyword" />
-      
-      <button class="btn-primary" (click)="searchGoals()">Zoek</button>
-      <button class="btn-small" (click)="toggleAssignPanel()">Annuleer</button>
-      <label>streefdatum (optioneel):</label>
-      <input type="date" [(ngModel)]="assignTargetDate" placeholder="Streefdatum (optioneel)" />
+        <select [(ngModel)]="searchSubdomain" [disabled]="!searchDomain">
+          <option value="">-- Subdomein --</option>
+          <option *ngFor="let s of searchSubdomains" [value]="s">{{ s }}</option>
+        </select>
 
+        <input type="text" placeholder="Trefwoord..." [(ngModel)]="searchKeyword" />
+        <input type="text" placeholder="Doel Id" [(ngModel)]="searchId" />
+      </div>
+
+      <div class="filter-row">
+        <div class="filter-actions">
+          <button class="btn-primary" (click)="searchGoals()">Zoek</button>
+          <button class="btn-small" (click)="toggleAssignPanel()">Annuleer</button>
+        </div>
+      </div>
     </div>
 
     <div class="search-count" *ngIf="searchResults.length > 0">{{ searchResults.length }} doelen gevonden</div>
@@ -38,13 +43,17 @@
       <div *ngFor="let goal of pagedResults" class="search-result-item">
         <div class="result-info">
           <span class="goal-id">{{ goal.doelId }}</span>
-          <span class="result-text">{{ goal.doel }}</span>
           <span class="goal-domain">{{ goal.domein }}</span>
+          <span class="goal-domain">{{ goal.subdomein }}</span>
+          <span class="result-text">{{ goal.doel }}</span>
         </div>
-        <button class="btn-small btn-status" (click)="assignGoal(goal)"
-          [disabled]="isAlreadyAssigned(goal.doelId) || assigning">
-          {{ isAlreadyAssigned(goal.doelId) ? 'Al toegewezen' : 'Toewijzen' }}
-        </button>
+        <div class="result-actions">
+          <input type="date" [(ngModel)]="goalTargetDates[goal.doelId]" />
+          <button class="btn-assign" (click)="assignGoal(goal, goalTargetDates[goal.doelId])"
+            [disabled]="isAlreadyAssigned(goal.doelId) || assigning">
+            {{ isAlreadyAssigned(goal.doelId) ? 'Al toegewezen' : 'Toewijzen' }}
+          </button>
+        </div>
       </div>
     </div>
 
@@ -97,7 +106,7 @@
       <option value="ALL">Alle Types</option>
       <option value="Leerdoel">Leerdoelen</option>
       <option value="Ontwikkelingsdoel">Ontwikkelingsdoelen</option>
-      <option value="Eigen doel">Eigen doelen</option>
+      <option value="Eigen doel">Bijkomende doelen</option>
     </select>
   </div>
 

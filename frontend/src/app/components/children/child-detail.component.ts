@@ -2,7 +2,7 @@ import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router } from '@angular/router';
 import { RouterModule } from '@angular/router';
-
+import { AuthService } from '../../services/auth.service';
 import { Child, ChildResponse } from '../../models/child.model';
 import { ChildService } from '../../services/child.service';
 import { ChildStateService } from '../../services/child-state.service';
@@ -30,7 +30,8 @@ export class ChildDetailComponent implements OnInit {
     private childService: ChildService,
     private apiService: ApiService,
     private childState: ChildStateService,
-    private cdr: ChangeDetectorRef
+    private cdr: ChangeDetectorRef,
+    private authService: AuthService
   ) { }
 
   ngOnInit(): void {
@@ -99,4 +100,8 @@ export class ChildDetailComponent implements OnInit {
   goToList(): void {
     this.router.navigate(['/children']);
   }
+
+  canModify(): boolean {
+  return this.authService.canModify();
+}
 }

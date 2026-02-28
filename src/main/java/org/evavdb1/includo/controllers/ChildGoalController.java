@@ -18,10 +18,6 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
-/**
- * ChildGoal Controller
- * Handles goal assignment to children and progress tracking
- */
 @RestController
 @RequestMapping("/api")
 public class ChildGoalController {
@@ -35,7 +31,6 @@ public class ChildGoalController {
     /**
      * Assign goal to child
      * POST /api/children/{childId}/goals
-     *
      * Permissions: ADMIN, LEERONDERSTEUNER, ZORGLEERKRACHT, LEERKRACHT
      */
     @PostMapping("/children/{childId}/goals")
@@ -62,7 +57,6 @@ public class ChildGoalController {
     /**
      * Assign multiple goals to child
      * POST /api/children/{childId}/goals/batch
-     *
      * Request body: {"goalIds": ["T2_NL_001", "T2_NL_002"]}
      * Permissions: ADMIN, LEERONDERSTEUNER, ZORGLEERKRACHT, LEERKRACHT
      */
@@ -96,23 +90,6 @@ public class ChildGoalController {
         User currentUser = JwtAuthenticationFilter.getCurrentUser();
 
         List<ChildGoal> childGoals = childGoalService.getGoalsForChild(childId, currentUser);
-
-        List<ChildGoalResponse> responses = childGoals.stream()
-                .map(childGoalMapper::toResponse)
-                .toList();
-
-        return ResponseEntity.ok(responses);
-    }
-
-    /**
-     * Get child's goals with evaluations (for reports)
-     * GET /api/children/{childId}/goals/with-evaluations
-     */
-    @GetMapping("/children/{childId}/goals/with-evaluations")
-    public ResponseEntity<List<ChildGoalResponse>> getChildGoalsWithEvaluations(@PathVariable Long childId) {
-        User currentUser = JwtAuthenticationFilter.getCurrentUser();
-
-        List<ChildGoal> childGoals = childGoalService.getGoalsWithEvaluations(childId, currentUser);
 
         List<ChildGoalResponse> responses = childGoals.stream()
                 .map(childGoalMapper::toResponse)
@@ -176,7 +153,6 @@ public class ChildGoalController {
     /**
      * Update child-goal details
      * PUT /api/child-goals/{id}
-     *
      * Permissions: ADMIN, LEERONDERSTEUNER, ZORGLEERKRACHT, LEERKRACHT
      */
     @PutMapping("/child-goals/{id}")
@@ -203,7 +179,6 @@ public class ChildGoalController {
     /**
      * Update child-goal status
      * PATCH /api/child-goals/{id}/status
-     *
      * Request body: {"status": "IN_PROGRESS"}
      * Permissions: ADMIN, LEERONDERSTEUNER, ZORGLEERKRACHT, LEERKRACHT
      */
@@ -224,7 +199,6 @@ public class ChildGoalController {
     /**
      * Remove goal from child (discontinue)
      * DELETE /api/child-goals/{id}
-     *
      * Sets status to DISCONTINUED
      * Permissions: ADMIN, LEERONDERSTEUNER, ZORGLEERKRACHT, LEERKRACHT
      */
@@ -241,7 +215,6 @@ public class ChildGoalController {
     /**
      * Permanently delete child-goal
      * DELETE /api/child-goals/{id}/permanent
-     *
      * Permissions: ADMIN only
      */
     @DeleteMapping("/child-goals/{id}/permanent")
@@ -254,24 +227,7 @@ public class ChildGoalController {
         return ResponseEntity.noContent().build();
     }
 
-    /**
-     * Count goals by status for a child
-     * GET /api/children/{childId}/goals/count-by-status/{status}
-     */
-    @GetMapping("/children/{childId}/goals/count-by-status/{status}")
-    public ResponseEntity<Long> countGoalsByStatus(
-            @PathVariable Long childId,
-            @PathVariable GoalStatus status) {
-
-        User currentUser = JwtAuthenticationFilter.getCurrentUser();
-
-        long count = childGoalService.countGoalsByStatus(childId, status, currentUser);
-
-        return ResponseEntity.ok(count);
-    }
-
-
-    /**
+     /**
      * Request DTO for batch goal assignment
      */
     public static class BatchAssignGoalsRequest {

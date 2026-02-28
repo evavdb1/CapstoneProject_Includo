@@ -43,7 +43,7 @@ export class ChildGoalsComponent implements OnInit {
   loading = true;
   error = '';
   assignTargetDate = '';
-
+  goalTargetDates: { [doelId: string]: string } = {};
   selectedStatus = 'ALL';
   statusOptions = [
     { value: 'ALL', label: 'Alle Statussen' },
@@ -68,6 +68,7 @@ export class ChildGoalsComponent implements OnInit {
   showCustomGoalForm = false;
   customGoal = { doel: '', domein: '', subdomein: '' };
   creatingCustomGoal = false;
+  searchId = '';
 
   constructor(
     private api: ApiService,
@@ -171,6 +172,7 @@ export class ChildGoalsComponent implements OnInit {
       this.searchKeyword = '';
       this.searchResults = [];
       this.searchSubdomains = [];
+      this.searchId = '';
       if (this.searchDomains.length === 0) this.loadDomains();
     }
     this.assignTargetDate = '';
@@ -202,9 +204,14 @@ export class ChildGoalsComponent implements OnInit {
 
   searchGoals(): void {
     const params = new URLSearchParams();
-    if (this.searchDomain) params.set('domein', this.searchDomain);
-    if (this.searchSubdomain) params.set('subdomein', this.searchSubdomain);
-    if (this.searchKeyword) params.set('keyword', this.searchKeyword);
+
+    if (this.searchId) {
+      params.set('keyword', this.searchId);
+    } else {
+      if (this.searchDomain) params.set('domein', this.searchDomain);
+      if (this.searchSubdomain) params.set('subdomein', this.searchSubdomain);
+      if (this.searchKeyword) params.set('keyword', this.searchKeyword);
+    }
 
     this.api.get<Goal[]>(`/goals/search?${params.toString()}`).subscribe({
       next: (goals) => {
@@ -217,10 +224,10 @@ export class ChildGoalsComponent implements OnInit {
     });
   }
 
-  assignGoal(goal: Goal): void {
+  assignGoal(goal: Goal, targetDate?: string): void {
     this.assigning = true;
     const payload: any = { goalId: goal.doelId };
-    if (this.assignTargetDate) payload.targetDate = this.assignTargetDate;
+  if (targetDate) payload.targetDate = targetDate;
 
     this.api.post(`/children/${this.child.id}/goals`, payload).subscribe({
       next: () => {
@@ -242,7 +249,7 @@ export class ChildGoalsComponent implements OnInit {
   }
 
   getGoalType(goal: { doelId: string; isCustom?: boolean; typeDoel?: string }): string {
-    if (goal.isCustom) return 'Eigen doel';
+    if (goal.isCustom) return 'Bijkomend doel';
     if (goal.doelId.startsWith('GC')) return 'Leerdoel';
     if (goal.doelId.startsWith('T')) return 'Ontwikkelingsdoel';
     return 'Doel';

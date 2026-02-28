@@ -26,11 +26,9 @@ import java.util.stream.Collectors;
  * ODS Import Service
  * Handles importing government goals from LibreOffice Calc (.ods) file
  * Uses simple-odf library
- *
  * Expected sheets:
  * - "ontwikkelingsdoelen TB-T7-T2" (Ontwikkelingsdoelen)
  * - "leerdoelen GC & BuO" (Leerdoelen)
- *
  * Column structure (both sheets):
  * 0: doel_id (required)
  * 1: Doel (required)
@@ -54,14 +52,10 @@ public class OdsImportService {
     @Autowired
     private ChildGoalRepository childGoalRepository;
 
+
     private List<ChildGoalSnapshot> pendingRestore = new ArrayList<>();
 
-    /**
-     * Import goals from ODS file
-     *
-     * @param file ODS file (.ods)
-     * @return Import result with statistics
-     */
+
     @Transactional
     public ImportResultResponse importGoalsFromOds(MultipartFile file) {
         logger.info("Starting ODS import: {}", file.getOriginalFilename());
@@ -132,9 +126,7 @@ public class OdsImportService {
         return result;
     }
 
-    /**
-     * Find table by partial name (case-insensitive)
-     */
+
     private Table findTableByPartialName(SpreadsheetDocument document, String partialName) {
         List<Table> tables = document.getTableList();
         for (Table table : tables) {
@@ -242,9 +234,7 @@ public class OdsImportService {
         return goal;
     }
 
-    /**
-     * Get cell value as string
-     */
+
     private String getCellValue(Row row, int columnIndex) {
         try {
             Cell cell = row.getCellByIndex(columnIndex);
@@ -258,9 +248,7 @@ public class OdsImportService {
         }
     }
 
-    /**
-     * Check if row is empty (first 3 columns)
-     */
+
     private boolean isRowEmpty(Row row) {
         for (int col = 0; col < 3; col++) {
             String value = getCellValue(row, col);
@@ -271,9 +259,7 @@ public class OdsImportService {
         return true;
     }
 
-    /**
-     * Validate uploaded file
-     */
+
     private void validateFile(MultipartFile file) {
         if (file.isEmpty()) {
             throw new DataImportException("File is empty");
@@ -289,10 +275,7 @@ public class OdsImportService {
         }
     }
 
-    /**
-     * Delete all government goals (for re-import)
-     * Only deletes goals where isCustom = false
-     */
+
     @Transactional
     public void deleteGovernmentGoals() {
         logger.info("Snapshotting child goals before delete");
@@ -313,6 +296,7 @@ public class OdsImportService {
 
         logger.info("Government goals deleted, ready for re-import");
     }
+
 
     @Transactional
     public void restoreChildGoals() {
