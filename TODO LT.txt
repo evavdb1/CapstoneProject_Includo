@@ -1,3 +1,11 @@
+DB create Mysql terminal?
+Open Capstone - pull
+Open Includo - pull
+Open folder frontend in VSC
+run both
+
+
+------------------------------------------------------
 1. startup goals import
 
 2. Users management
@@ -16,10 +24,9 @@
 
 -------------------------------------------------------
 ## SMALL
-- gebruiker-logo plaatsen waar nodig
+- gebruiker-logo plaatsen waar nodig (front AND back)
   includo-logo waar het moet blijven
   separate logo & icon.
-- update architecture
 - alle files overlopen (back & front) --> markeren architecture
 
 ## BIG
