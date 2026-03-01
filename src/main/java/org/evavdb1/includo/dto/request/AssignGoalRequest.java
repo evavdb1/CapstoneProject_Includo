@@ -5,14 +5,11 @@ import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import java.time.LocalDate;
 
-/**
- * Request DTO for assigning a goal to a child
- */
 
 public class AssignGoalRequest {
 
     @NotBlank(message = "Goal ID is required")
-    private String goalId;  // doelId
+    private String goalId;
 
     private LocalDate targetDate;
 

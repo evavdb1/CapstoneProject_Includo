@@ -5,10 +5,6 @@ import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import java.time.LocalDate;
 
-/**
- * Request DTO for adding an evaluation
- */
-
 public class AddEvaluationRequest {
 
     @NotBlank(message = "Evaluation comment is required")

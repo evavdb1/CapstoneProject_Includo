@@ -1,18 +1,13 @@
 <div class="form-container">
 
-  <!-- Title -->
   <div class="form-header">
     <h2>{{ isEditMode ? 'Kind Wijzigen' : 'Nieuw Kind' }}</h2>
   </div>
 
-  <!-- Error message -->
   <div class="error" *ngIf="error">{{ error }}</div>
 
   <form (ngSubmit)="onSubmit()" class="child-form">
 
-    <!-- ---------------------- -->
-    <!-- Persoonlijke Gegevens -->
-    <!-- ---------------------- -->
     <div class="form-section">
       <h3>Persoonlijke Gegevens</h3>
 
@@ -67,15 +62,11 @@
       </div>
     </div>
 
-    <!-- ---------------------- -->
-    <!-- School Informatie -->
-    <!-- ---------------------- -->
     <div class="form-section">
       <h3>School Informatie</h3>
 
       <div class="form-row">
 
-        <!-- Admin / CLB / Leerondersteuner -->
         <div class="form-group" *ngIf="canSelectSchool">
           <label for="school">School *</label>
           <select
@@ -91,7 +82,6 @@
           </select>
         </div>
 
-        <!-- Regular user -->
         <div class="form-group" *ngIf="!canSelectSchool && userSchoolId">
           <label>School</label>
           <input type="text" [value]="'Uw school'" disabled />
@@ -111,9 +101,6 @@
       </div>
     </div>
 
-    <!-- ---------------------- -->
-    <!-- Ouder / Voogd -->
-    <!-- ---------------------- -->
     <div class="form-section">
       <h3>Ouder / Voogd</h3>
 
@@ -140,15 +127,11 @@
       </div>
     </div>
 
-    <!-- ---------------------- -->
-    <!-- IAC Document -->
-    <!-- ---------------------- -->
     <div class="form-section">
       <h3>IAC Document</h3>
 
       <div class="iac-section">
 
-        <!-- Existing document -->
         <div *ngIf="hasIacDocument && !removeIac" class="iac-exists">
           <div class="iac-status">
             <span class="iac-icon">✓</span>
@@ -166,7 +149,6 @@
           </div>
         </div>
 
-        <!-- Upload new document -->
         <div *ngIf="!hasIacDocument || removeIac" class="iac-upload">
 
           <div *ngIf="!iacFile && !hasIacDocument" class="iac-placeholder">
@@ -199,9 +181,6 @@
       </div>
     </div>
 
-    <!-- ---------------------- -->
-    <!-- Notities -->
-    <!-- ---------------------- -->
     <div class="form-section">
       <h3>Notities</h3>
 
@@ -216,9 +195,6 @@
       </div>
     </div>
 
-    <!-- ---------------------- -->
-    <!-- Actions -->
-    <!-- ---------------------- -->
     <div class="form-actions">
       <button type="button" class="btn-secondary" (click)="cancel()" [disabled]="loading">
         Annuleren

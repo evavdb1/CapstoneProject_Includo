@@ -1,9 +1,5 @@
 package org.evavdb1.includo.dto.response;
 
-/**
- * Summary DTO for School (used in nested responses)
- */
-
 public class SchoolSummaryDTO {
 
     private Long id;

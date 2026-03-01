@@ -4,15 +4,9 @@ import org.evavdb1.includo.dto.response.GoalResponse;
 import org.evavdb1.includo.dto.response.GoalSummaryDTO;
 import org.evavdb1.includo.entities.Goal;
 
-/**
- * Mapper for Goal entity <-> DTO conversions
- */
 
 public class GoalMapper {
 
-    /**
-     * Convert Goal entity to GoalResponse DTO
-     */
     public static GoalResponse toResponse(Goal goal) {
         if (goal == null) {
             return null;
@@ -38,9 +32,7 @@ public class GoalMapper {
         return response;
     }
 
-    /**
-     * Convert Goal entity to GoalSummaryDTO (for nested use in ChildGoal)
-     */
+
     public static GoalSummaryDTO toSummary(Goal goal) {
         if (goal == null) {
             return null;

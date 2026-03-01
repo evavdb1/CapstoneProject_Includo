@@ -6,7 +6,6 @@
 
   <div class="error" *ngIf="error">{{ error }}</div>
 
-  <!-- Tabs -->
   <div class="tabs">
     <button class="tab" [class.active]="activeTab === 'leerdoelen'"
       (click)="activeTab = 'leerdoelen'">Leerdoelen</button>
@@ -14,7 +13,6 @@
       Eigen Doelen</button>
   </div>
 
-  <!-- ── TAB 1: LEERDOELEN ── -->
   <div *ngIf="activeTab === 'leerdoelen'">
 
     <div class="section">
@@ -78,10 +76,8 @@
 
   </div>
 
-  <!-- ── TAB 2: ONTWIKKELINGSDOELEN & EIGEN ── -->
   <div *ngIf="activeTab === 'overige'">
 
-    <!-- Ontwikkelingsdoelen -->
     <div class="section">
       <div class="section-title">Ontwikkelingsdoelen (T)</div>
       <div class="section-body">
@@ -135,7 +131,6 @@
       </div>
     </div>
 
-    <!-- Custom goals -->
     <div class="section">
       <div class="section-title">
         <span>Bijkomende Doelen (BD)</span>
@@ -144,7 +139,6 @@
         </button>
       </div>
 
-      <!-- Create/Edit form -->
       <div class="custom-form" *ngIf="showCustomForm">
         <div class="form-row-inline">
           <textarea placeholder="Doelomschrijving *" [(ngModel)]="customForm.doel" rows="3"></textarea>

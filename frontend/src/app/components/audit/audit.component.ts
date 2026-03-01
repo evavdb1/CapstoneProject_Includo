@@ -31,7 +31,6 @@ export class AuditComponent implements OnInit {
   loading = true;
   error = '';
 
-  // Filters
   filterUsername = '';
   filterAction = '';
   filterDate = '';
@@ -40,11 +39,9 @@ export class AuditComponent implements OnInit {
 
   roles = ['ADMIN', 'LEERONDERSTEUNER', 'ZORGLEERKRACHT', 'LEERKRACHT', 'DIRECTEUR', 'CLB', 'SCHOOL'];
 
-  // Pagination
   page = 0;
   pageSize = 25;
 
-  // Unique action types for filter dropdown
   actionTypes: string[] = [];
 
   constructor(

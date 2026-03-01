@@ -30,7 +30,7 @@
   text-align: center;
 }
 
-/* ── Goals list ── */
+
 .goals-list {
   display: flex;
   flex-direction: column;
@@ -46,7 +46,7 @@
   font-size: 13px;
 }
 
-/* ── Goal section ── */
+
 .goal-section {
   border: 1px solid #b0a0c8;
   border-radius: 6px;
@@ -118,7 +118,7 @@
 .status-badge.achieved     { color: #d4f8d4; border-color: #d4f8d4; background: rgba(46,125,50,0.3); }
 .status-badge.discontinued { color: #fee;    border-color: #fcc;    background: rgba(204,51,51,0.3); }
 
-/* ── Evaluations list ── */
+
 .evaluations-list {
   padding: 0.75rem;
   background: white;
@@ -195,83 +195,52 @@
   margin-top: 0.3rem;
 }
 
-/* ── Modal ── */
-.modal-overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(0,0,0,0.4);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 1000;
-}
-
-.modal-content {
-  background: white;
-  border: 1px solid #b0a0c8;
-  width: 500px;
-  max-width: 90vw;
-  max-height: 90vh;
-  overflow-y: auto;
-}
-
-.modal-content h3 {
-  background: #7a6a92;
-  color: white;
-  margin: 0;
-  padding: 0.4rem 0.75rem;
-  font-size: 13px;
-  font-weight: bold;
-}
-
-.modal-body {
-  padding: 1rem;
-}
-
-.form-group {
-  margin-bottom: 0.75rem;
-}
-
-.form-group label {
-  display: block;
-  font-size: 11px;
-  color: #7a6a92;
-  text-transform: uppercase;
-  margin-bottom: 3px;
-}
-
-.form-group input,
-.form-group select,
-.form-group textarea {
-  width: 100%;
-  padding: 0.35rem 0.5rem;
-  border: 1px solid #b0a0c8;
-  font-family: inherit;
-  font-size: 13px;
-  color: #4a4a4a;
-  box-sizing: border-box;
-}
-
-.form-group textarea {
-  resize: vertical;
+.inline-eval-form {
+  background: #faf8ff;
+  border-top: 2px solid #7a6a92;
+  border-bottom: 1px solid #e0d8ec;
+  padding: 0.75rem;
 }
 
 .form-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
+  display: flex;
   gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.form-row .form-group {
+  flex: 1;
+  min-width: 140px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin-bottom: 0.5rem;
+}
+
+.form-group label {
+  font-size: 10px;
+  color: #7a6a92;
+  text-transform: uppercase;
+}
+
+.form-group textarea,
+.form-group input,
+.form-group select {
+  padding: 0.3rem 0.5rem;
+  border: 1px solid #b0a0c8;
+  font-family: inherit;
+  font-size: 13px;
 }
 
 .form-actions {
   display: flex;
-  justify-content: flex-end;
   gap: 0.5rem;
-  margin-top: 1rem;
-  padding-top: 0.75rem;
-  border-top: 1px solid #e0d8ec;
+  padding-top: 0.5rem;
 }
 
-/* ── Buttons ── */
 .btn-primary {
   background: #7a6a92;
   color: white;

@@ -18,14 +18,11 @@ export class GoalsImportComponent implements OnInit {
   step: Step = 'status';
   error = '';
 
-  // Status
   importStatus: ImportStatus | null = null;
   loadingStatus = true;
 
-  // File
   selectedFile: File | null = null;
 
-  // Result
   importResult: ImportResult | null = null;
   processing = false;
 
@@ -84,7 +81,6 @@ export class GoalsImportComponent implements OnInit {
     }
     this.error = '';
 
-    // If goals already imported, warn about delete first
     if (this.importStatus?.imported) {
       this.step = 'confirm-delete';
     } else {

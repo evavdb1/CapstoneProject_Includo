@@ -3,10 +3,6 @@ package org.evavdb1.includo.dto.request;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 
-/**
- * Request DTO for changing password
- */
-
 public class ChangePasswordRequest {
 
     @NotBlank(message = "Current password is required")

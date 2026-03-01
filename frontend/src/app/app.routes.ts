@@ -26,23 +26,22 @@ export const routes: Routes = [
   { path: 'users', component: UsersComponent, canActivate: [authGuard] },
   { path: 'schools', component: SchoolsComponent, canActivate: [authGuard] },
   { path: 'audit', component: AuditComponent, canActivate: [authGuard] },
-  { path: 'children', component: ChildrenListComponent, canActivate: [authGuard] }, 
-  { path: 'children/new', component: ChildFormComponent, canActivate: [authGuard] }, 
+  { path: 'children', component: ChildrenListComponent, canActivate: [authGuard] },
+  { path: 'children/new', component: ChildFormComponent, canActivate: [authGuard] },
   { path: 'goals', component: GoalsCatalogComponent, canActivate: [authGuard] },  { path: 'batch-update', component: BatchUpdateComponent, canActivate: [authGuard] },
   { path: 'contact', component: ContactComponent, canActivate: [authGuard] },
 
-  // CHILD DETAIL AS PARENT ROUTE 
-  { path: 'children/:id', 
-    component: ChildDetailComponent, 
-    canActivate: [authGuard], 
-    children: [ 
-      { path: '', redirectTo: 'overview', pathMatch: 'full' }, 
-      { path: 'overview', component: ChildOverviewComponent }, 
-      { path: 'goals', component: ChildGoalsComponent }, 
-      { path: 'evaluations', component: ChildEvaluationsComponent }, 
-      { path: 'reports', component: ChildReportsComponent }, 
-      { path: 'edit', component: ChildFormComponent }, 
-    ] 
+  { path: 'children/:id',
+    component: ChildDetailComponent,
+    canActivate: [authGuard],
+    children: [
+      { path: '', redirectTo: 'overview', pathMatch: 'full' },
+      { path: 'overview', component: ChildOverviewComponent },
+      { path: 'goals', component: ChildGoalsComponent },
+      { path: 'evaluations', component: ChildEvaluationsComponent },
+      { path: 'reports', component: ChildReportsComponent },
+      { path: 'edit', component: ChildFormComponent },
+    ]
   },
 
   { path: '**', redirectTo: '/dashboard' }

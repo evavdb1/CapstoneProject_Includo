@@ -1,8 +1,5 @@
 package org.evavdb1.includo.dto.response;
 
-/**
- * Import result DTO
- */
 public class ImportResultResponse {
 
     private boolean success;

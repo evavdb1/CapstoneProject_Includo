@@ -2,11 +2,6 @@ package org.evavdb1.includo.dto.response;
 
 import java.time.LocalDate;
 
-/**
- * Response DTO for Child
- * Full details (for individual child view)
- */
-
 public class ChildResponse {
 
     private Long id;

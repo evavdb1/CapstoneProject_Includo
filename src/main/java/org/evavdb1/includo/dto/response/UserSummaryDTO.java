@@ -2,10 +2,6 @@ package org.evavdb1.includo.dto.response;
 
 import org.evavdb1.includo.entities.UserRole;
 
-/**
- * Summary DTO for User (for dropdowns/lists)
- */
-
 public class UserSummaryDTO {
 
     private Long id;

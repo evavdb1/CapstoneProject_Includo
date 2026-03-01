@@ -89,7 +89,6 @@ export class ChildFormComponent implements OnInit {
     });
   }
 
-  // LOAD CHILD FOR EDIT MODE
   loadChild(): void {
     if (!this.childId) return;
 
@@ -123,7 +122,6 @@ export class ChildFormComponent implements OnInit {
     });
   }
 
-  // IAC FILE HANDLING
   onFileSelected(event: any): void {
     const file = event.target.files[0];
     if (!file) return;
@@ -156,7 +154,7 @@ export class ChildFormComponent implements OnInit {
     });
   }
 
-  // SUBMIT
+
   onSubmit(): void {
     if (!this.validateForm()) return;
 
@@ -191,7 +189,7 @@ export class ChildFormComponent implements OnInit {
 
     this.api.put<Child>(`/children/${this.childId}`, this.formData).subscribe({
       next: (updatedChild) => {
-        this.childState.child = updatedChild;  
+        this.childState.child = updatedChild;
         if (this.removeIac) { this.deleteIacDocument(); return; }
         if (this.iacFile) { this.uploadIacDocument(this.childId!); return; }
 
@@ -246,7 +244,7 @@ export class ChildFormComponent implements OnInit {
     });
   }
 
-  // VALIDATION
+
   validateForm(): boolean {
     if (!this.formData.firstName || !this.formData.lastName) {
       this.error = 'Voor- en achternaam zijn verplicht';

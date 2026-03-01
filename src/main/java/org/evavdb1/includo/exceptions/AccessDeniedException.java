@@ -1,10 +1,5 @@
 package org.evavdb1.includo.exceptions;
 
-/**
- * Exception thrown when user tries to access a resource they don't have permission for
- * HTTP Status: 403 FORBIDDEN
- */
-
 public class AccessDeniedException extends RuntimeException {
 
     private String resource;

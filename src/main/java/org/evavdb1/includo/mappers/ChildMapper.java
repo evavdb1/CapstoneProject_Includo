@@ -6,15 +6,10 @@ import org.evavdb1.includo.entities.Child;
 import java.time.LocalDate;
 import java.time.Period;
 
-/**
- * Mapper for Child entity <-> DTO conversions
- */
 
 public class ChildMapper {
 
-    /**
-     * Convert Child entity to ChildResponse DTO
-     */
+
     public static ChildResponse toResponse(Child child) {
         if (child == null) return null;
 
@@ -46,9 +41,7 @@ public class ChildMapper {
         return response;
     }
 
-    /**
-     * Convert Child entity to ChildSummaryDTO (for lists)
-     */
+
     public static ChildSummaryDTO toSummary(Child child) {
         if (child == null) {
             return null;
@@ -70,9 +63,7 @@ public class ChildMapper {
         return summary;
     }
 
-    /**
-     * Calculate age from date of birth
-     */
+
     private static Integer calculateAge(LocalDate dateOfBirth) {
         if (dateOfBirth == null) {
             return null;

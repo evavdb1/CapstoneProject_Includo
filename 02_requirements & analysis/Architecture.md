@@ -2,8 +2,8 @@
 Includo/
 │
 ├── src/ (backend)
-│   ├── main/java/
-│   │           └── org/evavdb/includo/
+│v   ├── main/java/
+│v   │           └── org/evavdb/includo/
 │v   │               │
 │v   │               ├── IncludoApplication.java 
 │v   │               │
@@ -62,56 +62,58 @@ Includo/
 │v   │               │   ├── SchoolController.java          
 │v   │               │   └── UserController.java       
 │v   │               │ 
-│   │               ├── dto/                          
-│   │               │   ├── request/              
-│   │               │   │   ├── AddEvaluationRequest.java             
-│   │               │   │   ├── AssignGoalRequest.java         
-│   │               │   │   ├── ChangePasswordRequest.java        
-│   │               │   │   ├── CreateChildRequest.java   
-│   │               │   │   ├── CreateCustomGoalRequest.java    
-│   │               │   │   ├── CreateSchoolRequest.java
-│   │               │   │   ├── CreateUserRequest.java
-│   │               │   │   ├── LoginRequest.java    
-│   │               │   │   ├── UpdateChildGoalRequest.java
-│   │               │   │   ├── UpdateChildRequest.java   
-│   │               │   │   ├── UpdateCustomGoalRequest.java    
-│   │               │   │   ├── UpdateEvaluationRequest.java    
-│   │               │   │   ├── UpdateSchoolRequest.java
-│   │               │   │   └── UpdateUserRequest.java   
-│   │               │   │                 
-│   │               │   └── response/                 
-│   │               │       ├── AuthResponse.java        
-│   │               │       ├── ChildGoalResponse.java   
-│   │               │       ├── ChildResponse.java    
-│   │               │       ├── ChildSummaryDTO.java
-│   │               │       ├── EvaluationResponse.java
-│   │               │       ├── GoalResponse.java    
-│   │               │       ├── GoalSummaryDTO.java
-│   │               │       ├── ImportResultResponse.java
-│   │               │       ├── SchoolResponse.java   
-│   │               │       ├── SchoolSummaryDTO.java    
-│   │               │       ├── UserResponse.java
-│   │               │       └── UserSummaryDTO.java   
-│   │               │
-│   │               ├── mappers/                      
-│   │               │   ├── ChildMapper.java          
-│   │               │   ├── UserMapper.java           
-│   │               │   ├── SchoolMapper.java       
-│   │               │   ├── GoalMapper.java      
-│   │               │   ├── ChildGoalMapper.java          
-│   │               │   ├── EvaluationMapper.java            
-│   │               │   └── AuthMapper.java          
-│   │               │     
-│   │               ├── exceptions/                         
-│   │               │   ├── GlobalExceptionHandler.java 
-│   │               │   ├── AccessDeniedHandler.java       
-│   │               │   ├── BusinessRuleException.java  
-│   │               │   ├── DataImportException.java 
-│   │               │   ├── DuplicateResourceException.java       
-│   │               │   ├── FileUploadException.java    
-│   │               │   ├── ResourceNotFoundException.java 
-│   │               │   ├── UnauthorizedException.java              
-│   │               │   └── ValidationException.java
+│v   │               ├── dto/                          
+│v   │               │   ├── request/              
+│v   │               │   │   ├── AddEvaluationRequest.java             
+│v   │               │   │   ├── AssignGoalRequest.java         
+│v   │               │   │   ├── ChangePasswordRequest.java        
+│v   │               │   │   ├── CreateChildRequest.java   
+│v   │               │   │   ├── CreateCustomGoalRequest.java    
+│v   │               │   │   ├── CreateSchoolRequest.java
+│v   │               │   │   ├── CreateUserRequest.java
+│v   │               │   │   ├── LoginRequest.java    
+│v   │               │   │   ├── UpdateChildGoalRequest.java
+│v   │               │   │   ├── UpdateChildRequest.java   
+│v   │               │   │   ├── UpdateCustomGoalRequest.java    
+│v   │               │   │   ├── UpdateSchoolRequest.java
+│v   │               │   │   └── UpdateUserRequest.java   
+│v   │               │   │                 
+│v   │               │   └── response/            
+│v   │               │       ├── AdminContactResponse.java
+│v   │               │       ├── AuditLogResponse.java                     
+│v   │               │       ├── AuthResponse.java        
+│v   │               │       ├── ChildGoalResponse.java   
+│v   │               │       ├── ChildResponse.java    
+│v   │               │       ├── ChildSummaryDTO.java
+│v   │               │       ├── EvaluationResponse.java
+│v   │               │       ├── GoalResponse.java
+│v   │               │       ├── GoalImportStatusResponse.java            
+│v   │               │       ├── GoalSummaryDTO.java
+│v   │               │       ├── ImportResultResponse.java
+│v   │               │       ├── SchoolResponse.java   
+│v   │               │       ├── SchoolSummaryDTO.java    
+│v   │               │       ├── UserResponse.java
+│v   │               │       └── UserSummaryDTO.java   
+│v   │               │
+│v   │               ├── mappers/                      
+│v   │               │   ├── ChildMapper.java          
+│v   │               │   ├── UserMapper.java           
+│v   │               │   ├── SchoolMapper.java       
+│v   │               │   ├── GoalMapper.java      
+│v   │               │   ├── ChildGoalMapper.java          
+│v   │               │   ├── EvaluationMapper.java            
+│v   │               │   └── AuthMapper.java          
+│v   │               │     
+│v   │               ├── exceptions/                         
+│v   │               │   ├── GlobalExceptionHandler.java 
+│v   │               │   ├── AccessDeniedHandler.java       
+│v   │               │   ├── BusinessRuleException.java  
+│v   │               │   ├── DataImportException.java 
+│v   │               │   ├── DuplicateResourceException.java       
+│v   │               │   ├── FileUploadException.java    
+│v   │               │   ├── ResourceNotFoundException.java 
+│v   │               │   ├── UnauthorizedException.java              
+│v   │               │   └── ValidationException.java
 │v   │               │
 │v   │               └── util/                                
 │v   │                   ├── ChildIdGenerator.java                
@@ -151,66 +153,132 @@ Includo/
 │      
 ├── frontend/
 │   ├── src/
-│   │   ├── app/
-│   │   │   ├── components/
-│   │   │   │   ├── dashboard/
-│   │   │   │   │   ├── dashboard.component.css
-│   │   │   │   │   ├── dashboard.component.html
-│   │   │   │   │   └── dashboard.component.ts
-│   │   │   │   │   
-│   │   │   │   ├── login/
-│   │   │   │   │   ├── login.component.css
-│   │   │   │   │   ├── login.component.html
-│   │   │   │   │   └── login.component.ts
-│   │   │   │   │
-│   │   │   │   ├── header/
-│   │   │   │   │   ├── header.component.css
-│   │   │   │   │   ├── header.component.html
-│   │   │   │   │   └── header.component.ts
-│   │   │   │   │
-│   │   │   │   └── contact/
-│   │   │   │       ├── contact.component.css
-│   │   │   │       ├── contact.component.html
-│   │   │   │       └── contact.component.ts
-│   │   │   │    
-│   │   │   ├── guards/
-│   │   │   │   └── auth-guard.ts   
-│   │   │   │
-│   │   │   ├── models/
-│   │   │   │   ├── auth-response.model.ts
-│   │   │   │   ├── child.model.ts
-│   │   │   │   ├── goal.model.ts
-│   │   │   │   ├── report.model.ts
-│   │   │   │   └── user.model.ts
-│   │   │   │   
-│   │   │   ├── services/
-│   │   │   │   ├── api.service.ts
-│   │   │   │   ├── goals-import-status.service.ts
-│   │   │   │   └── auth.service.ts
-│   │   │   │
-│   │   │   ├── app.config.ts
-│   │   │   ├── app.routes.ts
-│   │   │   └── app.ts
-│   │   │
+│v   │   ├── app/
+│v   │   │   ├── components/
+│v   │   │   │   ├── audit/
+│v   │   │   │   │   ├── audit.component.css
+│v   │   │   │   │   ├── audit.component.html
+│v   │   │   │   │   └── audit.component.ts
+│v   │   │   │   │
+│v   │   │   │   ├── batch/
+│v   │   │   │   │   ├── batch.component.css
+│v   │   │   │   │   ├── batch.component.html
+│v   │   │   │   │   └── batch.component.ts
+│v   │   │   │   │
+│v   │   │   │   ├── children/
+│v   │   │   │   │      ├── child-detail.component.css
+│v   │   │   │   │      ├── child-detail.component.html
+│v   │   │   │   │      ├── child-detail.component.ts
+│v   │   │   │   │      ├── child-evaluations.component.css
+│v   │   │   │   │      ├── child-evaluations.component.html
+│v   │   │   │   │      ├── child-evaluations.component.ts
+│v   │   │   │   │      ├── child-form.component.css
+│v   │   │   │   │      ├── child-form.component.html
+│v   │   │   │   │      ├── child-form.component.ts
+│v   │   │   │   │      ├── child-goal.component.css
+│v   │   │   │   │      ├── child-goal.component.html
+│v   │   │   │   │      ├── child-goal.component.ts
+│v   │   │   │   │      ├── child-overview.component.css
+│v   │   │   │   │      ├── child-overview.component.html
+│v   │   │   │   │      ├── child-overview.component.ts
+│v   │   │   │   │      ├── child-reports.component.css
+│v   │   │   │   │      ├── child-reports.component.html
+│v   │   │   │   │      ├── child-reports.component.ts
+│v   │   │   │   │      ├── child-list.component.css
+│v   │   │   │   │      ├── child-list.component.html
+│v   │   │   │   │      └── child-list.component.ts
+│v   │   │   │   │
+│v   │   │   │   ├── contact/
+│v   │   │   │   │   ├── contact.component.css
+│v   │   │   │   │   ├── contact.component.html
+│v   │   │   │   │   └── contact.component.ts
+│v   │   │   │   │
+│v   │   │   │   ├── dashboard/
+│v   │   │   │   │   ├── dashboard.component.css
+│v   │   │   │   │   ├── dashboard.component.html
+│v   │   │   │   │   └── dashboard.component.ts
+│v   │   │   │   │
+│v   │   │   │   ├── footer/
+│v   │   │   │   │   ├── footer.component.css
+│v   │   │   │   │   ├── footer.component.html
+│v   │   │   │   │   └── footer.component.ts
+│v   │   │   │   │
+│v   │   │   │   ├── goals-catalog/
+│v   │   │   │   │   ├── goals-catalog.component.css
+│v   │   │   │   │   ├── goals-catalog.component.html
+│v   │   │   │   │   └── goals-catalog.component.ts
+│v   │   │   │   │   
+│v   │   │   │   ├── goals-import/
+│v   │   │   │   │   ├── goals-import.component.css
+│v   │   │   │   │   ├── goals-import.component.html
+│v   │   │   │   │   └── goals-import.component.ts
+│v   │   │   │   │
+│v   │   │   │   ├── header/
+│v   │   │   │   │   ├── header.component.css
+│v   │   │   │   │   ├── header.component.html
+│v   │   │   │   │   └── header.component.ts
+│v   │   │   │   │
+│v   │   │   │   ├── login/
+│v   │   │   │   │   ├── login.component.css
+│v   │   │   │   │   ├── login.component.html
+│v   │   │   │   │   └── login.component.ts
+│v   │   │   │   │
+│v   │   │   │   ├── schools/
+│v   │   │   │   │   ├── schools.component.css
+│v   │   │   │   │   ├── schools.component.html
+│v   │   │   │   │   └── schools.component.ts
+│v   │   │   │   │
+│v   │   │   │   └── users/
+│v   │   │   │       ├── users.component.css
+│v   │   │   │       ├── users.component.html
+│v   │   │   │       └── users.component.ts
+│v   │   │   │    
+│v   │   │   ├── guards/
+│v   │   │   │   └── auth-guard.ts   
+│v   │   │   │    
+│v   │   │   ├── interceptors/
+│v   │   │   │   └── auth.interceptor.ts   
+│v   │   │   │
+│v   │   │   ├── models/
+│v   │   │   │   ├── auth-response.model.ts
+│v   │   │   │   ├── child.model.ts
+│v   │   │   │   ├── child-summary.model.ts
+│v   │   │   │   ├── goal.model.ts
+│v   │   │   │   ├── import.model.ts
+│v   │   │   │   ├── report.model.ts
+│v   │   │   │   └── user.model.ts
+│v   │   │   │   
+│v   │   │   ├── services/
+│v   │   │   │   ├── api.service.ts
+│v   │   │   │   ├── auth.interceptor.ts
+│v   │   │   │   ├── auth.service.ts
+│v   │   │   │   ├── child.service.ts
+│v   │   │   │   └── child-state.service.ts
+│v   │   │   │
+│v   │   │   ├── app.component.html
+│v   │   │   ├── app.config.ts
+│v   │   │   ├── app.routes.ts
+│v   │   │   └── app.component.ts
+│v   │   │
 │   │   ├── assets/
 │   │   │   ├── gebruiker-logo.png
 │   │   │   └── includo-logo.png
 │   │   │
-│   │   ├── environments/
-│   │   │   └── environment.ts
-│   │   │  
-│   │   ├── index.html
-│   │   ├── main.ts
-│   │   ├── material-theme.scss
-│   │   └── styles.css
-│   │   
-│   ├── angular.json
-│   ├── package.json
-│   ├── package-lock.json
-│   ├── tsconfig.app.json
-│   ├── tsconfig.json
-│   ├── tsconfig.spec.json
-│   └── README.md
+│v   │   ├── environments/
+│v   │   │   └── environment.ts
+│v   │   │  
+│v   │   ├── index.html
+│v   │   ├── main.ts
+│v   │   └── styles.css
+│v   │   
+│v   ├── angular.json
+│v   ├── package.json
+│v   ├── package-lock.json
+│v   ├── proxy.conf.json
+│v   ├── tsconfig.app.json
+│v   ├── tsconfig.json
+│v   ├── tsconfig.spec.json
+│v   └── README.md
 │    
 │                  
 ├── pom.xml         

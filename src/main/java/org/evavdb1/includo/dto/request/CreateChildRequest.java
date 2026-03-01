@@ -4,10 +4,6 @@ import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import java.time.LocalDate;
 
-/**
- * Request DTO for enrolling a new child
- */
-
 public class CreateChildRequest {
 
     @NotBlank(message = "First name is required")
@@ -32,6 +28,7 @@ public class CreateChildRequest {
     private String parentGuardianEmail;
 
     private String notes;
+
 
     public CreateChildRequest() {    }
 

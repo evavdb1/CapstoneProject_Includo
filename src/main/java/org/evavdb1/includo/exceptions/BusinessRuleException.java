@@ -1,10 +1,5 @@
 package org.evavdb1.includo.exceptions;
 
-/**
- * Exception thrown when a business rule is violated
- * HTTP Status: 422 UNPROCESSABLE ENTITY
- */
-
 public class BusinessRuleException extends RuntimeException {
 
     private String rule;

@@ -1,9 +1,5 @@
 package org.evavdb1.includo.dto.response;
 
-/**
- * Response DTO for Goal
- */
-
 public class GoalResponse {
 
     private String doelId;  // Primary key

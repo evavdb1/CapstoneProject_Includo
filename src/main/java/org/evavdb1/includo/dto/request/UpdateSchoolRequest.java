@@ -2,11 +2,6 @@ package org.evavdb1.includo.dto.request;
 
 import jakarta.validation.constraints.Email;
 
-/**
- * Request DTO for updating school (ADMIN only)
- * All fields optional
- */
-
 public class UpdateSchoolRequest {
 
     private String name;

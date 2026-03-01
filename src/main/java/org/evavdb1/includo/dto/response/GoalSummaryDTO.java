@@ -1,9 +1,5 @@
 package org.evavdb1.includo.dto.response;
 
-/**
- * Summary DTO for Goal (used in nested responses like ChildGoal)
- */
-
 public class GoalSummaryDTO {
 
     private String doelId;

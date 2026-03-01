@@ -2,11 +2,6 @@ package org.evavdb1.includo.dto.request;
 
 import jakarta.validation.constraints.NotBlank;
 
-/**
- * Login request DTO
- * Used for user authentication
- */
-
 public class LoginRequest {
 
     @NotBlank(message = "Username is required")

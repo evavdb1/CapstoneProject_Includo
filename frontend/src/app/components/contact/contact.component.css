@@ -23,14 +23,14 @@
   text-align: center;
 }
 
-/* ── Grid ── */
+
 .contact-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 1rem;
 }
 
-/* ── Sections ── */
+
 .section {
   border: 1px solid #b0a0c8;
   border-radius: 6px;
@@ -58,7 +58,7 @@
   font-style: italic;
 }
 
-/* ── Contact info ── */
+
 .info-item {
   margin-bottom: 0.6rem;
   padding-bottom: 0.6rem;
@@ -93,7 +93,7 @@
   text-decoration: underline;
 }
 
-/* ── Password form ── */
+
 .error {
   padding: 0.4rem 0.6rem;
   background: #fee;
@@ -140,7 +140,7 @@
   margin-top: 0.75rem;
 }
 
-/* ── Buttons ── */
+
 .btn-primary {
   background: #7a6a92;
   color: white;

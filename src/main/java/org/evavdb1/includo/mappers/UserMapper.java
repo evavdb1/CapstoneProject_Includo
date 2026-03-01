@@ -5,16 +5,9 @@ import org.evavdb1.includo.dto.response.UserResponse;
 import org.evavdb1.includo.dto.response.UserSummaryDTO;
 import org.evavdb1.includo.entities.User;
 
-/**
- * Mapper for User entity <-> DTO conversions
- * Never exposes password in responses
- */
-
 public class UserMapper {
 
-    /**
-     * Convert User entity to UserResponse DTO (no password)
-     */
+
     public static UserResponse toResponse(User user) {
         if (user == null) {
             return null;
@@ -43,9 +36,7 @@ public class UserMapper {
         return response;
     }
 
-    /**
-     * Convert User entity to UserSummaryDTO (for dropdowns/nested)
-     */
+
     public static UserSummaryDTO toSummary(User user) {
         if (user == null) {
             return null;

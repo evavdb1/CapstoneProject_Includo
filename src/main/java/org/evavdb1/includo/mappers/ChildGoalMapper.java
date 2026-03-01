@@ -6,10 +6,6 @@ import org.evavdb1.includo.repositories.EvaluationRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
-/**
- * Mapper for ChildGoal entity <-> DTO conversions
- * Uses @Component because it needs EvaluationRepository for counting
- */
 
 @Component
 public class ChildGoalMapper {
@@ -21,9 +17,7 @@ public class ChildGoalMapper {
         this.evaluationRepository = evaluationRepository;
     }
 
-    /**
-     * Convert ChildGoal entity to ChildGoalResponse DTO
-     */
+
     public ChildGoalResponse toResponse(ChildGoal childGoal) {
         if (childGoal == null) {
             return null;
@@ -41,7 +35,6 @@ public class ChildGoalMapper {
         response.setPriority(childGoal.getPriority());
         response.setAssignedBy(UserMapper.toSummary(childGoal.getAssignedBy()));
 
-        // Count evaluations for this child-goal
         long evaluationCount = evaluationRepository.countByChildGoal(childGoal);
         response.setEvaluationCount((int) evaluationCount);
 

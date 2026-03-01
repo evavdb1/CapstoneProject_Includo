@@ -17,7 +17,6 @@ export class GoalsCatalogComponent implements OnInit {
   activeTab: 'leerdoelen' | 'overige' = 'leerdoelen';
   error = '';
 
-  // ── Tab 1: Leerdoelen ──
   leerdoelen: Goal[] = [];
   filteredLeerdoelen: Goal[] = [];
   pagedLeerdoelen: Goal[] = [];
@@ -31,7 +30,6 @@ export class GoalsCatalogComponent implements OnInit {
   ldPage = 0;
   ldPageSize = 20;
 
-  // ── Tab 2: Ontwikkelingsdoelen ──
   ontwikkelingsdoelen: Goal[] = [];
   filteredOntwikkeling: Goal[] = [];
   pagedOntwikkeling: Goal[] = [];
@@ -45,7 +43,6 @@ export class GoalsCatalogComponent implements OnInit {
   odPage = 0;
   odPageSize = 20;
 
-  // ── Tab 2: Custom goals ──
   customGoals: Goal[] = [];
   loadingCustom = true;
 
@@ -70,7 +67,6 @@ export class GoalsCatalogComponent implements OnInit {
     this.loadAllDomains();
   }
 
-  // ── Loaders ──
 
   loadLeerdoelen(): void {
     this.loadingLeerdoelen = true;
@@ -96,7 +92,7 @@ export class GoalsCatalogComponent implements OnInit {
     this.api.get<Goal[]>('/goals/by-type/Ontwikkelingsdoel').subscribe({
       next: (goals) => {
         this.ontwikkelingsdoelen = goals.filter(g => g.doelId.startsWith('T'));
-        this.filteredOntwikkeling = [...this.ontwikkelingsdoelen]; 
+        this.filteredOntwikkeling = [...this.ontwikkelingsdoelen];
         this.odDomains = [...new Set(this.ontwikkelingsdoelen.map(g => g.domein))].sort();
         this.updatePagedOntwikkeling();
         this.loadingOntwikkeling = false;
@@ -135,7 +131,6 @@ export class GoalsCatalogComponent implements OnInit {
     });
   }
 
-  // ── Tab 1 filters ──
 
   onLdDomainChange(): void {
     this.ldSubdomain = '';
@@ -177,7 +172,6 @@ export class GoalsCatalogComponent implements OnInit {
     document.querySelector('.goals-table')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
-  // ── Tab 2 ontwikkeling filters ──
 
   onOdDomainChange(): void {
     this.odSubdomain = '';
@@ -218,7 +212,6 @@ export class GoalsCatalogComponent implements OnInit {
     document.querySelector('.od-table')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
-  // ── Custom goal CRUD ──
 
   openCreateForm(): void {
     this.editingGoal = null;

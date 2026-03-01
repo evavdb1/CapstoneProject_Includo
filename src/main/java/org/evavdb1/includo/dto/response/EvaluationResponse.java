@@ -2,10 +2,6 @@ package org.evavdb1.includo.dto.response;
 
 import java.time.LocalDate;
 
-/**
- * Response DTO for Evaluation
- */
-
 public class EvaluationResponse {
 
     private Long id;

@@ -1,11 +1,9 @@
 <div class="children-container">
 
-  <!-- Header -->
   <div class="page-header">
     <h2>Leerlingen</h2>
   </div>
 
-  <!-- Filters -->
   <div class="filters-section">
     <div class="search-box">
       <input type="text" placeholder="Zoek op naam of ID..." [(ngModel)]="searchTerm"
@@ -13,13 +11,10 @@
     </div>
   </div>
 
-  <!-- Error -->
   <div class="error" *ngIf="error">{{ error }}</div>
 
-  <!-- Loading -->
   <div class="loading" *ngIf="loading">Laden...</div>
 
-  <!-- Table -->
   <div class="children-table" *ngIf="!loading">
     <table>
       <thead>

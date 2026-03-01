@@ -3,19 +3,10 @@ package org.evavdb1.includo.mappers;
 import org.evavdb1.includo.dto.response.AuthResponse;
 import org.evavdb1.includo.entities.User;
 
-/**
- * Mapper for building authentication responses
- */
 
 public class AuthMapper {
 
-    /**
-     * Create AuthResponse with JWT token and user info
-     *
-     * @param token JWT token
-     * @param user User entity
-     * @return AuthResponse DTO
-     */
+
     public static AuthResponse toAuthResponse(String token, User user) {
         if (user == null) {
             return null;

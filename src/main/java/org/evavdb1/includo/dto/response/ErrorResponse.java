@@ -3,10 +3,6 @@ package org.evavdb1.includo.dto.response;
 import java.time.LocalDateTime;
 import java.util.Map;
 
-/**
- * Error Response DTO
- */
-
 public class ErrorResponse {
 
     private LocalDateTime timestamp;

@@ -26,18 +26,15 @@ export class ChildReportsComponent implements OnInit {
 
   child!: Child;
 
-  // Available evaluations for selection
   availableEvaluations: EvaluationForReport[] = [];
   selectedEvaluationIds: Set<number> = new Set();
   loadingEvaluations = false;
 
-  // Progress report options
   includeFullGoalText = true;
   startDate = '';
   endDate = new Date().toISOString().split('T')[0];
   private dateChangeTimer: any;
 
-  // State
   generating = false;
   error = '';
   success = '';

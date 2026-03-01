@@ -47,7 +47,7 @@
   text-align: center;
 }
 
-/* ── Sections ── */
+
 .section {
   border: 1px solid #b0a0c8;
   border-radius: 6px;
@@ -72,7 +72,7 @@
   background: white;
 }
 
-/* ── Form ── */
+
 .form-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -107,7 +107,7 @@
   border-top: 1px solid #e0d8ec;
 }
 
-/* ── Table ── */
+
 .table-wrapper {
   overflow-x: auto;
   background: white;
@@ -155,7 +155,7 @@
   font-style: italic;
 }
 
-/* ── Status badges ── */
+
 .status-badge {
   font-size: 11px;
   padding: 1px 6px;
@@ -174,7 +174,7 @@
   background: #f5f5f5;
 }
 
-/* ── Buttons ── */
+
 .btn-primary {
   background: #7a6a92;
   color: white;

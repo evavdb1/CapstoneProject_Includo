@@ -5,8 +5,6 @@ public class GoalsImportStatusResponse {
     private String importDate;
     private String importedBy;
 
-    public GoalsImportStatusResponse() {}
-
     public GoalsImportStatusResponse(boolean imported, String importDate, String importedBy) {
         this.imported = imported;
         this.importDate = importDate;

@@ -1,10 +1,5 @@
 package org.evavdb1.includo.exceptions;
 
-/**
- * Exception thrown when data import fails
- * HTTP Status: 500 INTERNAL SERVER ERROR
- */
-
 public class DataImportException extends RuntimeException {
 
     private String fileName;

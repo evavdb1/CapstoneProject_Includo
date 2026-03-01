@@ -3,10 +3,6 @@ package org.evavdb1.includo.dto.response;
 import org.evavdb1.includo.entities.UserRole;
 import java.time.LocalDateTime;
 
-/**
- * Response DTO for User (without password)
- */
-
 public class UserResponse {
 
     private Long id;

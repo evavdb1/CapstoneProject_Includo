@@ -7,27 +7,48 @@
   <div class="error" *ngIf="error">{{ error }}</div>
   <div class="loading" *ngIf="loading">Laden...</div>
 
-  <!-- Add Evaluation Modal -->
-  <div *ngIf="showAddForm" class="modal-overlay" (click)="closeAddForm()">
-    <div class="modal-body" (click)="$event.stopPropagation()">
-      <h3>Nieuwe Evaluatie Toevoegen</h3>
+  <div *ngIf="!loading && goalsWithEvaluations.length === 0" class="no-results">
+    <p>Geen doelen gevonden. Wijs eerst doelen toe via de Doelen tab.</p>
+  </div>
 
-      <div class="form-group">
-        <label for="comment">Opmerking *</label>
-        <textarea id="comment" [(ngModel)]="newEvaluation.comment"
-          name="comment" rows="4"></textarea>
+  <div *ngFor="let goalData of goalsWithEvaluations" class="goal-section">
+
+    <div class="goal-header" (click)="toggleGoal(goalData.childGoalId)">
+      <div class="goal-info">
+        <div class="goal-title-row">
+          <span class="collapse-icon">{{ isExpanded(goalData.childGoalId) ? '▼' : '▶' }}</span>
+          <span class="goal-title">{{ goalData.goal.doel }}</span>
+        </div>
+        <div class="goal-meta">
+          <span class="goal-id">{{ goalData.goal.doelId }}</span>
+          <span class="goal-domain">{{ goalData.goal.domein }}</span>
+          <span class="status-badge" [ngClass]="getStatusClass(goalData.status)">
+            {{ goalData.statusDisplayName }}
+          </span>
+          <span class="eval-count-badge">{{ goalData.evaluations.length }} evaluatie(s)</span>
+        </div>
       </div>
 
+      <button *ngIf="canModify()" class="btn-primary"
+        (click)="$event.stopPropagation(); openAddForm(goalData.childGoalId)">
+        + Evaluatie
+      </button>
+    </div>
+
+    <!-- Inline evaluation form -->
+    <div class="inline-eval-form" *ngIf="activeFormGoalId === goalData.childGoalId">
+      <div class="form-group">
+        <label>Opmerking *</label>
+        <textarea [(ngModel)]="newEvaluation.comment" rows="3"></textarea>
+      </div>
       <div class="form-row">
         <div class="form-group">
-          <label for="evaluationDate">Datum</label>
-          <input type="date" id="evaluationDate"
-            [(ngModel)]="newEvaluation.evaluationDate" name="evaluationDate" />
+          <label>Datum</label>
+          <input type="date" [(ngModel)]="newEvaluation.evaluationDate" />
         </div>
-
         <div class="form-group">
-          <label for="progressLevel">Niveau (1-5)</label>
-          <select id="progressLevel" [(ngModel)]="newEvaluation.progressLevel" name="progressLevel">
+          <label>Niveau (1-5)</label>
+          <select [(ngModel)]="newEvaluation.progressLevel">
             <option [value]="undefined">-</option>
             <option [value]="1">1 - Zeer zwak</option>
             <option [value]="2">2 - Zwak</option>
@@ -36,87 +57,49 @@
             <option [value]="5">5 - Uitstekend</option>
           </select>
         </div>
+        <div class="form-group">
+          <label>Type</label>
+          <select [(ngModel)]="newEvaluation.evaluationType">
+            <option value="">-</option>
+            <option *ngFor="let type of evaluationTypes" [value]="type">{{ type }}</option>
+          </select>
+        </div>
       </div>
-
-      <div class="form-group">
-        <label for="evaluationType">Type</label>
-        <select id="evaluationType" [(ngModel)]="newEvaluation.evaluationType" name="evaluationType">
-          <option value="">-</option>
-          <option *ngFor="let type of evaluationTypes" [value]="type">{{ type }}</option>
-        </select>
-      </div>
-
       <div class="form-actions">
-        <button type="button" class="btn-small" (click)="closeAddForm()">Annuleren</button>
-        <button type="button" class="btn-primary" (click)="submitEvaluation()">Toevoegen</button>
+        <button class="btn-small" (click)="closeAddForm()">Annuleer</button>
+        <button class="btn-primary" (click)="submitEvaluation()">Toevoegen</button>
+      </div>
+    </div>
+
+    <!-- Evaluations list -->
+    <div class="evaluations-list" *ngIf="isExpanded(goalData.childGoalId)">
+
+      <div *ngIf="goalData.evaluations.length === 0" class="no-evaluations">
+        Nog geen evaluaties voor dit doel
       </div>
 
-    </div>
-  </div>
+      <div *ngFor="let eval of goalData.evaluations" class="evaluation-card">
 
-  <!-- Goals + Evaluations -->
-  <div *ngIf="!loading" class="goals-list">
-
-    <div *ngIf="goalsWithEvaluations.length === 0" class="no-results">
-      <p>Geen doelen gevonden. Wijs eerst doelen toe via de Doelen tab.</p>
-    </div>
-
-    <div *ngFor="let goalData of goalsWithEvaluations" class="goal-section">
-
-      <!-- Collapsible header -->
-      <div class="goal-header" (click)="toggleGoal(goalData.childGoalId)">
-        <div class="goal-info">
-          <div class="goal-title-row">
-            <span class="collapse-icon">{{ isExpanded(goalData.childGoalId) ? '▼' : '▶' }}</span>
-            <span class="goal-title">{{ goalData.goal.doel }}</span>
-          </div>
-          <div class="goal-meta">
-            <span class="goal-id">{{ goalData.goal.doelId }}</span>
-            <span class="goal-domain">{{ goalData.goal.domein }}</span>
-            <span class="status-badge" [ngClass]="getStatusClass(goalData.status)">
-              {{ goalData.statusDisplayName }}
+        <div class="eval-header">
+          <div class="eval-date">{{ eval.evaluationDate }}</div>
+          <div class="eval-meta">
+            <span *ngIf="eval.progressLevel" class="progress-badge">
+              Niveau: {{ getProgressLabel(eval.progressLevel) }}
             </span>
-            <span class="eval-count-badge">{{ goalData.evaluations.length }} evaluatie(s)</span>
+            <span *ngIf="eval.evaluationType" class="type-badge">
+              {{ eval.evaluationType }}
+            </span>
           </div>
         </div>
 
-        <button *ngIf="canModify()" class="btn-primary"
-          (click)="$event.stopPropagation(); openAddForm(goalData.childGoalId)">
-          + Evaluatie
-        </button>
-      </div>
+        <div class="eval-comment">{{ eval.comment }}</div>
 
-      <!-- Evaluations list - only shown when expanded -->
-      <div class="evaluations-list" *ngIf="isExpanded(goalData.childGoalId)">
-
-        <div *ngIf="goalData.evaluations.length === 0" class="no-evaluations">
-          Nog geen evaluaties voor dit doel
-        </div>
-
-        <div *ngFor="let eval of goalData.evaluations" class="evaluation-card">
-
-          <div class="eval-header">
-            <div class="eval-date">{{ eval.evaluationDate }}</div>
-            <div class="eval-meta">
-              <span *ngIf="eval.progressLevel" class="progress-badge">
-                Niveau: {{ getProgressLabel(eval.progressLevel) }}
-              </span>
-              <span *ngIf="eval.evaluationType" class="type-badge">
-                {{ eval.evaluationType }}
-              </span>
-            </div>
-          </div>
-
-          <div class="eval-comment">{{ eval.comment }}</div>
-
-          <div class="eval-footer">
-            <span class="eval-by">{{ eval.evaluatedBy.fullName }}</span>
-            <button *ngIf="canDeleteEvaluation(eval)" class="btn-small btn-danger"
-              (click)="deleteEvaluation(eval)">
-              Verwijder
-            </button>
-          </div>
-
+        <div class="eval-footer">
+          <span class="eval-by">{{ eval.evaluatedBy.fullName }}</span>
+          <button *ngIf="canDeleteEvaluation(eval)" class="btn-small btn-danger"
+            (click)="deleteEvaluation(eval)">
+            Verwijder
+          </button>
         </div>
 
       </div>

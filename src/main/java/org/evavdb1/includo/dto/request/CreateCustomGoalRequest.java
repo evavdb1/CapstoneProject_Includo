@@ -2,10 +2,6 @@ package org.evavdb1.includo.dto.request;
 
 import jakarta.validation.constraints.NotBlank;
 
-/**
- * Request DTO for creating a custom goal (BD_XX_001)
- */
-
 public class CreateCustomGoalRequest {
 
     @NotBlank(message = "Goal description is required")

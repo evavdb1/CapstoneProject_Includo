@@ -1,6 +1,5 @@
 <div class="goals-container">
 
-  <!-- Header -->
   <div class="page-header">
     <h2>Doelen</h2>
     <button *ngIf="canModify()" class="btn-primary" (click)="toggleAssignPanel()">
@@ -8,7 +7,6 @@
     </button>
   </div>
 
-  <!-- Assign panel -->
   <div class="assign-panel" *ngIf="showAssignPanel">
     <div class="section-title">Doel Toewijzen</div>
 
@@ -89,7 +87,6 @@
     </div>
   </div>
 
-  <!-- Status filter -->
   <div class="filter-section"></div>
 
   <div class="error" *ngIf="error">{{ error }}</div>
@@ -110,7 +107,6 @@
     </select>
   </div>
 
-  <!-- Goals list -->
   <div *ngIf="!loading" class="goals-list">
 
     <div *ngIf="filteredGoals.length === 0" class="no-results">
@@ -122,7 +118,6 @@
 
     <div *ngFor="let goal of filteredGoals" class="goal-card">
 
-      <!-- Card header: goal description + status badge -->
       <div class="goal-card-header">
         <span>{{ goal.goal.doel }}</span>
         <span class="status-badge" [ngClass]="getStatusClass(goal.status)">
@@ -130,7 +125,6 @@
         </span>
       </div>
 
-      <!-- Card body -->
       <div class="goal-card-body">
 
         <div class="goal-meta">
@@ -165,7 +159,6 @@
 
       </div>
 
-      <!-- Card actions -->
       <div class="goal-actions">
         <button class="btn-small" (click)="viewEvaluations(goal.id)">Bekijk Evaluaties</button>
 

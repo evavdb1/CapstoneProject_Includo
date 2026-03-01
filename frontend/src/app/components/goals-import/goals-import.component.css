@@ -32,7 +32,6 @@
   text-align: center;
 }
 
-/* ── Sections ── */
 .section {
   border: 1px solid #b0a0c8;
   border-radius: 6px;
@@ -60,7 +59,6 @@
   margin: 0 0 0.75rem 0;
 }
 
-/* ── Status ── */
 .status-row {
   display: flex;
   align-items: center;
@@ -92,7 +90,7 @@
   font-size: 12px;
 }
 
-/* ── Warnings ── */
+
 .warn-box {
   display: flex;
   gap: 0.5rem;
@@ -145,7 +143,7 @@
   margin-top: 0.5rem !important;
 }
 
-/* ── File picker ── */
+
 .file-picker {
   margin-bottom: 0.75rem;
 }
@@ -169,7 +167,7 @@
   background: #f0ecf8;
 }
 
-/* ── Importing spinner ── */
+
 .importing-status {
   display: flex;
   align-items: center;
@@ -190,7 +188,7 @@
   to { transform: rotate(360deg); }
 }
 
-/* ── Result ── */
+
 .result-success {
   display: flex;
   align-items: center;
@@ -252,7 +250,7 @@
   margin-bottom: 0.75rem;
 }
 
-/* ── Actions ── */
+
 .section-actions {
   display: flex;
   align-items: center;
@@ -261,7 +259,7 @@
   border-top: 1px solid #e0d8ec;
 }
 
-/* ── Buttons ── */
+
 .btn-primary {
   background: #7a6a92;
   color: white;

@@ -2,9 +2,6 @@ package org.evavdb1.includo.dto.response;
 
 import java.time.LocalDateTime;
 
-/**
- * Response DTO for AuditLog
- */
 public class AuditLogResponse {
 
     private Long id;

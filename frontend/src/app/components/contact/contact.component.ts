@@ -28,7 +28,6 @@ export class ContactComponent implements OnInit {
   loading = true;
   error = '';
 
-  // Password change
   passwordForm = {
     currentPassword: '',
     newPassword: '',
@@ -43,7 +42,7 @@ export class ContactComponent implements OnInit {
     public auth: AuthService,
     private cdr: ChangeDetectorRef
   ) {}
-  
+
   ngOnInit(): void {
     this.api.get<AdminContact>('/config/admin-contact').subscribe({
       next: (contact) => {

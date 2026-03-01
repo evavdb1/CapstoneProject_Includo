@@ -9,7 +9,6 @@
 
   <div *ngIf="!loading">
 
-    <!-- ── SCHOOLJAAR ── -->
     <div class="section">
       <div class="section-title">Schooljaar Bijwerken</div>
       <div class="section-body">
@@ -27,7 +26,6 @@
 
         <div class="success" *ngIf="schoolYearSuccess">{{ schoolYearSuccess }}</div>
 
-        <!-- Confirm step -->
         <div class="confirm-panel" *ngIf="schoolYearConfirmStep">
           <div class="confirm-warning">
             <span class="warn-icon">⚠</span>
@@ -54,7 +52,6 @@
       </div>
     </div>
 
-    <!-- ── LEERJAAR ── -->
     <div class="section">
       <div class="section-title">Leerjaar Bijwerken</div>
       <div class="section-body">
@@ -105,7 +102,6 @@
 
         <div class="success" *ngIf="leerjaarSuccess">{{ leerjaarSuccess }}</div>
 
-        <!-- Confirm step with review warning -->
         <div class="confirm-panel" *ngIf="leerjaarConfirmStep">
           <div class="confirm-warning">
             <span class="warn-icon">⚠</span>

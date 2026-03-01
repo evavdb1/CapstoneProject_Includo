@@ -2,11 +2,6 @@ package org.evavdb1.includo.dto.response;
 
 import org.evavdb1.includo.entities.UserRole;
 
-/**
- * Response DTO after successful login
- * Contains JWT token and user information
- */
-
 public class AuthResponse {
 
     private String token;

@@ -2,7 +2,7 @@
   padding: 1rem;
 }
 
-/* ── Header ── */
+
 .page-header {
   display: flex;
   justify-content: space-between;
@@ -16,7 +16,7 @@
   margin: 0;
 }
 
-/* ── Filter bar ── */
+
 .filter-section {
   border: 1px solid #b0a0c8;
   border-radius: 6px;
@@ -46,7 +46,7 @@
   color: #4a4a4a;
 }
 
-/* ── Assign panel ── */
+
 .assign-panel {
   border: 1px solid #b0a0c8;
   border-radius: 6px;
@@ -154,7 +154,7 @@
 .btn-assign:hover { background: #9b8bb3; }
 .btn-assign:disabled { background: #c0b0d8; cursor: not-allowed; }
 
-/* ── Status/error/loading ── */
+
 .error {
   padding: 0.5rem 0.75rem;
   background: #fee;
@@ -171,7 +171,7 @@
   text-align: center;
 }
 
-/* ── Goals list ── */
+
 .goals-list {
   display: flex;
   flex-direction: column;
@@ -186,7 +186,7 @@
   color: #888;
 }
 
-/* ── Goal card ── */
+
 .goal-card {
   border: 1px solid #b0a0c8;
   border-radius: 6px;
@@ -240,7 +240,7 @@
   border: 1px solid #ddd;
 }
 
-/* ── Status badge ── */
+
 .status-badge {
   font-size: 11px;
   padding: 1px 8px;
@@ -252,7 +252,7 @@
 .status-badge.achieved     { color: #2e7d32; border-color: #2e7d32; background: #f1f8f1; }
 .status-badge.discontinued { color: #c33;    border-color: #fcc;    background: #fee;    }
 
-/* ── Detail grid ── */
+
 .detail-row {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
@@ -304,7 +304,7 @@
   color: #7a6a92;
 }
 
-/* ── Goal actions ── */
+
 .goal-actions {
   display: flex;
   justify-content: space-between;
@@ -319,7 +319,7 @@
   gap: 0.5rem;
 }
 
-/* ── Buttons ── */
+
 .btn-primary {
   background: #7a6a92;
   color: white;
@@ -403,17 +403,17 @@
 }
 
 .assign-panel {
-  border: 2px solid #7a6a92;  
-  background: #f0ecf8;        
+  border: 2px solid #7a6a92;
+  background: #f0ecf8;
 }
 
 .filter-section {
   border: 2px solid #b0a0c8;
-  margin-top: 1.5rem;          
+  margin-top: 1.5rem;
 }
 
 .filter-inner {
-  background: white;           
+  background: white;
 }
 
 .filter-row {

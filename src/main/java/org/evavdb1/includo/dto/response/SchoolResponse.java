@@ -1,9 +1,5 @@
 package org.evavdb1.includo.dto.response;
 
-/**
- * Response DTO for School
- */
-
 public class SchoolResponse {
 
     private Long id;

@@ -1,9 +1,3 @@
-FIRST:
-
-
-
-
-----------------------------------------------------
 1. startup goals import
 
 2. Users management

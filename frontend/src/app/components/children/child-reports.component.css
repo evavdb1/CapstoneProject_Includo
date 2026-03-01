@@ -39,7 +39,7 @@
   text-align: center;
 }
 
-/* ── Sections ── */
+
 .section {
   border: 1px solid #b0a0c8;
   border-radius: 6px;
@@ -67,7 +67,7 @@
   margin: 0 0 0.75rem 0;
 }
 
-/* ── Options ── */
+
 .option-row {
   display: flex;
   align-items: center;
@@ -100,7 +100,7 @@
   cursor: pointer;
 }
 
-/* ── Evaluation selection ── */
+
 .eval-selection {
   border: 1px solid #e0d8ec;
   border-radius: 4px;
@@ -176,7 +176,7 @@
   font-style: italic;
 }
 
-/* ── Actions ── */
+
 .section-actions {
   display: flex;
   align-items: center;
@@ -191,7 +191,7 @@
   color: #7a6a92;
 }
 
-/* ── Buttons ── */
+
 .btn-primary {
   background: #7a6a92;
   color: white;

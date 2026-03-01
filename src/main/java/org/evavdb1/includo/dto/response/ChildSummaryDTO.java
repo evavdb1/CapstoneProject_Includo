@@ -2,11 +2,6 @@ package org.evavdb1.includo.dto.response;
 
 import java.time.LocalDate;
 
-/**
- * Summary DTO for Child (used in lists/search results)
- * Contains only essential information
- */
-
 public class ChildSummaryDTO {
 
     private Long id;

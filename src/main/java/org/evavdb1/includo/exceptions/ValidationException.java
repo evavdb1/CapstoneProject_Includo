@@ -3,10 +3,6 @@ package org.evavdb1.includo.exceptions;
 import java.util.HashMap;
 import java.util.Map;
 
-/**
- * Exception thrown when request validation fails
- * HTTP Status: 400 BAD REQUEST
- */
 
 public class ValidationException extends RuntimeException {
 

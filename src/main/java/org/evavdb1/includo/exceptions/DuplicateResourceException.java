@@ -1,10 +1,5 @@
 package org.evavdb1.includo.exceptions;
 
-/**
- * Exception thrown when trying to create a resource that already exists
- * HTTP Status: 409 CONFLICT
- */
-
 public class DuplicateResourceException extends RuntimeException {
 
     private String resourceName;

@@ -5,10 +5,6 @@ import jakarta.validation.constraints.Min;
 import org.evavdb1.includo.entities.GoalStatus;
 import java.time.LocalDate;
 
-/**
- * Request DTO for updating child-goal details
- */
-
 public class UpdateChildGoalRequest {
 
     private GoalStatus status;

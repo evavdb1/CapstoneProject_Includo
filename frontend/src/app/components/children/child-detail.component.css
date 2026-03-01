@@ -18,7 +18,7 @@
   margin-bottom: 1rem;
 }
 
-/* ── Header ── */
+
 .header {
   display: flex;
   justify-content: space-between;
@@ -37,7 +37,7 @@
   gap: 0.5rem;
 }
 
-/* ── Tabs ── */
+
 .tabs {
   display: flex;
   gap: 0;
@@ -65,12 +65,12 @@
   background: #e8e0f0;
 }
 
-/* ── Workspace ── */
+
 .workspace {
   margin-top: 0.5rem;
 }
 
-/* ── Buttons ── */
+
 .btn-small {
   background: #f5f5f5;
   border: 1px solid #b0a0c8;

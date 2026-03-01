@@ -6,10 +6,8 @@
 
   <div class="error" *ngIf="error">{{ error }}</div>
 
-  <!-- STEP: loading status -->
   <div class="loading" *ngIf="loadingStatus">Status laden...</div>
 
-  <!-- STEP: status -->
   <div *ngIf="!loadingStatus && step === 'status'">
 
     <div class="section">
@@ -41,7 +39,6 @@
 
   </div>
 
-  <!-- STEP: select file -->
   <div *ngIf="step === 'select-file'">
 
     <div class="section">
@@ -71,7 +68,6 @@
 
   </div>
 
-  <!-- STEP: confirm delete -->
   <div *ngIf="step === 'confirm-delete'">
 
     <div class="section">
@@ -101,7 +97,6 @@
 
   </div>
 
-  <!-- STEP: importing -->
   <div *ngIf="step === 'importing'">
     <div class="section">
       <div class="section-title">Importeren</div>
@@ -114,7 +109,6 @@
     </div>
   </div>
 
-  <!-- STEP: result -->
   <div *ngIf="step === 'result' && importResult">
 
     <div class="section">

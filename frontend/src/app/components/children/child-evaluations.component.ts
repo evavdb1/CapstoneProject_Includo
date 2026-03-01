@@ -47,7 +47,6 @@ export class ChildEvaluationsComponent implements OnInit {
   loading = true;
   error = '';
   showAddForm = false;
-  selectedGoalId: number | null = null;
   newEvaluation = {
     comment: '',
     evaluationDate: new Date().toISOString().split('T')[0],
@@ -61,7 +60,7 @@ export class ChildEvaluationsComponent implements OnInit {
     'Observatie'
   ];
   expandedGoals = new Set<number>();
-
+  activeFormGoalId: number | null = null;
 
   constructor(
     private api: ApiService,
@@ -84,7 +83,7 @@ export class ChildEvaluationsComponent implements OnInit {
   loadEvaluations(): void {
     this.loading = true;
 
-    this.api.get<any[]>(`/children/${this.child.id}/goals/with-evaluations`).subscribe({
+    this.api.get<any[]>(`/children/${this.child.id}/goals`).subscribe({
       next: (goals) => {
         this.goalsWithEvaluations = goals.map(g => ({
           childGoalId: g.id,
@@ -93,19 +92,19 @@ export class ChildEvaluationsComponent implements OnInit {
           statusDisplayName: g.statusDisplayName,
           evaluations: []
         }));
-        
+
         this.loadEvaluationsForGoals();
         this.loading = false;
-        this.cdr.detectChanges;
+        this.cdr.detectChanges();
 
         const goalId = this.activatedRoute.snapshot.queryParamMap.get('goalId');
         if (goalId) this.expandedGoals.add(Number(goalId));
       },
-      
+
       error: () => {
         this.error = 'Fout bij het laden van evaluaties';
         this.loading = false;
-        this.cdr.detectChanges;
+        this.cdr.detectChanges();
       }
     });
   }
@@ -123,16 +122,18 @@ export class ChildEvaluationsComponent implements OnInit {
     });
   }
 
-  openAddForm(goalId: number): void {
-    this.selectedGoalId = goalId;
-    this.showAddForm = true;
-    this.resetForm();
+  openAddForm(childGoalId: number): void {
+    this.activeFormGoalId = childGoalId;
+    this.newEvaluation = {
+      comment: '',
+      evaluationDate: new Date().toISOString().split('T')[0],
+      progressLevel: undefined,
+      evaluationType: ''
+    };
   }
 
   closeAddForm(): void {
-    this.showAddForm = false;
-    this.selectedGoalId = null;
-    this.resetForm();
+    this.activeFormGoalId = null;
   }
 
   resetForm(): void {
@@ -145,19 +146,17 @@ export class ChildEvaluationsComponent implements OnInit {
   }
 
   submitEvaluation(): void {
-    if (!this.selectedGoalId || !this.newEvaluation.comment) {
+    if (!this.activeFormGoalId || !this.newEvaluation.comment) {
       this.error = 'Opmerking is verplicht';
       return;
     }
 
-    this.error = ``;
+    this.error = '';
 
-    const payload = {
+    this.api.post(`/child-goals/${this.activeFormGoalId}/evaluations`, {
       ...this.newEvaluation,
       progressLevel: this.newEvaluation.progressLevel || null
-    };
-
-    this.api.post(`/child-goals/${this.selectedGoalId}/evaluations`, this.newEvaluation).subscribe({
+    }).subscribe({
       next: () => {
         this.closeAddForm();
         this.loadEvaluations();

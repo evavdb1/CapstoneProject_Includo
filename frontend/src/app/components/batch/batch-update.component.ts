@@ -24,20 +24,17 @@ export class BatchUpdateComponent implements OnInit {
   loading = true;
   error = '';
 
-  // Schooljaar
   newSchoolYear = '';
   schoolYearConfirmStep = false;
   schoolYearProcessing = false;
   schoolYearSuccess = '';
 
-  // Leerjaar
   selectedChildIds: Set<number> = new Set();
   newLeerjaar: number = 0;
   leerjaarConfirmStep = false;
   leerjaarProcessing = false;
   leerjaarSuccess = '';
 
-  // Review warnings (frontend only)
   reviewWarnings: ReviewWarning[] = [];
 
   constructor(
@@ -74,7 +71,6 @@ export class BatchUpdateComponent implements OnInit {
     });
   }
 
-  // ── Schooljaar ──
   initiateSchoolYearUpdate(): void {
     if (!this.newSchoolYear) {
       this.error = 'Vul een schooljaar in';
@@ -113,7 +109,7 @@ export class BatchUpdateComponent implements OnInit {
     });
   }
 
-  // ── Leerjaar ──
+
   toggleChild(id: number): void {
     this.selectedChildIds.has(id)
       ? this.selectedChildIds.delete(id)
@@ -144,12 +140,11 @@ export class BatchUpdateComponent implements OnInit {
     }
     this.error = '';
 
-    // Build review warnings - frontend only visual
     this.reviewWarnings = this.children
       .filter(c => this.selectedChildIds.has(c.id))
       .map(c => ({
         childName: c.fullName,
-        goalCount: 0  // we don't have goal counts in summary, show generic warning
+        goalCount: 0
       }));
 
     this.leerjaarConfirmStep = true;

@@ -83,7 +83,6 @@ export class ChildrenListComponent implements OnInit {
     this.applyFilters();
   }
 
-  // ⭐ Clean navigation to detail page
   viewChild(id: number): void {
     this.router.navigate(['/children', id]);
   }

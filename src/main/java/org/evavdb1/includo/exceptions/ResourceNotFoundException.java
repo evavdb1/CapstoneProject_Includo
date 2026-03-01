@@ -1,10 +1,5 @@
 package org.evavdb1.includo.exceptions;
 
-/**
- * Exception thrown when a requested resource is not found
- * HTTP Status: 404 NOT FOUND
- */
-
 public class ResourceNotFoundException extends RuntimeException {
 
     private String resourceName;

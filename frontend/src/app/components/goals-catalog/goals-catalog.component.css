@@ -33,7 +33,7 @@
   font-size: 13px;
 }
 
-/* ── Tabs ── */
+
 .tabs {
   display: flex;
   gap: 0;
@@ -62,7 +62,7 @@
   background: #e8e0f0;
 }
 
-/* ── Sections ── */
+
 .section {
   border: 1px solid #b0a0c8;
   border-radius: 6px;
@@ -87,7 +87,7 @@
   background: white;
 }
 
-/* ── Filter bar ── */
+
 .filter-bar {
   display: flex;
   gap: 0.5rem;
@@ -114,7 +114,7 @@
   margin-left: auto;
 }
 
-/* ── Table ── */
+
 .goals-table {
   width: 100%;
   border-collapse: collapse;
@@ -166,7 +166,7 @@
   gap: 0.3rem;
 }
 
-/* ── Pagination ── */
+
 .pagination {
   display: flex;
   align-items: center;
@@ -179,7 +179,7 @@
   margin-top: 0.5rem;
 }
 
-/* ── Custom form ── */
+
 .custom-form {
   background: #faf8ff;
   border-bottom: 1px solid #e0d8ec;
@@ -233,7 +233,7 @@
   text-align: center;
 }
 
-/* ── Status badges ── */
+
 .status-badge {
   font-size: 11px;
   padding: 1px 6px;
@@ -252,7 +252,7 @@
   background: #f5f5f5;
 }
 
-/* ── Buttons ── */
+
 .btn-primary {
   background: #7a6a92;
   color: white;

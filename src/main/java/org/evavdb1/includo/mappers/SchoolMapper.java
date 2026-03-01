@@ -4,15 +4,9 @@ import org.evavdb1.includo.dto.response.SchoolResponse;
 import org.evavdb1.includo.dto.response.SchoolSummaryDTO;
 import org.evavdb1.includo.entities.School;
 
-/**
- * Mapper for School entity <-> DTO conversions
- */
 
 public class SchoolMapper {
 
-    /**
-     * Convert School entity to SchoolResponse DTO
-     */
     public static SchoolResponse toResponse(School school) {
         if (school == null) {
             return null;
@@ -29,9 +23,7 @@ public class SchoolMapper {
         return response;
     }
 
-    /**
-     * Convert School entity to SchoolSummaryDTO (for nested/dropdowns)
-     */
+
     public static SchoolSummaryDTO toSummary(School school) {
         if (school == null) {
             return null;

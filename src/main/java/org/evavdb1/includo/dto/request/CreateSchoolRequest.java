@@ -3,10 +3,6 @@ package org.evavdb1.includo.dto.request;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 
-/**
- * Request DTO for creating a school (ADMIN only)
- */
-
 public class CreateSchoolRequest {
 
     @NotBlank(message = "School name is required")

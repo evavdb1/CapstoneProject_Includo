@@ -13,10 +13,6 @@ import java.time.LocalDateTime;
 import java.util.HashMap;
 import java.util.Map;
 
-/**
- * Global Exception Handler
- * Catches all exceptions and returns consistent error responses
- */
 
 @RestControllerAdvice
 public class GlobalExceptionHandler {

@@ -6,9 +6,6 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import org.evavdb1.includo.entities.UserRole;
 
-/**
- * Request DTO for creating a new user (ADMIN only)
- */
 
 public class CreateUserRequest {
 

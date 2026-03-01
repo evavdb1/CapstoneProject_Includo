@@ -2,10 +2,6 @@ package org.evavdb1.includo.dto.request;
 
 import jakarta.validation.constraints.NotBlank;
 
-/**
- * Request DTO for updating custom goal
- */
-
 public class UpdateCustomGoalRequest {
 
     @NotBlank(message = "Doel description is required")

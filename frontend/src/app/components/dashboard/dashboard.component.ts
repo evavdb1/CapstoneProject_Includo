@@ -25,14 +25,14 @@ export class DashboardComponent implements OnInit {
       title: 'Doelen Importeren',
       description: 'Overheidsdoelen importeren',
       route: '/goals/import',
-      icon: '⟳',
+      icon: '⇄',
       roles: [UserRole.ADMIN]
     },
      {
       title: 'Schooljaar Update',
       description: 'School- of leerjaar vooruit voor alle leerlingen tegelijk',
       route: '/batch-update',
-      icon: '⇄',
+      icon: '⟳',
       roles: [UserRole.ADMIN]
     },
     {

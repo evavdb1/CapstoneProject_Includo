@@ -54,7 +54,6 @@ export class UsersComponent implements OnInit {
     schoolId: null as number | null
   };
 
-  // Password reset
   resetPasswordResult: string | null = null;
   resettingFor: number | null = null;
 

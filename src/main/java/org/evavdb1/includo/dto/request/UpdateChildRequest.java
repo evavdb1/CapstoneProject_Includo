@@ -3,11 +3,6 @@ package org.evavdb1.includo.dto.request;
 import jakarta.validation.constraints.Email;
 import java.time.LocalDate;
 
-/**
- * Request DTO for updating child information
- * All fields optional - only send what needs to be updated
- */
-
 public class UpdateChildRequest {
 
     private String firstName;

@@ -91,7 +91,7 @@ export class ChildGoalsComponent implements OnInit {
   loadGoals(): void {
     this.loading = true;
 
-    this.api.get<ChildGoal[]>(`/children/${this.child.id}/goals/with-evaluations`).subscribe({
+    this.api.get<ChildGoal[]>(`/children/${this.child.id}/goals`).subscribe({
       next: (goals) => {
         this.goals = goals;
         this.applyFilter();

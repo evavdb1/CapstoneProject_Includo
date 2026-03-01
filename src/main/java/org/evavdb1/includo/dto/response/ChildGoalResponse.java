@@ -3,9 +3,6 @@ package org.evavdb1.includo.dto.response;
 import org.evavdb1.includo.entities.GoalStatus;
 import java.time.LocalDate;
 
-/**
- * Response DTO for ChildGoal
- */
 
 public class ChildGoalResponse {
 

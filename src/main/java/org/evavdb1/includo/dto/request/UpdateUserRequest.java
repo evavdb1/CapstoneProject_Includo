@@ -3,11 +3,6 @@ package org.evavdb1.includo.dto.request;
 import jakarta.validation.constraints.Email;
 import org.evavdb1.includo.entities.UserRole;
 
-/**
- * Request DTO for updating user information (ADMIN only)
- * All fields optional - only update what's provided
- */
-
 public class UpdateUserRequest {
 
     @Email(message = "Invalid email format")
