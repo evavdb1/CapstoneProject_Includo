@@ -26,12 +26,14 @@ De applicatie kent zeven gebruikersrollen met verschillende toegangsrechten:
 Het centrale onderdeel van de applicatie is het beheer van leerlingen met een IAC-dossier.
 
 * **3.1 Leerlingenlijst**
+
     • Overzicht van alle actieve leerlingen, eventueel gefilterd op school.
     • Zoekfunctie op naam of leerling-ID (formaat LL-JJJJ-000x).
     • Visuele indicatie of er een IAC-document aanwezig is.
     • Archief: inactieve leerlingen kunnen worden opgezocht via hun leerling-ID.
 
 * **3.2 Leerlingdetail**
+
 Elke leerling heeft een detailpagina met vier tabbladen:
     • Overzicht – persoonlijke gegevens, IAC-status, naderende streefdatums van leerdoelen.
     • Doelen – toegewezen doelen met statusbeheer.
@@ -39,11 +41,13 @@ Elke leerling heeft een detailpagina met vier tabbladen:
     • Rapporten – genereren van individuele PDF-rapporten.
 
 * **3.3 Leerling aanmaken en bewerken**
+
     • Velden: voornaam, achternaam, geboortedatum, school, leerjaar, schooljaar, IAC-ontvangstdatum, contactgegevens ouder/voogd, notities.
     • IAC-document uploaden, downloaden en verwijderen (PDF).
     • Deactiveren (soft delete) en reactiveren van leerlingen.
 
 * **3.4 Batchbewerkingen**
+
     • Meerdere leerlingen tegelijk updaten: schooljaar of leerjaar.
     • Beschikbaar voor ADMIN, LEERONDERSTEUNER en DIRECTEUR.
 
@@ -51,7 +55,9 @@ Elke leerling heeft een detailpagina met vier tabbladen:
 #### 4. Doelenbeheer
 
 * **4.1 Doelencatalogus**
+
 De catalogus bevat drie soorten doelen:
+
     • Leerdoelen (GC4/GC6) – Vlaamse overheidsdoelen, importeerbaar via ODS-bestand.
     • Ontwikkelingsdoelen (T-prefix) – Ontwikkelingsdoelen uit de doelencatalogus.
     • Bijkomende doelen (BD-prefix) – Zelf geformuleerde doelen van de gebruiker.
@@ -59,17 +65,20 @@ De catalogus bevat drie soorten doelen:
 De catalogus biedt filteropties per domein, subdomein, trefwoord en doel-ID. Paginering is voorzien per 20 doelen.
 
 * **4.2 Bijkomende doelen aanmaken en bewerken**
+
     • Beschikbaar voor ADMIN, LEERONDERSTEUNER, ZORGLEERKRACHT en LEERKRACHT.
     • Velden: doelomschrijving, domein, subdomein (optioneel).
     • Maker of admin kunnen deze doelen bewerken.
 
 * **4.3 Doelen toewijzen aan een leerling**
+
     • Zoeken via domein, subdomein, trefwoord of doel-ID.
     • Optionele streefdatum per toegewezen doel.
     • Inline aanmaken van een bijkomend doel en direct toewijzen.
     • Controle op dubbele toewijzing.
 
 * **4.4 Statusbeheer**
+
 Elk toegewezen doel heeft een status: Niet gestart, Bezig, Bereikt of Stopgezet. De status kan worden bijgewerkt via knoppen in de doelkaart.
 
 ---
@@ -85,11 +94,13 @@ Evaluaties worden per doel bijgehouden en zijn direct zichtbaar in de context va
 #### 6. Rapporten
 
 * **6.1 Individueel voortgangsrapport (GroeiVerslag)**
+
     • PDF-rapport per leerling met geselecteerde evaluaties.
     • Filteropties: datumrange, specifieke evaluaties.
     • Optie om volledige doelomschrijving op te nemen.
 
 * **6.2 Jaarlijks batchrapport (GroeiRapport - ZIP)**
+
     • Genereert voor alle leerlingen van een school in één keer een individueel PDF-rapport.
     • Resultaat is een gedownload ZIP-bestand.
     • Beschikbaar voor ADMIN, DIRECTEUR en LEERONDERSTEUNER.

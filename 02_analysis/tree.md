@@ -278,7 +278,7 @@ Includo/
 │v   ├── tsconfig.app.json
 │v   ├── tsconfig.json
 │v   ├── tsconfig.spec.json
-│v   └── README.md
+│   └── README.md
 │    
 │                  
 ├── pom.xml         
@@ -296,15 +296,17 @@ Includo/
 │   ├── Architecture.md
 │v   ├── EntityClassDiagram.puml
 │v   ├── EntityRelationDiagram.puml
-│v   ├── Flow_AssignGoal.puml
-│v   ├── Flow_FindChild.puml
-│v   ├── Flow_Login.puml
-│v   ├── rechten & toegang.md 
-│v   ├── Sequence_AssignGoal.puml
-│v   ├── Sequence_EnrollChild.puml
-│v   ├── Sequence_SchoolAccess.puml
+│v   ├── Functionaliteiten.md 
 │v   ├── SoftwareRequirementsSpecifications.md
-│   └── Functionaliteiten.md
+│v   ├── rechten & toegang.md
+│   ├── tree.md
+│v   └── diagrams/
+│v       ├── Flow_AssignGoal.puml
+│v       ├── Flow_FindChild.puml
+│v       ├── Flow_Login.puml
+│v       ├── Sequence_AssignGoal.puml
+│v       ├── Sequence_EnrollChild.puml
+│v       └── Sequence_SchoolAccess.puml
 │    
 ├v── 03_backendexplained/
 │v   ├── project summary.md
@@ -320,9 +322,7 @@ Includo/
 │v   └── explained testing.md    
 │v
 └v── 04_backend output/
- v   ├── api-docs.json   
- v   └── Swagger UI 1.pdf    
- 
+ v   └── api-docs.json   
 ```     
 ---
 
