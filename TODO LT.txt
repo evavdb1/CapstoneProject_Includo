@@ -1,35 +1,12 @@
-DB create Mysql terminal?
-Open Capstone - pull
-Open Includo - pull
-Open folder frontend in VSC
-run both
 
+## SMALL (beide REPO'S AANVULLEN!!!)
 
-------------------------------------------------------
-1. startup goals import
-
-2. Users management
-
-3. Schools management
-
-4. Audit logs
-
-5. Leerlingen
-
-6. doelen catalog (iedereen) + aanmaken (beperkt)
-
-7. batch update
-
-8. contact
-
--------------------------------------------------------
-## SMALL
-- gebruiker-logo plaatsen waar nodig (front AND back)
-  includo-logo waar het moet blijven
-  separate logo & icon.
 - alle files overlopen (back & front) --> markeren architecture
+- db schema in documentatie
+
 
 ## BIG
+
 - Bij de ontw doelen de naam van leerling invoegen vooraan de zin...?
 - paswoord production (temp passw for user, userService!)
 - SecurityConfig:
@@ -38,9 +15,8 @@ run both
 - childId (LL-2026-0001) aanpassen aan nummering eigen aan centrum of scholengroep? of enkel voor app?
 - impact (optioneel) field 'type' in entity?
 
+
 ## END
-- adjust all documentation
-- db schema in documentatie
 
 - Database migrations (Flyway/Liquibase)
 - Backup strategy documentation

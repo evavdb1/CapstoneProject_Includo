@@ -104,4 +104,12 @@ export class ChildrenListComponent implements OnInit {
       }
     });
   }
+
+  canModify(): boolean {
+    return this.authService.canModify();
+  }
+
+  addChild(): void {
+    this.router.navigate(['/children/new']);
+  }
 }

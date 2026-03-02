@@ -1,27 +1,26 @@
+DATABASE
+MYSQL: includodb
+
+! application.properties: user & paswoord aanpassen
+
+***
 PowerShell 1/IntelliJ terminal:
+Folder: \IdeaProjects\Includo
 
-cd "C:\Users\eva duh\IdeaProjects\Includo"
-mvn spring-boot:run
+-> mvn spring-boot:run
 
-SWAGGER
-http://localhost:8080/swagger-ui/index.html
-
+(SWAGGER)
+(http://localhost:8080/swagger-ui/index.html)
 
 ***
 PowerShell 2/VSC terminal:
 
-cd "C:\Users\eva duh\IdeaProjects\Includo\frontend"
-npm start
+Folder: \IdeaProjects\Includo\frontend
+
+-> npm start
+
 
 Open browser: http://localhost:4200
 Login with
 Username: admin
 Password: admin123
-
-***
-SELECT * FROM USERS;
-SELECT * FROM SCHOOLS ;
-SELECT * FROM CHILDREN;
-SELECT * FROM EVALUATIONS;
-SELECT * FROM CHILD_GOALS;
-SELECT * FROM GOALS;

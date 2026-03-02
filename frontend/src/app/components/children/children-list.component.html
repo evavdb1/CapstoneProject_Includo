@@ -2,6 +2,7 @@
 
   <div class="page-header">
     <h2>Leerlingen</h2>
+    <button *ngIf="canModify()" class="btn-primary" (click)="addChild()">+ Nieuwe Leerling</button>
   </div>
 
   <div class="filters-section">
@@ -51,11 +52,11 @@
   </div>
 
   <div class="archive-section">
-      <div class="section-title">Archief</div>
-      <div class="archive-search">
-        <input type="text" [(ngModel)]="archiveSearchId" placeholder="Zoek op Leerling Id (LL-YYYY-000x)" />
-        <button class="btn-small" (click)="searchArchive()">Zoek</button>
-      </div>
-      <div class="archive-error" *ngIf="archiveError">{{ archiveError }}</div>
+    <div class="section-title">Archief</div>
+    <div class="archive-search">
+      <input type="text" [(ngModel)]="archiveSearchId" placeholder="Zoek op Leerling Id (LL-YYYY-000x)" />
+      <button class="btn-small" (click)="searchArchive()">Zoek</button>
     </div>
+    <div class="archive-error" *ngIf="archiveError">{{ archiveError }}</div>
   </div>
+</div>
