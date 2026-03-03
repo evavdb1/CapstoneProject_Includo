@@ -14,4 +14,5 @@ Opmerkingen mee te geven aan gebruikers:
   * paswoord wijzigen in 'contact'
   * Paswoord vergeten? contacteer admin, die doet in user-nav een 'reset pw'. Geeft code mee met user, die kan er 1 keer mee inloggen en dan bij contact-nav paswoord wijzigen
   * Alle gegenereerde rapporten en zip's komen terecht in pc's Downloads map. (Of daar waar je hebt ingesteld dat je downloads terecht komen)
+  * Verwijder leerling: enkel als de leerling het programma verlaat
 --------------------------------------------------------------------------------
