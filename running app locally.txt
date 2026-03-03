@@ -9,6 +9,12 @@ Folder: \IdeaProjects\Includo
 
 -> mvn spring-boot:run
 
+OR
+
+-> mvn clean package
+-> java -jar target/Inlcudo.jar
+
+
 (SWAGGER)
 (http://localhost:8080/swagger-ui/index.html)
 

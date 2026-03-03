@@ -10,7 +10,6 @@
       <h2>{{ child.firstName }} {{ child.lastName }}</h2>
 
       <div class="actions">
-        <button *ngIf="canModify()" class="btn-small btn-danger" (click)="deleteChild()">Deactiveer</button>
         <button *ngIf="canModify()" class="btn-small" (click)="editChild()">Wijzig</button>
         <button class="btn-small" (click)="goToList()">← Lijst</button>
       </div>

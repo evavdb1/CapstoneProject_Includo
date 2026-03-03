@@ -2,6 +2,7 @@
 ## SMALL (beide REPO'S AANVULLEN!!!)
 
 - alle files overlopen (back & front) --> markeren architecture
+- aanpassingen html en verwoording (ctrl+shift+f)
 - db schema in documentatie
 
 

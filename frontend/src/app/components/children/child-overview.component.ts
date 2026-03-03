@@ -1,8 +1,10 @@
 import { Component, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { AuthService } from '../../services/auth.service'
+import { Router } from '@angular/router';
 import { Child } from '../../models/child.model';
 import { ChildStateService } from '../../services/child-state.service';
-import { ApiService } from '../../services/api.service'
+import { ApiService } from '../../services/api.service';
 
 @Component({
   selector: 'app-child-overview',
@@ -14,7 +16,6 @@ import { ApiService } from '../../services/api.service'
 export class ChildOverviewComponent {
 
   child!: Child;
-
   today = new Date().toISOString().split('T')[0];
   upcomingGoals: any[] = [];
 
@@ -22,6 +23,8 @@ export class ChildOverviewComponent {
     private childState: ChildStateService,
     private api: ApiService,
     private cdr: ChangeDetectorRef,
+    private router: Router,
+    private auth: AuthService
   ) { }
 
   ngOnInit() {
@@ -76,4 +79,24 @@ export class ChildOverviewComponent {
       error: () => console.error('Fout bij reactiveren kind')
     });
   }
+
+  deactivateChild(): void {
+    if (!this.child) return;
+
+    const confirmed = confirm(
+      `Weet je zeker dat je ${this.child.firstName} ${this.child.lastName} wilt deactiveren?`
+    );
+
+    if (!confirmed) return;
+
+    this.api.delete(`/children/${this.child.id}`).subscribe({
+      next: () => this.router.navigate(['/children']),
+      error: (err: any) => console.error('Deactiveren mislukt', err)
+    });
+  }
+
+  canModify(): boolean {
+    return this.auth.canModify();
+  }
+
 }

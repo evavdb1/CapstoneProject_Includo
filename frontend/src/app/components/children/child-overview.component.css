@@ -85,13 +85,13 @@ span {
 }
 
 .btn-small {
-  background: #7a6a92;
+  background: #483e50;
   color: white;
   border: none;
   padding: 2px 8px;
   cursor: pointer;
   font-family: inherit;
-  font-size: 12px;
+  font-size: 16px;
 }
 
 .btn-small:hover {
@@ -146,4 +146,12 @@ span {
   color: #7a6a92;
   font-size: 11px;
   flex-shrink: 0;
+}
+
+.danger-zone {
+  margin-top: 2rem;
+  padding-top: 2rem;
+  border-top: 4px solid #f0ecf8;
+  display: flex;
+  justify-content: flex-end;
 }

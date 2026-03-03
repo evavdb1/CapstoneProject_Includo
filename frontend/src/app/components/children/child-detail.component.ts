@@ -71,37 +71,15 @@ export class ChildDetailComponent implements OnInit {
     });
   }
 
-  editChild(): void {
-    if (!this.child) return;
-    this.router.navigate(['edit'], { relativeTo: this.route });
-  }
-
-  deleteChild(): void {
-    if (!this.child) return;
-
-    const confirmed = confirm(
-      `Weet je zeker dat je ${this.child.firstName} ${this.child.lastName} wilt verwijderen?`
-    );
-
-    if (!confirmed) return;
-
-    // ⭐ Use ApiService for deletion
-    this.apiService.delete(`/children/${this.child.id}`).subscribe({
-      next: () => {
-        this.router.navigate(['/children']);
-      },
-      error: (err: any) => {
-        console.error('Delete failed', err);
-        this.error = 'Kon kind niet verwijderen';
-      }
-    });
-  }
-
   goToList(): void {
     this.router.navigate(['/children']);
   }
 
   canModify(): boolean {
-  return this.authService.canModify();
-}
+    return this.authService.canModify();
+  }
+
+  editChild(): void {
+    this.router.navigate(['edit'], { relativeTo: this.route });
+  }
 }

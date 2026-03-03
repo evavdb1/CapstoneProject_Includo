@@ -35,6 +35,10 @@ input, select, textarea, button {
   font-size: inherit;
 }
 
+button {
+  border-radius: 4px;
+}
+
 button.primary,
 button.btn-primary,
 .btn-primary {
@@ -43,6 +47,7 @@ button.btn-primary,
   padding: 0.5rem 1rem;
   border: none;
   cursor: pointer;
+  border-radius: 4px;
 }
 
 button.primary:hover,
