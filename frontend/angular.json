@@ -5,7 +5,7 @@
     "packageManager": "npm"
   },
   "projects": {
-    "includo-frontend": {
+    "includo": {
       "root": "",
       "sourceRoot": "src",
       "projectType": "application",
@@ -13,6 +13,7 @@
         "build": {
           "builder": "@angular/build:application",
           "options": {
+            "outputPath": "dist/includo",
             "browser": "src/main.ts",
             "assets": [
               "src/assets"
@@ -40,10 +41,10 @@
           },
           "configurations": {
             "production": {
-              "buildTarget": "includo-frontend:build:production"
+              "buildTarget": "Includo:build:production"
             },
             "development": {
-              "buildTarget": "includo-frontend:build:development"
+              "buildTarget": "Includo:build:development"
             }
           },
           "defaultConfiguration": "development"

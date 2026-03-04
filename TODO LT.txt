@@ -1,43 +1,40 @@
-
-## SMALL (beide REPO'S AANVULLEN!!!)
+## SMALL
 
 - alle files overlopen (back & front) --> markeren architecture
-- aanpassingen html en verwoording (ctrl+shift+f)
 - db schema in documentatie
 
 
 ## BIG
 
 - Bij de ontw doelen de naam van leerling invoegen vooraan de zin...?
-- paswoord production (temp passw for user, userService!)
-- SecurityConfig:
-    * corsConfigurationSource (adjust frontend origins)
-    * enable frame options (L179)
 - childId (LL-2026-0001) aanpassen aan nummering eigen aan centrum of scholengroep? of enkel voor app?
-- impact (optioneel) field 'type' in entity?
+- field 'type' in entity?
 
 
 ## END
 
-- Database migrations (Flyway/Liquibase)
-- Backup strategy documentation
+- start-up in README
+- ? Database migrations (Flyway/Liquibase)
+v- Backup strategy documentation
+v- Dockerfile for backend
+v- Docker Compose (backend + MySQL)
+v- User manual
+v- Admin manual
 
-- Dockerfile for backend
-- Docker Compose (backend + MySQL)
-- Environment configuration
-- Installation guide
-- Configuration guide
-- User manual
-- Admin manual
+## EXTRA SECURITY
 
-- EXTRA SECURITY
-  A. Production Security
-  	Move JWT secret to environment variables
-  	Password reset functionality
-  	Account lockout after failed attempts
-  	Audit log improvements
-  B. Data Privacy (GDPR)
-  	Data retention policies
-  	Export child data (GDPR right)
-  	Delete child data (GDPR right to be forgotten)
-  	Consent tracking
+A. Production Security
+- SecurityConfig:
+    * corsConfigurationSource (adjust frontend origins)
+    * enable frame options (L179)
+
+- Move JWT secret to environment variables
+v - Password reset functionality
+- Account lockout after failed attempts
+v - Audit log improvements
+
+B. Data Privacy (GDPR)
+- Data retention policies
+v- Export child data (GDPR right)
+v- Delete child data (GDPR right to be forgotten)
+- Consent tracking

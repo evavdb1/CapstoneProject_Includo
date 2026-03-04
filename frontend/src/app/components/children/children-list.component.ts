@@ -53,7 +53,7 @@ export class ChildrenListComponent implements OnInit {
         this.cdr.detectChanges();
       },
       error: (err) => {
-        this.error = 'Fout bij het laden van kinderen';
+        this.error = 'Fout bij het laden van leerlingen';
         this.loading = false;
         this.cdr.detectChanges();
         console.error('Load children error:', err);

@@ -14,7 +14,7 @@
       <div class="section-body">
 
         <p class="description">
-          Past het schooljaar aan voor <strong>alle {{ children.length }} kinderen</strong>.
+          Past het schooljaar aan voor <strong>alle {{ children.length }} leerlingen</strong>.
           Doelen en evaluaties blijven behouden maar verdienen herziening.
         </p>
 
@@ -31,8 +31,8 @@
             <span class="warn-icon">⚠</span>
             <div>
               <strong>Bevestig aanpassing</strong>
-              <p>Schooljaar wordt gewijzigd naar <strong>{{ newSchoolYear }}</strong> voor alle <strong>{{ children.length }}</strong> kinderen.</p>
-              <p class="review-note">☛ Herzie daarna de doelen per kind — sommige doelen lopen mogelijk over van het vorige schooljaar.</p>
+              <p>Schooljaar wordt gewijzigd naar <strong>{{ newSchoolYear }}</strong> voor alle <strong>{{ children.length }}</strong> leerlingen.</p>
+              <p class="review-note">☛ Herzie daarna de doelen per leerling — sommige doelen lopen mogelijk over van het vorige schooljaar.</p>
             </div>
           </div>
           <div class="confirm-actions">
@@ -57,7 +57,7 @@
       <div class="section-body">
 
         <p class="description">
-          Selecteer kinderen en kies het nieuwe leerjaar. Individuele selectie mogelijk.
+          Selecteer leerlingen en kies het nieuwe leerjaar. Individuele selectie mogelijk.
         </p>
 
         <div class="option-row">
@@ -107,11 +107,11 @@
             <span class="warn-icon">⚠</span>
             <div>
               <strong>Bevestig aanpassing</strong>
-              <p>Leerjaar wordt gewijzigd naar <strong>{{ newLeerjaar }}e leerjaar</strong> voor <strong>{{ selectedChildIds.size }}</strong> kinderen:</p>
+              <p>Leerjaar wordt gewijzigd naar <strong>{{ newLeerjaar }}e leerjaar</strong> voor <strong>{{ selectedChildIds.size }}</strong> leerlingen:</p>
               <ul class="review-list">
                 <li *ngFor="let w of reviewWarnings">{{ w.childName }}</li>
               </ul>
-              <p class="review-note">☛ Controleer daarna per kind of de lopende doelen nog passend zijn voor het nieuwe leerjaar.</p>
+              <p class="review-note">☛ Controleer daarna per leerling of de lopende doelen nog passend zijn voor het nieuwe leerjaar.</p>
             </div>
           </div>
           <div class="confirm-actions">
