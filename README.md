@@ -1,5 +1,19 @@
 ## DOCKER:
 
+### DATABASE
+
+* Import -> pull from git + start Docker then import:
+```
+docker exec -i includo-db mysql -u intec -pintec-123 includodb < backup.sql
+```
+
+* Export (end of day) -> push along with git (backup.sql):
+```
+docker exec includo-db mysqldump -u intec -pintec-123 includodb > backup.sql
+```
+
+---
+
 ### START
 
 - Docker applicatie openen
