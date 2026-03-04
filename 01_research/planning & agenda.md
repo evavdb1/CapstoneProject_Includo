@@ -48,6 +48,7 @@
 ## Maa 2026 W1
 
 - svz instructeur MA 02/03
+- svz klant DO 05/03 (teams meeting met leersteuncentrum Sterk)
 - testing
 - afwerking en clean up code
 - software klaar voor presentatie

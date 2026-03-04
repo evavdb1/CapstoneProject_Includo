@@ -65,11 +65,11 @@ De applicatie werkt volgens het principe één kind tegelijk, zo blijft de focus
 - RBAC op alle endpoints
 
 ### Doelenbeheer
-- Opslag van overheidsgroepen (GC4, GC6, later GC2, GCK)
+- Opslag van overheidsgroepen (GC4, GC6)
 - Opslag van ontwikkelingsdoelen 
 - Aanmaken van custom doelen (BD_XX_001)
 - Zoeken/filteren op domein, subdomein, type, bron, tekst
-- Import via Excel (ADMIN)
+- Import via .Ods (ADMIN)
 - Activeren/deactiveren van doelen
 
 ### Kindbeheer
