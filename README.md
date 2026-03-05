@@ -1,34 +1,38 @@
-## DOCKER:
+### DOCKER:
 
-### DATABASE
+#### GitHub
 
-* Import -> pull from git + start Docker then import:
-```
-docker exec -i includo-db mysql -u intec -pintec-123 includodb < backup.sql
-```
+* Clone repository from github in IDE
 
-* Export (end of day) -> push along with git (backup.sql):
-```
-docker exec includo-db mysqldump -u intec -pintec-123 includodb > backup.sql
-```
+* Docker desktop applicatie openen
 
----
-
-### START
-
-- Docker applicatie openen
-- in terminal root:
+* Terminal IDE:
 ```
     docker-compose up -d
 ```    
-(eventueel 'net stop MySQL80' in powershell run as admin!)
-- http://localhost
 
-### STOP
+* indien nodig MySQL stopzetten (powershell run as admin!)
+```
+    net stop MySQL80
+```
 
-- in terminal root:
+* Import database
+```
+ Get-Content backup.sql | docker exec -i includo-db mysql -u intec -pintec-123 includodb
+```
+
+* ga naar
+
+http://localhost
+
+* Afsluiten in terminal IDE:
 ```
     docker-compose down
+```
+
+* (indien nodig) Export database (backup.sql), push along with git:
+```
+docker exec includo-db mysqldump -u intec -pintec-123 includodb > backup.sql
 ```
 
 
@@ -51,11 +55,9 @@ Opmerkingen mee te geven aan gebruikers:
 --------------------------------------------------------------------------------
 
 
-## Includo – Installatiegids
+### Installatiegids zonder Docker
 
-### Lokale omgeving opzetten  |  Versie 1.0  |  2026
-
-### 1. Vereisten
+#### Vereisten
 
 **Zorg dat de volgende software geïnstalleerd is voordat je begint:**
 
@@ -68,7 +70,7 @@ Opmerkingen mee te geven aan gebruikers:
 
 ---
 
-### 2. Database instellen
+#### Database instellen
 
 1. Open MySQL Workbench of een MySQL-client naar keuze.
 
@@ -84,15 +86,15 @@ De tabellen worden automatisch aangemaakt door Hibernate bij de eerste opstart (
 
 ---
 
-### 3. Backend opstarten
+#### Backend opstarten
 
-- 3.1 Repository klonen
+1. Repository klonen
 ```
    git clone https://github.com/jouw-repo/includo-backend.git
    cd includo-backend
 ```
-- 3.2 Configuratie
 
+2. Configuratie
 Open src/main/resources/application.properties en pas de volgende waarden aan:
 
 ```
@@ -101,52 +103,41 @@ spring.datasource.username=includo
 spring.datasource.password=jouw_wachtwoord
 ```
 
-- 3.3 Bouwen en opstarten
+3. Bouwen en opstarten
 ```
 mvn clean install
 mvn spring-boot:run
 ```
 
-De backend is bereikbaar op http://localhost:8080. Bij succesvolle opstart verschijnt er een Hibernate-log met de aangemaakte tabellen.
+4. De backend is bereikbaar op 
+http://localhost:8080. 
 
-- 3.4 Initiële admingebruiker
-  Aangemaakt door backend
+Bij succesvolle opstart verschijnt er een Hibernate-log met de aangemaakte tabellen.
 
 ---
 
-### 4. Frontend opstarten
+#### Frontend opstarten
 
-#### 4.1 Repository klonen
-
-git
-cd /Includo/frontend
-
-#### 4.2 Afhankelijkheden installeren
-
+1. Afhankelijkheden installeren
 ```
 npm install
 ```
 
-#### 4.3 API URL configureren
-
-- Open src/app/services/api.service.ts en controleer de baseUrl:
-- private baseUrl = 'http://localhost:8080/api';
-
-
-#### 4.4 Opstarten
+2. Opstarten
 ```
 npm start
 ```
 
-De frontend is bereikbaar op http://localhost:4200. De browser opent automatisch.
+3. De frontend is bereikbaar op
+http://localhost:4200 
 
 ---
 
-### 5. Log in als ADMIN.
+#### Log in als ADMIN.
 
 ---
 
-### 6. Er zijn sample-leerlingen en doelen aangemaakt bij opstart
+#### Er zijn sample-leerlingen en doelen aangemaakt bij opstart
 
 U kunt het ODS-bestand aankopen bij de producent van Includo.
 Bij herimporten blijven bestaande koppelingen tussen leerlingen en doelen bewaard.
