@@ -144,4 +144,4 @@ Bij herimporten blijven bestaande koppelingen tussen leerlingen en doelen bewaar
 
 ---
 
-### 7. Test alle functies en toepassingen van de app.
+#### Test alle functies en toepassingen van de app.
