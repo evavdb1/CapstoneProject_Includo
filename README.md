@@ -1,7 +1,5 @@
 ### DOCKER:
 
-#### GitHub
-
 * Clone repository from github in IDE
 
 * Docker desktop applicatie openen
@@ -90,8 +88,8 @@ De tabellen worden automatisch aangemaakt door Hibernate bij de eerste opstart (
 
 1. Repository klonen
 ```
-   git clone https://github.com/jouw-repo/includo-backend.git
-   cd includo-backend
+   git clone https://github.com/jouw-repo/Includo.git
+   cd Includo
 ```
 
 2. Configuratie
