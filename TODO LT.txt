@@ -19,11 +19,11 @@ http://localhost:4200
 
 ## SMALL
 
-- touch ups UI
-- database vullen
-- alle files overlopen (back & front) --> markeren architecture
-- screenshots voor klant
-- presentatie maken (backend uitleggen, security & JWT, Docker, frontend tonen)
+za- touch ups UI
+za- alle files overlopen (back & front) --> markeren architecture
+ma- presentatie maken (backend uitleggen, security & JWT, Docker, frontend tonen)
+di- database vullen
+di- screenshots voor klant
 
 
 ## END
