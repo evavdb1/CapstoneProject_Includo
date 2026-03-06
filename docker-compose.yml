@@ -29,7 +29,7 @@ services:
       SPRING_DATASOURCE_USERNAME: intec
       SPRING_DATASOURCE_PASSWORD: intec-123
     volumes:
-      - includo-uploads:/app/uploads
+      - ./src/uploaded_iac_documents:/app/uploads
     ports:
       - "8080:8080"
 
@@ -43,4 +43,3 @@ services:
 
 volumes:
   includo-db-data:
-  includo-uploads:

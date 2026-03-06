@@ -57,6 +57,7 @@ label {
 
 span {
   color: #4a4a4a;
+  font-weight: bold;
 }
 
 .badge {
@@ -80,22 +81,34 @@ span {
 
 .notes {
   padding: 0.6rem 0.75rem;
-  color: #4a4a4a;
   white-space: pre-wrap;
+  font-style: italic;
+  color: #888;
 }
 
 .btn-small {
-  background: #483e50;
+  background: #7a6a92;
   color: white;
   border: none;
   padding: 2px 8px;
   cursor: pointer;
   font-family: inherit;
-  font-size: 16px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 3px;
 }
 
 .btn-small:hover {
   background: #9b8bb3;
+}
+
+.btn-danger {
+  background: rgb(43, 11, 11);
+  border-color: #a00;
+}
+
+.btn-danger:hover {
+  background: #a00;
 }
 
 .widget {

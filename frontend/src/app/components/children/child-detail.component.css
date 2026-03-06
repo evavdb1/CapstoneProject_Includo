@@ -37,52 +37,47 @@
   gap: 0.5rem;
 }
 
-
 .tabs {
   display: flex;
   gap: 0;
   margin-bottom: 1rem;
-  border-bottom: 2px solid #b0a0c8;
+  border-bottom: 2px solid #7aa8b8;
 }
 
 .tabs a {
   padding: 0.4rem 1rem;
   background: #f5f5f5;
-  border: 1px solid #b0a0c8;
+  border: 1px solid #7aa8b8;
   border-bottom: none;
-  color: #7a6a92;
+  color: #3a6a7a;
   text-decoration: none;
   font-size: 13px;
   margin-right: 2px;
 }
 
 .tabs a.active {
-  background: #7a6a92;
+  background: #3a6a7a;
   color: white;
 }
 
 .tabs a:hover:not(.active) {
-  background: #e8e0f0;
-}
-
-
-.workspace {
-  margin-top: 0.5rem;
+  background: #dceef3;
 }
 
 
 .btn-small {
-  background: #f5f5f5;
-  border: 1px solid #b0a0c8;
-  padding: 0.25rem 0.6rem;
+  background: #3a6a7a;
+  border: 1px solid #2d5563;
+  padding: 0.3rem 0.8rem;
   cursor: pointer;
   font-family: inherit;
   font-size: 12px;
-  color: #4a4a4a;
+  color: white;
+  font-weight: 600;
+  border-radius: 3px;
 }
 
-.btn-small:hover { background: #e8e0f0; }
-
+.btn-small:hover { background: #2d5563; }
 .btn-danger {
   color: #c33;
   border-color: #fcc;

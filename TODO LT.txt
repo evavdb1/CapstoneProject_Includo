@@ -1,5 +1,19 @@
 ## SMALL
 
+- CSS & HTML touch ups:
+
+    * Start only backend and database:
+```
+docker-compose up -d database backend
+```
+    * Run the frontend locally:
+```
+npm install
+npm start
+```
+    * Access the app at
+http://localhost:4200
+
 - alle files overlopen (back & front) --> markeren architecture
 - db schema in documentatie
 
@@ -13,8 +27,7 @@
 
 ## END
 
-- start-up in README
-- ? Database migrations (Flyway/Liquibase)
+v- start-up in README
 v- Backup strategy documentation
 v- Dockerfile for backend
 v- Docker Compose (backend + MySQL)

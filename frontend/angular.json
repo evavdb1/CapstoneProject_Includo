@@ -5,7 +5,7 @@
     "packageManager": "npm"
   },
   "projects": {
-    "includo": {
+    "Includo": {
       "root": "",
       "sourceRoot": "src",
       "projectType": "application",

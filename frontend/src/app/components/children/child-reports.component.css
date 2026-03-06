@@ -205,7 +205,7 @@
 .btn-primary:hover { background: #9b8bb3; }
 
 .btn-primary:disabled {
-  background: #c0b0d8;
+  background: #aaa8ad;
   cursor: not-allowed;
 }
 

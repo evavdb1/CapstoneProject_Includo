@@ -47,23 +47,23 @@
         <label>Document</label>
         <span *ngIf="child.hasIacDocument">
           Aanwezig &nbsp;
-          <button class="btn-small" (click)="downloadIac()">Download</button>
-        </span>
+        <button class="btn-small" (click)="downloadIac()">Download</button>        
+      </span>
         <span *ngIf="!child.hasIacDocument">Niet aanwezig</span>
       </div>
     </div>
   </div>
 
-  <div class="section" *ngIf="child.notes">
-    <div class="section-title">Opmerkingen</div>
-    <div class="notes">{{ child.notes }}</div>
+  <div class="section">
+    <div class="section-title">Notities</div>
+    <div class="notes">{{ child.notes || 'Geen notities' }}</div>
   </div>
 
   <div class="widget">
-    <div class="section-title">Naderende Streefdatums</div>
+    <div class="section-title">Naderende Streefdata</div>
     <div class="widget-body">
       <div *ngIf="upcomingGoals.length === 0" class="widget-empty">
-        Geen naderende streefdatums
+        Geen naderende streefdata
       </div>
       <div *ngFor="let goal of upcomingGoals" class="widget-row">
         <span class="widget-date" [class.overdue]="goal.targetDate < today">

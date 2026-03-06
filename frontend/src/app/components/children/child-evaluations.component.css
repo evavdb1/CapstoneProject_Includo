@@ -26,15 +26,8 @@
 
 .loading {
   padding: 2rem;
-  color: #7a6a92;
+  color: #888;
   text-align: center;
-}
-
-
-.goals-list {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
 }
 
 .no-results {
@@ -46,6 +39,11 @@
   font-size: 13px;
 }
 
+.goals-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
 
 .goal-section {
   border: 1px solid #b0a0c8;
@@ -89,21 +87,22 @@
   gap: 0.4rem;
   flex-wrap: wrap;
   font-size: 11px;
+  margin-top: 0.2rem;
 }
 
 .goal-id {
-  background: rgba(255,255,255,0.2);
+  background: rgba(255,255,255,0.15);
   padding: 1px 6px;
   font-family: monospace;
 }
 
 .goal-domain {
-  background: rgba(255,255,255,0.15);
+  background: rgba(255,255,255,0.1);
   padding: 1px 6px;
 }
 
 .eval-count-badge {
-  background: rgba(255,255,255,0.25);
+  background: rgba(255,255,255,0.1);
   padding: 1px 6px;
 }
 
@@ -113,11 +112,26 @@
   border: 1px solid;
 }
 
-.status-badge.not-started  { color: #666;    border-color: #aaa;    background: rgba(255,255,255,0.3); }
-.status-badge.in-progress  { color: #fff4e6; border-color: #fff4e6; background: rgba(230,119,0,0.3); }
-.status-badge.achieved     { color: #d4f8d4; border-color: #d4f8d4; background: rgba(46,125,50,0.3); }
-.status-badge.discontinued { color: #fee;    border-color: #fcc;    background: rgba(204,51,51,0.3); }
+.status-badge.not-started  { color: #666;    border-color: #aaa;    background: #f5f5f5; }
+.status-badge.in-progress  { color: #e67700; border-color: #e67700; background: #fff4e6; }
+.status-badge.achieved     { color: #2e7d32; border-color: #2e7d32; background: #f1f8f1; }
+.status-badge.discontinued { color: #c33;    border-color: #fcc;    background: #fee;    }
 
+.btn-primary-add {
+  background: transparent;
+  color: white;
+  border: 1px solid rgba(255,255,255,0.4);
+  padding: 0.2rem 0.6rem;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 12px;
+  border-radius: 3px;
+}
+
+.btn-primary-add:hover {
+  background: #7a6a92;
+  border-color: #7a6a92;
+}
 
 .evaluations-list {
   padding: 0.75rem;
@@ -126,7 +140,7 @@
 
 .no-evaluations {
   padding: 0.5rem;
-  color: #888;
+  color: #aaa;
   font-size: 13px;
   font-style: italic;
 }
@@ -162,10 +176,10 @@
 }
 
 .progress-badge {
-  background: #f0ecf8;
-  border: 1px solid #b0a0c8;
+  background: #f5f5f5;
+  border: 1px solid #ddd;
   padding: 1px 6px;
-  color: #7a6a92;
+  color: #666;
   font-size: 11px;
 }
 
@@ -190,14 +204,14 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  color: #888;
+  color: #aaa;
   font-size: 11px;
   margin-top: 0.3rem;
 }
 
 .inline-eval-form {
   background: #faf8ff;
-  border-top: 2px solid #7a6a92;
+  border-top: 1px solid #e0d8ec;
   border-bottom: 1px solid #e0d8ec;
   padding: 0.75rem;
 }
@@ -222,7 +236,7 @@
 
 .form-group label {
   font-size: 10px;
-  color: #7a6a92;
+  color: #888;
   text-transform: uppercase;
 }
 
@@ -230,7 +244,7 @@
 .form-group input,
 .form-group select {
   padding: 0.3rem 0.5rem;
-  border: 1px solid #b0a0c8;
+  border: 1px solid #e0d8ec;
   font-family: inherit;
   font-size: 13px;
 }
@@ -249,21 +263,23 @@
   cursor: pointer;
   font-family: inherit;
   font-size: 12px;
+  border-radius: 3px;
 }
 
 .btn-primary:hover { background: #9b8bb3; }
 
 .btn-small {
-  background: #f5f5f5;
-  border: 1px solid #b0a0c8;
+  background: white;
+  border: 1px solid #e0d8ec;
   padding: 0.2rem 0.5rem;
   cursor: pointer;
   font-family: inherit;
   font-size: 12px;
-  color: #4a4a4a;
+  color: #666;
+  border-radius: 3px;
 }
 
-.btn-small:hover { background: #e8e0f0; }
+.btn-small:hover { background: #f5f2f9; }
 
 .btn-danger {
   color: #c33;
