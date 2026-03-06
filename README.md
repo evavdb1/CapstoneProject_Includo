@@ -45,8 +45,6 @@ docker exec includo-db mysqldump -u intec -pintec-123 includodb > backup.sql
 
 #### Vereisten
 
-**Zorg dat de volgende software geïnstalleerd is voordat je begint:**
-
 * Java JDK	17	Vereist voor de Spring Boot backend
 * Maven	3.9+	Ingebouwd in de meeste IDEs (IntelliJ, Eclipse)
 * Node.js	20 LTS	Vereist voor de Angular frontend
