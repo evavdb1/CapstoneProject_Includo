@@ -1,6 +1,4 @@
-## SMALL
-
-- CSS & HTML touch ups:
+CSS & HTML touch ups:
 
     * Start only backend and database:
 ```
@@ -14,15 +12,18 @@ npm start
     * Access the app at
 http://localhost:4200
 
+!!  when running docker: docker-compose up -d --build frontend
+    Ctrl + Shift + R to refresh localhost
+
+---
+
+## SMALL
+
+- touch ups UI
+- database vullen
 - alle files overlopen (back & front) --> markeren architecture
-- db schema in documentatie
-
-
-## BIG
-
-- Bij de ontw doelen de naam van leerling invoegen vooraan de zin...?
-- childId (LL-2026-0001) aanpassen aan nummering eigen aan centrum of scholengroep? of enkel voor app?
-- field 'type' in entity?
+- screenshots voor klant
+- presentatie maken (backend uitleggen, security & JWT, Docker, frontend tonen)
 
 
 ## END

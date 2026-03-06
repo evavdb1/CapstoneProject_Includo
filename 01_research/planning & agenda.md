@@ -1,6 +1,6 @@
 ## Dec 2025 / Jan 2026
 
-- Leerondersteuner bevraagd (zus)
+- Leerondersteuner bevraagd
 - Verzamelen informatie over onderwerp
 - Bestuderen behoeftes en functionaliteiten
 - Indienen voorstel
@@ -20,7 +20,7 @@
 - Voorstellen gemaakte analyse, functionaliteiten, rollen en machtigingen
 - Bespreking inhoud database
 - Bijkomende contextschets door klant - flow van 
-- Opname meeting doorgestuurd naar Sofie (collega zus) voor nog meer input
+- Opname meeting doorgestuurd naar Sofie (collega) voor nog meer input
 
 ---
 ## Feb 2026 W2
@@ -48,14 +48,14 @@
 ## Maa 2026 W1
 
 - svz instructeur MA 02/03
-- svz klant DO 05/03 (teams meeting met leersteuncentrum Sterk)
-- testing
+- svz klant DO 05/03 (Google Meet meeting met leersteuncentrum Sterk)
+- testing, vullen database
 - afwerking en clean up code
 - software klaar voor presentatie
 
 ---
 ## Maa 2026 W2           
-- ma 09/03 indienen app via gitHub
+- di 10/03 indienen app via gitHub
 - documentatie afwerken
 - presentatie maken
 
