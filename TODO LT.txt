@@ -23,7 +23,7 @@ za- touch ups UI
 za- alle files overlopen (back & front) --> markeren architecture
 ma- presentatie maken (backend uitleggen, security & JWT, Docker, frontend tonen)
 di- database vullen
-di- screenshots voor klant
+di- screenshots voor klant + presentatie (! keuzemenu's laten zien)
 
 
 ## END
