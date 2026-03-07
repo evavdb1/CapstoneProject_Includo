@@ -15,14 +15,14 @@
 }
 
 .section {
-  border: 1px solid #b0a0c8;
+  border: 1px solid #7aa8b8;
   margin-bottom: 1rem;
   border-radius: 6px;
   overflow: hidden;
 }
 
 .section-title {
-  background: #7a6a92;
+  background: #3a6a7a;
   color: white;
   padding: 0.3rem 0.6rem;
   font-weight: bold;
@@ -40,8 +40,8 @@
   display: flex;
   flex-direction: column;
   padding: 0.5rem 0.75rem;
-  border-bottom: 1px solid #e0d8ec;
-  border-right: 1px solid #e0d8ec;
+  border-bottom: 1px solid #e8f2f5;
+  border-right: 1px solid #e8f2f5;
 }
 
 .field:nth-child(even) {
@@ -50,7 +50,7 @@
 
 label {
   font-size: 11px;
-  color: #7a6a92;
+  color: #3a6a7a;
   text-transform: uppercase;
   margin-bottom: 2px;
 }
@@ -87,9 +87,9 @@ span {
 }
 
 .btn-small {
-  background: #7a6a92;
+  background: #3a6a7a;
   color: white;
-  border: none;
+  border: 1px solid #2d5563;
   padding: 2px 8px;
   cursor: pointer;
   font-family: inherit;
@@ -99,7 +99,7 @@ span {
 }
 
 .btn-small:hover {
-  background: #9b8bb3;
+  background: #2d5563;
 }
 
 .btn-danger {
@@ -112,14 +112,13 @@ span {
 }
 
 .widget {
-  border: 1px solid #b0a0c8;
+  border: 1px solid #7aa8b8;
   border-radius: 6px;
   overflow: hidden;
 }
 
 .widget-body {
   padding: 0.5rem 0.75rem;
-  background: white;
 }
 
 .widget-row {
@@ -127,7 +126,7 @@ span {
   gap: 0.5rem;
   align-items: baseline;
   padding: 0.25rem 0;
-  border-bottom: 1px solid #f0ecf8;
+  border-bottom: 1px solid #e8f2f5;
   font-size: 12px;
 }
 
@@ -136,7 +135,7 @@ span {
 }
 
 .widget-date {
-  color: #7a6a92;
+  color: #3a6a7a;
   font-size: 11px;
   min-width: 80px;
   flex-shrink: 0;
@@ -155,16 +154,10 @@ span {
   white-space: nowrap;
 }
 
-.widget-level {
-  color: #7a6a92;
-  font-size: 11px;
-  flex-shrink: 0;
-}
-
 .danger-zone {
   margin-top: 2rem;
   padding-top: 2rem;
-  border-top: 4px solid #f0ecf8;
+  border-top: 4px solid #e8f2f5;
   display: flex;
   justify-content: flex-end;
 }

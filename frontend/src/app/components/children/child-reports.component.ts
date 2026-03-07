@@ -183,4 +183,13 @@ export class ChildReportsComponent implements OnInit {
     a.click();
     URL.revokeObjectURL(url);
   }
+
+  getProgressLabel(level?: number): string {
+    const labels: { [key: number]: string } = {
+      1: 'Inoefenen',
+      2: 'Beheerst',
+      3: 'Nagestreefd'
+    };
+    return level ? (labels[level] || String(level)) : '';
+  }
 }

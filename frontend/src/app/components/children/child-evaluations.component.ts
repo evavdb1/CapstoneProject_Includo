@@ -140,7 +140,7 @@ export class ChildEvaluationsComponent implements OnInit {
     this.newEvaluation = {
       comment: '',
       evaluationDate: new Date().toISOString().split('T')[0],
-      progressLevel: undefined,
+      progressLevel: undefined as number | undefined,
       evaluationType: ''
     };
   }
@@ -153,9 +153,17 @@ export class ChildEvaluationsComponent implements OnInit {
 
     this.error = '';
 
+    const levelMap: { [key: string]: number } = {
+      'Inoefenen': 1,
+      'Beheerst': 2,
+      'Nagestreefd': 3
+    };
+
     this.api.post(`/child-goals/${this.activeFormGoalId}/evaluations`, {
       ...this.newEvaluation,
-      progressLevel: this.newEvaluation.progressLevel || null
+      progressLevel: this.newEvaluation.progressLevel
+        ? levelMap[this.newEvaluation.progressLevel]
+        : null
     }).subscribe({
       next: () => {
         this.closeAddForm();
@@ -189,9 +197,12 @@ export class ChildEvaluationsComponent implements OnInit {
   }
 
   getProgressLabel(level?: number): string {
-    if (!level) return '-';
-    const labels = ['Zeer zwak', 'Zwak', 'Voldoende', 'Goed', 'Uitstekend'];
-    return labels[level - 1] || String(level);
+    const labels: { [key: number]: string } = {
+      1: 'Inoefenen',
+      2: 'Beheerst',
+      3: 'Nagestreefd'
+    };
+    return level ? (labels[level] || String(level)) : '-';
   }
 
   getStatusClass(status: string): string {

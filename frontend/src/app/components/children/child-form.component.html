@@ -10,188 +10,148 @@
 
     <div class="form-section">
       <h3>Persoonlijke Gegevens</h3>
+      <div class="form-section-body">
 
-      <div class="form-row">
-        <div class="form-group">
-          <label for="firstName">Voornaam *</label>
-          <input
-            id="firstName"
-            type="text"
-            name="firstName"
-            [(ngModel)]="formData.firstName"
-            required
-          />
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="firstName">Voornaam *</label>
+            <input id="firstName" type="text" name="firstName" [(ngModel)]="formData.firstName" required />
+          </div>
+
+          <div class="form-group">
+            <label for="lastName">Achternaam *</label>
+            <input id="lastName" type="text" name="lastName" [(ngModel)]="formData.lastName" required />
+          </div>
         </div>
 
-        <div class="form-group">
-          <label for="lastName">Achternaam *</label>
-          <input
-            id="lastName"
-            type="text"
-            name="lastName"
-            [(ngModel)]="formData.lastName"
-            required
-          />
-        </div>
-      </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="dateOfBirth">Geboortedatum *</label>
+            <input id="dateOfBirth" type="date" name="dateOfBirth" [(ngModel)]="formData.dateOfBirth" required />
+          </div>
 
-      <div class="form-row">
-        <div class="form-group">
-          <label for="dateOfBirth">Geboortedatum *</label>
-          <input
-            id="dateOfBirth"
-            type="date"
-            name="dateOfBirth"
-            [(ngModel)]="formData.dateOfBirth"
-            required
-          />
-        </div>
-
-        <div class="form-group">
-          <label for="leerjaar">Leerjaar</label>
-          <input
-            id="leerjaar"
-            type="number"
-            name="leerjaar"
-            min="1"
-            max="6"
-            [(ngModel)]="formData.leerjaar"
-            placeholder="1-6"
-          />
+          <div class="form-group">
+            <label for="leerjaar">Leerjaar</label>
+            <input id="leerjaar" type="number" name="leerjaar" min="1" max="6" [(ngModel)]="formData.leerjaar"
+              placeholder="1-6" />
+          </div>
         </div>
       </div>
     </div>
 
     <div class="form-section">
       <h3>School Informatie</h3>
+      <div class="form-section-body">
 
-      <div class="form-row">
 
-        <div class="form-group" *ngIf="canSelectSchool">
-          <label for="school">School *</label>
-          <select
-            id="school"
-            name="school"
-            [(ngModel)]="formData.schoolId"
-            required
-          >
-            <option [value]="0">Selecteer school...</option>
-            <option *ngFor="let school of schools" [value]="school.id">
-              {{ school.name }}
-            </option>
-          </select>
+        <div class="form-row">
+
+          <div class="form-group" *ngIf="canSelectSchool">
+            <label for="school">School *</label>
+            <select id="school" name="school" [(ngModel)]="formData.schoolId" required>
+              <option [value]="0">Selecteer school...</option>
+              <option *ngFor="let school of schools" [value]="school.id">
+                {{ school.name }}
+              </option>
+            </select>
+          </div>
+
+          <div class="form-group" *ngIf="!canSelectSchool && userSchoolId">
+            <label>School</label>
+            <input type="text" [value]="'Uw school'" disabled />
+          </div>
+
+          <div class="form-group">
+            <label for="schoolYear">Schooljaar</label>
+            <input id="schoolYear" type="text" name="schoolYear" [(ngModel)]="formData.schoolYear"
+              placeholder="2025-2026" />
+          </div>
+
         </div>
-
-        <div class="form-group" *ngIf="!canSelectSchool && userSchoolId">
-          <label>School</label>
-          <input type="text" [value]="'Uw school'" disabled />
-        </div>
-
-        <div class="form-group">
-          <label for="schoolYear">Schooljaar</label>
-          <input
-            id="schoolYear"
-            type="text"
-            name="schoolYear"
-            [(ngModel)]="formData.schoolYear"
-            placeholder="2025-2026"
-          />
-        </div>
-
       </div>
     </div>
 
     <div class="form-section">
       <h3>Ouder / Voogd</h3>
+      <div class="form-section-body">
 
-      <div class="form-row">
-        <div class="form-group">
-          <label for="parentGuardianName">Naam</label>
-          <input
-            id="parentGuardianName"
-            type="text"
-            name="parentGuardianName"
-            [(ngModel)]="formData.parentGuardianName"
-          />
-        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="parentGuardianName">Naam</label>
+            <input id="parentGuardianName" type="text" name="parentGuardianName"
+              [(ngModel)]="formData.parentGuardianName" />
+          </div>
 
-        <div class="form-group">
-          <label for="parentGuardianEmail">Email</label>
-          <input
-            id="parentGuardianEmail"
-            type="email"
-            name="parentGuardianEmail"
-            [(ngModel)]="formData.parentGuardianEmail"
-          />
+          <div class="form-group">
+            <label for="parentGuardianEmail">Email</label>
+            <input id="parentGuardianEmail" type="email" name="parentGuardianEmail"
+              [(ngModel)]="formData.parentGuardianEmail" />
+          </div>
         </div>
       </div>
     </div>
 
     <div class="form-section">
       <h3>IAC Document</h3>
+      <div class="form-section-body">
 
-      <div class="iac-section">
 
-        <div *ngIf="hasIacDocument && !removeIac" class="iac-exists">
-          <div class="iac-status">
-            <span class="iac-icon">✓</span>
-            <span>IAC document aanwezig</span>
+        <div class="iac-section">
+
+          <div *ngIf="hasIacDocument && !removeIac" class="iac-exists">
+            <div class="iac-status">
+              <span class="iac-icon">✓</span>
+              <span>IAC document aanwezig</span>
+            </div>
+
+            <div class="iac-actions">
+              <button type="button" class="btn-small" (click)="viewIacDocument()">
+                Bekijk Document
+              </button>
+
+              <button type="button" class="btn-small btn-danger" (click)="onRemoveIac()">
+                Verwijder
+              </button>
+            </div>
           </div>
 
-          <div class="iac-actions">
-            <button type="button" class="btn-small" (click)="viewIacDocument()">
-              Bekijk Document
-            </button>
+          <div *ngIf="!hasIacDocument || removeIac" class="iac-upload">
 
-            <button type="button" class="btn-small btn-danger" (click)="onRemoveIac()">
-              Verwijder
-            </button>
-          </div>
-        </div>
+            <div *ngIf="!iacFile && !hasIacDocument" class="iac-placeholder">
+              <span class="iac-icon-empty">✗</span>
+              <span>Geen IAC document</span>
+            </div>
 
-        <div *ngIf="!hasIacDocument || removeIac" class="iac-upload">
-
-          <div *ngIf="!iacFile && !hasIacDocument" class="iac-placeholder">
-            <span class="iac-icon-empty">✗</span>
-            <span>Geen IAC document</span>
+            <div class="form-group">
+              <label for="iacFile">IAC Document Uploaden (PDF)</label>
+              <div class="file-upload-group">
+                <label for="iacFile" class="btn-small file-upload-btn">Kies PDF...</label>
+                <input id="iacFile" type="file" accept=".pdf" (change)="onFileSelected($event)" style="display:none" />
+                <span *ngIf="iacFile" class="file-name">{{ iacFile.name }}</span>
+                <span *ngIf="!iacFile" class="file-name">Geen bestand gekozen</span>
+              </div>
+            </div>
           </div>
 
           <div class="form-group">
-            <label for="iacFile">IAC Document Uploaden (PDF)</label>
-            <input
-              id="iacFile"
-              type="file"
-              accept=".pdf"
-              (change)="onFileSelected($event)"
-            />
-            <small *ngIf="iacFile">Geselecteerd: {{ iacFile.name }}</small>
+            <label for="iacReceivedDate">IAC Ontvangst Datum</label>
+            <input id="iacReceivedDate" type="date" name="iacReceivedDate" [(ngModel)]="formData.iacReceivedDate" />
           </div>
-        </div>
 
-        <div class="form-group">
-          <label for="iacReceivedDate">IAC Ontvangst Datum</label>
-          <input
-            id="iacReceivedDate"
-            type="date"
-            name="iacReceivedDate"
-            [(ngModel)]="formData.iacReceivedDate"
-          />
         </div>
-
       </div>
     </div>
 
     <div class="form-section">
       <h3>Notities</h3>
+      <div class="form-section-body">
 
-      <div class="form-group">
-        <label for="notes">Opmerkingen</label>
-        <textarea
-          id="notes"
-          name="notes"
-          rows="4"
-          [(ngModel)]="formData.notes"
-        ></textarea>
+
+        <div class="form-group">
+          <label for="notes">Opmerkingen</label>
+          <textarea id="notes" name="notes" rows="4" [(ngModel)]="formData.notes"></textarea>
+        </div>
       </div>
     </div>
 
@@ -207,4 +167,3 @@
 
   </form>
 </div>
-

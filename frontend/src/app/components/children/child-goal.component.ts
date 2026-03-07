@@ -69,6 +69,7 @@ export class ChildGoalsComponent implements OnInit {
   customGoal = { doel: '', domein: '', subdomein: '' };
   creatingCustomGoal = false;
   searchId = '';
+  searchType = '';
 
   constructor(
     private api: ApiService,
@@ -126,7 +127,7 @@ export class ChildGoalsComponent implements OnInit {
 
   updateStatus(goal: ChildGoal, newStatus: string): void {
     this.api.patch(`/child-goals/${goal.id}/status`, { status: newStatus }).subscribe({
-      next: () => this.loadGoals(),
+      next: () => { this.loadGoals(); this.cdr.detectChanges(); },
       error: () => this.error = 'Fout bij het wijzigen van status'
     });
   }
@@ -135,7 +136,7 @@ export class ChildGoalsComponent implements OnInit {
     if (!confirm('Weet je zeker dat je dit doel wilt stopzetten?')) return;
 
     this.api.delete(`/child-goals/${goal.id}`).subscribe({
-      next: () => this.loadGoals(),
+      next: () => { this.loadGoals(); this.cdr.detectChanges(); },
       error: () => this.error = 'Fout bij het stopzetten van doel'
     });
   }
@@ -218,6 +219,7 @@ export class ChildGoalsComponent implements OnInit {
         this.searchResults = goals;
         this.currentPage = 0;
         this.updatePage();
+        this.applySearchTypeFilter();
         this.cdr.detectChanges();
       },
       error: () => this.error = 'Fout bij zoeken'
@@ -227,7 +229,7 @@ export class ChildGoalsComponent implements OnInit {
   assignGoal(goal: Goal, targetDate?: string): void {
     this.assigning = true;
     const payload: any = { goalId: goal.doelId };
-  if (targetDate) payload.targetDate = targetDate;
+    if (targetDate) payload.targetDate = targetDate;
 
     this.api.post(`/children/${this.child.id}/goals`, payload).subscribe({
       next: () => {
@@ -264,6 +266,15 @@ export class ChildGoalsComponent implements OnInit {
 
   get totalPages(): number {
     return Math.ceil(this.searchResults.length / this.pageSize);
+  }
+
+  applySearchTypeFilter(): void {
+    const filtered = this.searchType
+      ? this.searchResults.filter(g => this.getGoalType(g) === this.searchType)
+      : this.searchResults;
+    this.currentPage = 0;
+    this.pagedResults = filtered.slice(0, this.pageSize);
+    this.cdr.detectChanges();
   }
 
   updatePage(): void {

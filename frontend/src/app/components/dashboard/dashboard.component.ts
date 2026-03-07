@@ -23,56 +23,56 @@ export class DashboardComponent implements OnInit {
   navCards: NavCard[] = [
     {
       title: 'Doelen Importeren',
-      description: 'Overheidsdoelen importeren',
+      description: 'bij eerste ingebruikname software',
       route: '/goals/import',
       icon: '⇄',
       roles: [UserRole.ADMIN]
     },
      {
       title: 'Schooljaar Update',
-      description: 'School- of leerjaar vooruit voor alle leerlingen tegelijk',
+      description: 'school- of leerjaar updaten',
       route: '/batch-update',
       icon: '⟳',
       roles: [UserRole.ADMIN]
     },
     {
       title: 'Scholen',
-      description: 'Scholen beheren',
+      description: 'beheer',
       route: '/schools',
       icon: '⊕',
       roles: [UserRole.ADMIN]
     },
     {
       title: 'Gebruikers',
-      description: 'Gebruikers beheren',
+      description: 'beheer',
       route: '/users',
       icon: '⊛',
       roles: [UserRole.ADMIN]
     },
     {
-      title: 'Audit Logs',
-      description: 'Audit logs bekijken',
+      title: 'Audit',
+      description: 'logs bekijken',
       route: '/audit',
       icon: '≡',
       roles: [UserRole.ADMIN]
     },
     {
       title: 'Leerlingen',
-      description: 'inschrijven en beheren',
+      description: 'inschrijven en beheren dossier',
       route: '/children',
       icon: '⌘',
       roles: [UserRole.ADMIN, UserRole.LEERONDERSTEUNER, UserRole.ZORGLEERKRACHT, UserRole.LEERKRACHT, UserRole.DIRECTEUR, UserRole.CLB, UserRole.SCHOOL]
     },
     {
       title: 'Doelen',
-      description: 'Doelen bladeren en toewijzen',
+      description: 'catalogus ter inzage',
       route: '/goals',
       icon: '◎',
       roles: [UserRole.ADMIN, UserRole.LEERONDERSTEUNER, UserRole.ZORGLEERKRACHT, UserRole.LEERKRACHT, UserRole.DIRECTEUR, UserRole.CLB, UserRole.SCHOOL]
     },
     {
       title: 'Contact',
-      description: 'Contactgegevens beheerder',
+      description: 'contactgegevens beheerder en paswoord wijzigen',
       route: '/contact',
       icon: '⤓',
       roles: [UserRole.ADMIN, UserRole.LEERONDERSTEUNER, UserRole.ZORGLEERKRACHT, UserRole.LEERKRACHT, UserRole.DIRECTEUR, UserRole.CLB, UserRole.SCHOOL]
