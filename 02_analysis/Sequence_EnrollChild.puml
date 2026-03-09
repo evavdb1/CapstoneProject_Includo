@@ -1,0 +1,69 @@
+@startuml Enroll_Child_Sequence_Diagram
+
+title Includo - Enroll Child Workflow
+
+actor "Leerkracht/\nZorgleerkracht/\nLeerondersteuner" as User
+participant "Frontend" as UI
+participant "AuthController" as Auth
+participant "ChildController" as ChildCtrl
+participant "ChildService" as ChildSvc
+participant "ChildRepository" as ChildRepo
+participant "SchoolRepository" as SchoolRepo
+participant "ChildIdGenerator" as IdGen
+participant "AuditService" as Audit
+database "Database" as DB
+
+== Authentication ==
+User -> UI: Login
+UI -> Auth: POST /api/auth/login
+Auth -> Auth: Validate credentials
+Auth -> DB: Check user & school
+Auth --> UI: Return JWT token + user info
+UI --> User: Show dashboard
+
+== Enroll New Child ==
+User -> UI: Click "Enroll Child"
+UI --> User: Show enrollment form
+
+User -> UI: Fill form:\n- Name\n- Date of birth\n- School (if LEERONDERSTEUNER)\n- IAC received date\n- Parent info
+
+UI -> ChildCtrl: POST /api/children\n{childData, schoolId}
+
+alt User is school-restricted (LEERKRACHT/ZORGLEERKRACHT)
+    ChildCtrl -> ChildCtrl: Get user's school from token
+    ChildCtrl -> ChildCtrl: schoolId = user.school.id
+else User is LEERONDERSTEUNER or ADMIN
+    ChildCtrl -> ChildCtrl: Use provided schoolId
+end
+
+ChildCtrl -> ChildSvc: createChild(childData, schoolId)
+
+ChildSvc -> SchoolRepo: findById(schoolId)
+SchoolRepo -> DB: SELECT * FROM schools WHERE id=?
+DB --> SchoolRepo: School entity
+SchoolRepo --> ChildSvc: School
+
+ChildSvc -> ChildRepo: countByEnrollmentYear(year)
+ChildRepo -> DB: SELECT COUNT(*) FROM children\nWHERE YEAR(enrollment_date)=?
+DB --> ChildRepo: count
+ChildRepo --> ChildSvc: count
+
+ChildSvc -> IdGen: generateChildId(year, count+1)
+IdGen --> ChildSvc: childId (e.g. "C-2024-0042")
+
+ChildSvc -> ChildSvc: Create Child entity:\n- childId\n- names\n- school\n- dates\n- parent info
+
+ChildSvc -> ChildRepo: save(child)
+ChildRepo -> DB: INSERT INTO children...
+DB --> ChildRepo: Saved child
+ChildRepo --> ChildSvc: Child entity
+
+ChildSvc -> Audit: logAction(user, child, "CREATE", "Enrolled child")
+Audit -> DB: INSERT INTO audit_logs...
+
+ChildSvc --> ChildCtrl: Child entity
+ChildCtrl --> UI: 201 Created + ChildDTO
+
+UI --> User: "Child enrolled successfully!\nChild ID: C-2024-0042"
+
+@enduml
