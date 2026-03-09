@@ -10,8 +10,9 @@
     <div class="section-grid">
       <div class="field"><label>ID</label><span>{{ child.childId }}</span></div>
       <div class="field"><label>Naam</label><span>{{ child.firstName }} {{ child.lastName }}</span></div>
-      <div class="field"><label>Geboortedatum</label><span>{{ child.dateOfBirth }} ({{ calculateAge(child.dateOfBirth)
-          }} jaar)</span></div>
+      <div class="field"><label>Geboortedatum</label><span>{{ formatDate(child.dateOfBirth) }} ({{
+          calculateAge(child.dateOfBirth) }} jaar)</span>
+      </div>
       <div class="field">
         <label>Status</label>
         <span class="badge" [class.active]="child.active" [class.inactive]="!child.active">
@@ -27,7 +28,8 @@
       <div class="field"><label>School</label><span>{{ child.school.name }}</span></div>
       <div class="field"><label>Leerjaar</label><span>{{ child.leerjaar || '-' }}</span></div>
       <div class="field"><label>Schooljaar</label><span>{{ child.schoolYear || '-' }}</span></div>
-      <div class="field"><label>Inschrijvingsdatum</label><span>{{ child.enrollmentDate || '-' }}</span></div>
+      <div class="field"><label>Inschrijvingsdatum</label><span>{{ formatDate(child.enrollmentDate) }}</span>
+      </div>
     </div>
   </div>
 
@@ -42,13 +44,14 @@
   <div class="section">
     <div class="section-title">IAC</div>
     <div class="section-grid">
-      <div class="field"><label>Ontvangstdatum</label><span>{{ child.iacReceivedDate || '-' }}</span></div>
+      <div class="field"><label>Ontvangstdatum</label><span>{{ formatDate(child.iacReceivedDate) }}</span>
+      </div>
       <div class="field">
         <label>Document</label>
         <span *ngIf="child.hasIacDocument">
           Aanwezig &nbsp;
-        <button class="btn-small" (click)="downloadIac()">Download</button>        
-      </span>
+          <button class="btn-small" (click)="downloadIac()">Download</button>
+        </span>
         <span *ngIf="!child.hasIacDocument">Niet aanwezig</span>
       </div>
     </div>
@@ -67,7 +70,7 @@
       </div>
       <div *ngFor="let goal of upcomingGoals" class="widget-row">
         <span class="widget-date" [class.overdue]="goal.targetDate < today">
-          {{ goal.targetDate }}
+          {{ formatDate(goal.targetDate) }}
         </span>
         <span class="widget-text">{{ goal.goal.doelId }}</span>
         <span class="widget-badge status-{{ goal.status | lowercase }}">

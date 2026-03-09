@@ -16,7 +16,6 @@
 
   <div *ngIf="!loading">
 
-    <!-- Create/Edit form -->
     <div class="section" *ngIf="showForm">
       <div class="section-title">{{ editingSchool ? 'School Wijzigen' : 'Nieuwe School' }}</div>
       <div class="section-body">
@@ -26,11 +25,11 @@
         <div class="form-grid">
           <div class="form-group">
             <label>Naam *</label>
-            <input type="text" [(ngModel)]="form.name" placeholder="Schoolnaam" />
+            <input type="text" [(ngModel)]="form.name" placeholder="" />
           </div>
           <div class="form-group">
             <label>Email</label>
-            <input type="email" [(ngModel)]="form.email" placeholder="school@email.be" />
+            <input type="email" [(ngModel)]="form.email" placeholder="" />
           </div>
           <div class="form-group">
             <label>Adres</label>
@@ -38,7 +37,7 @@
           </div>
           <div class="form-group">
             <label>Telefoon</label>
-            <input type="text" [(ngModel)]="form.phone" placeholder="+32 ..." />
+            <input type="text" [(ngModel)]="form.phone" placeholder="" />
           </div>
         </div>
 
@@ -52,7 +51,6 @@
       </div>
     </div>
 
-    <!-- Schools list -->
     <div class="section">
       <div class="section-title">
         <span>{{ visibleSchools.length }} {{ showInactive ? 'scholen' : 'actieve scholen' }}</span>

@@ -153,13 +153,13 @@
   font-size: 11px;
   color: #7a6a92;
   background: #f0ecf8;
-  padding: 1px 4px;
+  padding: 1px 6px;
 }
 
 .child-leerjaar {
   font-size: 11px;
   color: #888;
-  min-width: 80px;
+  min-width: 120px;
 }
 
 .child-school {

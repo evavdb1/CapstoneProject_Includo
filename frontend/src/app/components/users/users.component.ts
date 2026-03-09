@@ -38,7 +38,6 @@ export class UsersComponent implements OnInit {
   showInactive = false;
   filterRole = '';
 
-  // Form
   showForm = false;
   editingUser: UserResponse | null = null;
   saving = false;
@@ -123,6 +122,13 @@ export class UsersComponent implements OnInit {
     this.formError = '';
     this.resetPasswordResult = null;
     this.showForm = true;
+
+    setTimeout(() => {
+      this.form.lastName = '';
+      this.form.firstName = '';
+      this.form.username = '';
+      this.cdr.detectChanges();
+    }, 100);
   }
 
   openEditForm(user: UserResponse): void {

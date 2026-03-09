@@ -20,7 +20,6 @@
 
   <div *ngIf="!loading">
 
-    <!-- Create/Edit form -->
     <div class="section" *ngIf="showForm">
       <div class="section-title">
         {{ editingUser ? 'Gebruiker Wijzigen: ' + editingUser.fullName : 'Nieuwe Gebruiker' }}
@@ -28,27 +27,27 @@
       <div class="section-body">
 
         <div class="error" *ngIf="formError">{{ formError }}</div>
-
+       
         <div class="form-grid">
 
           <div class="form-group" *ngIf="!editingUser">
             <label>Gebruikersnaam *</label>
-            <input type="text" [(ngModel)]="form.username" placeholder="gebruikersnaam" />
+            <input type="text" [(ngModel)]="form.username" placeholder="" />
           </div>
 
           <div class="form-group">
             <label>Email *</label>
-            <input type="email" [(ngModel)]="form.email" placeholder="email@school.be" />
+            <input type="email" [(ngModel)]="form.email" placeholder="" autocomplete="off" />
           </div>
 
           <div class="form-group">
             <label>Voornaam *</label>
-            <input type="text" [(ngModel)]="form.firstName" placeholder="Voornaam" />
+            <input type="text" [(ngModel)]="form.firstName" placeholder="" autocomplete="off" />
           </div>
 
           <div class="form-group">
             <label>Achternaam *</label>
-            <input type="text" [(ngModel)]="form.lastName" placeholder="Achternaam" />
+            <input type="text" [(ngModel)]="form.lastName" placeholder="" autocomplete="off" />
           </div>
 
           <div class="form-group">
@@ -69,7 +68,7 @@
 
           <div class="form-group" *ngIf="!editingUser">
             <label>Wachtwoord * (min. 8 tekens)</label>
-            <input type="password" [(ngModel)]="form.password" placeholder="Wachtwoord" />
+            <input type="password" [(ngModel)]="form.password" placeholder="..." autocomplete="off" />
           </div>
 
         </div>
@@ -86,7 +85,7 @@
 
     <div class="filter-bar">
       <select [(ngModel)]="filterRole">
-        <option value="">-- Alle rollen --</option>
+        <option value="">-- filter --</option>
         <option *ngFor="let r of roles" [value]="r">{{ r }}</option>
       </select>
       <span class="result-count">{{ visibleUsers.length }} gebruikers</span>

@@ -25,8 +25,6 @@ Ctrl + Shift + R to refresh localhost
 
 ## SMALL
 
--za touch ups UI
--za vermelden wat niet ingevuld bij error (new user)
 -ma presentatie maken (backend uitleggen, security & JWT, Docker, frontend tonen, waarom angular standalone components (vs. NGModules))
 -di database vullen
 -di screenshots voor klant + presentatie (! keuzemenu's laten zien)

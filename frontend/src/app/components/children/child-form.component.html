@@ -126,7 +126,7 @@
             <div class="form-group">
               <label for="iacFile">IAC Document Uploaden (PDF)</label>
               <div class="file-upload-group">
-                <label for="iacFile" class="btn-small file-upload-btn">Kies PDF...</label>
+                <label for="iacFile" class="file-upload-btn">Kies PDF...</label>
                 <input id="iacFile" type="file" accept=".pdf" (change)="onFileSelected($event)" style="display:none" />
                 <span *ngIf="iacFile" class="file-name">{{ iacFile.name }}</span>
                 <span *ngIf="!iacFile" class="file-name">Geen bestand gekozen</span>

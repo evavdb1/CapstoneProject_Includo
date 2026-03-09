@@ -99,4 +99,10 @@ export class ChildOverviewComponent {
     return this.auth.canModify();
   }
 
+  formatDate(dateStr: string | null | undefined): string {
+    if (!dateStr) return '-';
+    const [year, month, day] = dateStr.split('-');
+    return `${day}-${month}-${year}`;
+  }
+
 }

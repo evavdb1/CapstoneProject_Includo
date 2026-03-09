@@ -35,7 +35,7 @@
 }
 
 .form-section h3 {
-  background: #3a6a7a;
+  background: #7aa8b8;
   color: white;
   margin: 0;
   padding: 0.3rem 0.6rem;
@@ -193,8 +193,17 @@
 }
 
 .file-upload-btn {
+  color: white;
   cursor: pointer;
   display: inline-block;
+  background: #7aa8b8;
+  border: 1px solid #2d5563;
+  padding: 0.25rem 0.6rem;
+  border-radius: 3px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
 }
 
 .file-name {
