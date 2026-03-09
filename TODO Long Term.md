@@ -25,24 +25,18 @@ Ctrl + Shift + R to refresh localhost
 
 ## SMALL
 
--ma presentatie maken (backend uitleggen, security & JWT, Docker, frontend tonen, waarom angular standalone components (vs. NGModules))
--di database vullen
--di screenshots voor klant + presentatie (! keuzemenu's laten zien)
+ma & di & woe
+- screenshots voor klant + presentatie (! keuzemenu's laten zien)
+- presentatie maken (backend uitleggen, security & JWT, Docker, frontend tonen, waarom angular standalone components (vs. NGModules))
+- user manual (5 permission levels) 
+- database vullen
+- overlopen documentatie
+- software klaar presentatie
 
 ---
 
-## END
-
-- start-up in README
-- Backup strategy documentation
-- Dockerfile for backend
-- Docker Compose (backend + MySQL)
-- User manual
-- Admin manual
-[Dockerfile](Dockerfile)
----
-
-## EXTRA SECURITY
+## EXTRA SECURITY 
+ (check with senior dev)
 
 * **Production Security**
 - SecurityConfig:
@@ -52,10 +46,9 @@ Ctrl + Shift + R to refresh localhost
 - Account lockout after failed attempts
 
 * **Data Privacy (GDPR)**
-- Data retention policies
-- Export child data (GDPR right)
-- Delete child data (GDPR right to be forgotten)
-- Consent tracking
+- Data retention policies (wettelijke restricties en vereisten user & child data, cfr. legal department)
+- (ok) Export child data (GDPR right) 
+- (ok) Delete child data (GDPR right to be forgotten)
 
 ---
 
@@ -87,3 +80,7 @@ https://pro.g-o.be/themas/leerplannen/basisonderwijs/nieuw-leerplan-basisonderwi
     - (TAB 'Evaluatie')
 
 * Toevoegen pdca-cirkel @ inlogscherm, bij IAC Tracking systeem
+
+* Toevoegen bericht tracking (wie, wat en wanneer wordt geregistreerd obv ingelogde user)
+
+* Back-up organiseren (ism. IT-department)
