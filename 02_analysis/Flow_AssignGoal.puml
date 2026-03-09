@@ -1,0 +1,18 @@
+@startuml
+
+start
+:Selecteer kind;
+:Zoek/browse doelen;
+
+:Selecteer doel;
+if (Rol toegestaan?) then (ja)
+  :Maak ChildGoalAssignment;
+  :Bewaar prioriteit, datum, notities;
+  :Audit log;
+  stop
+else (nee)
+  :Foutmelding;
+  stop
+endif
+
+@enduml
