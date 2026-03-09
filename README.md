@@ -22,6 +22,8 @@
 
 http://localhost
 
+*test de app door Eigen Doelen aan te maken.*
+
 * Afsluiten in terminal IDE:
 ```
     docker-compose down
