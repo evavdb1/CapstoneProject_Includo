@@ -68,13 +68,14 @@ https://pro.g-o.be/themas/leerplannen/basisonderwijs/nieuw-leerplan-basisonderwi
 * **Field 'Type'** toevoegen aan backend - frontend (BA, 2, 3, 4, 5, 6, 7, 9)
 
 * **Component Children** Toevoegen Tabs in detail in kader richtlijnen
-    - (TAB 'overzicht')
+    - (TAB 'Overzicht')
     - TAB 'Beginsituatie' (schets van context van de leerling)
     - (TAB 'Doelen')
     - TAB 'Aanpak' (taakverdeling zorgteam voor deze leerling) 
     - (TAB 'Evaluatie')
+    - (TAB 'Rapporten')
 
-* Toevoegen pdca-cirkel @ inlogscherm, bij IAC Tracking systeem
+* Toevoegen pdca-cirkel @ inlogscherm, bij IAC Tracking systeem (Plan Do Check Act - Handelingsplanmatig werken)
 
 * Toevoegen bericht tracking (wie, wat en wanneer wordt geregistreerd obv ingelogde user)
 
