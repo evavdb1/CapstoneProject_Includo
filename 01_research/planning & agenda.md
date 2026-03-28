@@ -60,6 +60,10 @@
 - presentatie maken
 
 ---
+<<<<<<< HEAD
 ## do 12/03/2026 - 11u20            
+=======
+## woe 11/03/2026 - 14u30            
+>>>>>>> 8c93ce2ab37f47b857daaabdc2ab74c3181940b2
 
 presentatie
