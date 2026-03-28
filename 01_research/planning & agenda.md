@@ -60,6 +60,6 @@
 - presentatie maken
 
 ---
-## do 12/03/2026 - 11u20            
+## woe 11/03/2026 - 14u30            
 
 presentatie
