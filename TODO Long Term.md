@@ -25,13 +25,8 @@ Ctrl + Shift + R to refresh localhost
 
 ## SMALL
 
-ma & di & woe
-- screenshots voor klant + presentatie (! keuzemenu's laten zien)
-- presentatie maken (backend uitleggen, security & JWT, Docker, frontend tonen, waarom angular standalone components (vs. NGModules))
-- user manual (5 permission levels) 
-- database vullen
-- overlopen documentatie
-- software klaar presentatie
+- screenshot autofill, finish presentatie
+- user manual check (5 permission levels) 
 
 ---
 
