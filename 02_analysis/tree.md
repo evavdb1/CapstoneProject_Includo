@@ -166,6 +166,12 @@ Includo/
 │   │   │   │   │   └── batch.component.ts
 │   │   │   │   │
 │   │   │   │   ├── children/
+│   │   │   │   │      ├── child-aanpak.component.css
+│   │   │   │   │      ├── child-aanpak.component.html
+│   │   │   │   │      ├── child-aanpak.component.ts
+│   │   │   │   │      ├── child-beginsituatie.component.css
+│   │   │   │   │      ├── child-beginsituatie.component.html
+│   │   │   │   │      ├── child-beginsituatie.component.ts
 │   │   │   │   │      ├── child-detail.component.css
 │   │   │   │   │      ├── child-detail.component.html
 │   │   │   │   │      ├── child-detail.component.ts
